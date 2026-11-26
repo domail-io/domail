@@ -1,0 +1,13 @@
+# Example Scenario Matching Conditions (Spring Expression Language - SpEL)
+
+# 1. Match corporate enterprise partner domains
+#recipientDomain == 'partner.example.com'
+
+# 2. Match billing notifications by subject keyword
+#subject != null && (#subject.contains('Invoice') || #subject.contains('Receipt') || #subject.contains('Faktúra'))
+
+# 3. Match high-priority VIP customer tag
+#tags != null && #tags.contains('vip-tier')
+
+# 4. Route based on transaction amount threshold
+#data != null && #data['orderTotal'] != null && #data['orderTotal'] > 500.0

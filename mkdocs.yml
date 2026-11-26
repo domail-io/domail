@@ -1,0 +1,77 @@
+site_name: Domail Documentation
+site_url: https://domail-io.github.io/domail/
+repo_name: domail-io/domail
+repo_url: https://github.com/domail-io/domail
+
+theme:
+  name: material
+  language: en
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - Concepts:
+      - Overview: concepts/index.md
+      - Message Lifecycle: concepts/message-lifecycle.md
+      - Tracking & Analytics: concepts/tracking-and-analytics.md
+      - Unsubscribe & Governance: concepts/unsubscribe-governance.md
+  - Developers:
+      - Overview: developers/index.md
+      - Ingestion REST API: developers/ingestion-api.md
+      - Management REST API: developers/management-api.md
+      - SOAP WSDL Service: developers/soap-api.md
+      - Processing Scripts Reference: developers/processing-scripts.md
+      - Scenario Matching Conditions: developers/scenario-conditions.md
+      - FreeMarker Templates: developers/freemarker-templates.md
+  - Administration:
+      - Overview: admin/index.md
+      - On-Premise VM Deployment: admin/vm-deployment.md
+      - Configuration Properties: admin/configuration-properties.md
+      - Security & DKIM: admin/security-dkim.md
+  - Web UI:
+      - Overview: ui/index.md
+      - Dashboard & Analytics: ui/dashboard.md
+      - Communications Search & Resend: ui/communications.md
+      - Scenarios & Constants: ui/scenarios.md
+  - CLI & MCP:
+      - Overview: cli/index.md
+  - Examples:
+      - Multi-Channel Overview: examples/index.md

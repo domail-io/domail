@@ -1,0 +1,40 @@
+name: Bug Report
+description: Create a report to help us improve Domail open-source integrations, CLI, or documentation.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report an issue with Domail open-source tools or documentation!
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: What version of domail-cli, library, or API endpoint are you using?
+      placeholder: e.g. domail-cli v0.1.0, REST Ingestion /ws
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug encountered and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: Describe what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal code snippet or steps to reproduce the issue.
+      placeholder: |
+        1. Run command '...'
+        2. See error '...'
+    validations:
+      required: true

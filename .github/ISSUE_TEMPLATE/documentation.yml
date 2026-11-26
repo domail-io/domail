@@ -1,0 +1,24 @@
+name: Documentation Issue
+description: Report outdated information, missing guides, or broken links in the Domail documentation.
+labels: ["documentation"]
+body:
+  - type: input
+    id: page-url
+    attributes:
+      label: Documentation Page URL
+      description: Link to the affected page on https://domail-io.github.io/domail/
+      placeholder: https://domail-io.github.io/domail/developers/processing-scripts/
+    validations:
+      required: true
+  - type: textarea
+    id: issue-description
+    attributes:
+      label: Description of the Issue
+      description: What is inaccurate, unclear, or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: suggested-fix
+    attributes:
+      label: Suggested Fix or Addition
+      description: How should the documentation be updated?

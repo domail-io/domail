@@ -1,0 +1,12 @@
+{
+  "name": "domail-nodejs-example",
+  "version": "1.0.0",
+  "description": "Domail REST Ingestion example in Node.js",
+  "main": "send.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node send.js"
+  },
+  "keywords": ["domail", "email", "transactional"],
+  "license": "MIT"
+}

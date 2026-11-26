@@ -1,0 +1,33 @@
+# MkDocs build output
+site/
+.cache/
+
+# Python virtual environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Java / Maven build output
+target/
+*.class
+
+# .NET build output
+bin/
+obj/
+
+# Go binaries
+*.exe
+domail
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
