@@ -1,6 +1,9 @@
 # CLI & MCP Tooling
 
-`domail-cli` is the official cross-platform command-line tool and Model Context Protocol (MCP) server for Domail.
+`domail-cli` is the official cross-platform client command-line tool and Model Context Protocol (MCP) server for Domail.
+
+!!! note "Prerequisite"
+    Installing `domail-cli` (via Go, Homebrew, Scoop, or release binaries) installs only the **`domail` client CLI** — not the Domail server itself. You need an active **Domail Cloud** tenant or **Domail On-Premise VM** instance ([domail.io](https://domail.io)) to connect to.
 
 - **GitHub Repository**: [github.com/domail-io/domail-cli](https://github.com/domail-io/domail-cli)
 - **License**: MIT License
