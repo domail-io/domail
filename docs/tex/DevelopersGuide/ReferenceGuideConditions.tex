@@ -1,0 +1,69 @@
+% !TEX root = ./DevelopersGuide.tex  
+
+
+%- prirucka k tym prikazom
+%- Vymenovat a popisat vsetky prikazy a context
+
+%\setlength{\extrarowheight}{1.5pt}
+
+
+
+\begin{longtable}[c]{l|p{7.5cm}}
+    \toprule
+    \textbf{Name} & \textbf{Script} \\
+    \multicolumn{2}{p{12.5cm}}{\textbf{Description}}\\
+    \hline
+    \midrule
+    \endfirsthead % <-- This denotes the end of the header, which will be shown on the first page only
+    \toprule
+    \textbf{Name} & \textbf{Script} \\
+    \multicolumn{2}{p{12.5cm}}{\textbf{Description}}\\
+    \midrule
+    \warpprintonly{
+      \endhead % <-- Everything between \endfirsthead and \endhead will be shown as a header on every page
+
+    %\hline \multicolumn{2}{p{12.5cm}}{{Continued on next page}} \\ \hline
+  
+      \endfoot
+      \endlastfoot
+    }
+
+    Attachment is & \color{red}{attachment == "*.png"}\\ \multicolumn{2}{p{12.5cm}}{Compare whether attachment (name, type) is same or contains (using * and ? characters) specified text}\\ \hline
+    Content of email is & \color{red}{content == "*@domail.eu"}\\ \multicolumn{2}{p{12.5cm}}{Compare whether content of email is same or contains (using * and ? characters) specified text}\\ \hline
+    Content request is & \color{red}{content == "*@domail.eu"}\\ \multicolumn{2}{p{12.5cm}}{Compare whether content of request is same or contains (using * and ? characters) specified text}\\ \hline
+    Count attachments & \color{red}{attachment.count >= 0}\\ \multicolumn{2}{p{12.5cm}}{Compare count of attachments}\\ \hline
+    Count "BCC" recipients & \color{red}{bcc.count > 0}\\ \multicolumn{2}{p{12.5cm}}{Compare count of recipients "BCC"}\\ \hline
+    Count "CC" recipients & \color{red}{cc.count > 0}\\ \multicolumn{2}{p{12.5cm}}{Compare count of recipients "CC"}\\ \hline
+    Count "TO" recipients & \color{red}{to.count > 0}\\ \multicolumn{2}{p{12.5cm}}{Compare count of recipients "TO"}\\ \hline
+    Domain "TO" is & \color{red}{to.domain == "domail.eu"}\\ \multicolumn{2}{p{12.5cm}}{Compare whether domain of recipient "TO" is same or contains (using * and ? characters) specified text}\\ \hline
+    Field "category" is & \color{red}{category == "domail.eu"}\\ \multicolumn{2}{p{12.5cm}}{Compare whether field "category" is same or contains (using * and ? characters) specified text}\\ \hline
+    Field "duplicity" is & \color{red}{duplicity == true}\\ \multicolumn{2}{p{12.5cm}}{Compare whether field "duplicity" has same logical value}\\ \hline
+    Field "extId" is & \color{red}{extId == "domail.eu"}\\ \multicolumn{2}{p{12.5cm}}{Compare whether field "extId" is same or contains (using * and ? characters) specified text}\\ \hline
+    Field "group" is & \color{red}{group == "domail.eu"}\\ \multicolumn{2}{p{12.5cm}}{Compare whether field "group" is same or contains (using * and ? characters) specified text}\\ \hline
+    Field "instance" is & \color{red}{instance == "domail.eu"}\\ \multicolumn{2}{p{12.5cm}}{Compare whether field "instance" is same or contains (using * and ? characters) specified text}\\ \hline
+    Field "operation" is & \color{red}{operation == "domail.eu"}\\ \multicolumn{2}{p{12.5cm}}{Compare whether field "operation" is same or contains (using * and ? characters) specified text}\\ \hline
+    Field "priority" is & \color{red}{priority == true}\\ \multicolumn{2}{p{12.5cm}}{Compare whether field "priority" has same logical value}\\ \hline
+    Field "sysId" is & \color{red}{sysId == "domail.eu"}\\ \multicolumn{2}{p{12.5cm}}{Compare whether field "sysId" is same or contains (using * and ? characters) specified text}\\ \hline
+    Field "tags" is & \color{red}{tags == "domail.eu"}\\ \multicolumn{2}{p{12.5cm}}{Compare whether field "tags" is same or contains (using * and ? characters) specified text}\\ \hline
+    Field "testMode" is & \color{red}{testMode == true}\\ \multicolumn{2}{p{12.5cm}}{Compare whether field "testMode" has same logical value}\\ \hline
+    Filter attachments & \color{red}{attachment.filename("*.png")\newline.contentType("image/*").count >= 1}\\ \multicolumn{2}{p{12.5cm}}{Filter attachments by requested attributes and evaluate condition}\\ \hline
+    Filter attachments & \color{red}{attachment.filename("*.png")\newline.contentType("image/*").count >= 1}\\ \multicolumn{2}{p{12.5cm}}{Filter attachments by requested attributes and evaluates condition}\\ \hline
+    Logical operator "and" & \color{red}{ and }\\ \multicolumn{2}{p{12.5cm}}{Condition is true only if left and right side of condition are true}\\ \hline
+    Logical operator "negation" & \color{red}{ !() }\\ \multicolumn{2}{p{12.5cm}}{Negate condition in braces - true <-> false}\\ \hline
+    Logical operator "or" & \color{red}{ or }\\ \multicolumn{2}{p{12.5cm}}{Condition is true if left or right side of condition is true}\\ \hline
+    Recipient "BCC" is & \color{red}{bcc == "*@domail.eu"}\\ \multicolumn{2}{p{12.5cm}}{Compare whether recipient "BCC" is same or contains (using * and ? characters) specified text}\\ \hline
+    Recipient "CC" is & \color{red}{cc == "*@domail.eu"}\\ \multicolumn{2}{p{12.5cm}}{Compare whether recipient "CC" is same or contains (using * and ? characters) specified text}\\ \hline
+    Recipient "TO" is & \color{red}{to == "*@domail.eu"}\\ \multicolumn{2}{p{12.5cm}}{Compare whether recipient "TO" is same or contains (using * and ? characters) specified text}\\ \hline
+    Sender is & \color{red}{from == "*@domail.eu"}\\ \multicolumn{2}{p{12.5cm}}{Compare whether sender is same or contains (using * and ? characters) specified text}\\ \hline
+    Size of attachments & \color{red}{attachment.size >= 1MB}\\ \multicolumn{2}{p{12.5cm}}{Compare size of attachments}\\ \hline
+    Size of email is & \color{red}{size >= 1MB}\\ \multicolumn{2}{p{12.5cm}}{Compare total size of email}\\ \hline
+    Size of request is & \color{red}{size >= 1MB}\\ \multicolumn{2}{p{12.5cm}}{Compare total size of request}\\ \hline
+    Subject is & \color{red}{subject == "*@domail.eu"}\\ \multicolumn{2}{p{12.5cm}}{Compare whether subject is same or contains (using * and ? characters) specified text}\\ \hline
+    Type of attachments is & \color{red}{attachment.contentType == "image/*"}\\ \multicolumn{2}{p{12.5cm}}{Compare whether type of attachment (mime type) is same or contains (using * and ? characters) specified text}\\ \hline
+    \bottomrule
+  \end{longtable}
+
+    
+
+\endinput
+

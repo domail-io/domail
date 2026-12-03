@@ -1,0 +1,301 @@
+% !TEX root = ./DevelopersGuide.tex  
+
+This example describes how to call EmailSendAdvanced only with required fields.
+
+\subsubsection{JSON}
+
+Now follows the simple HTTP POST example (\ref{lst:ScriptExample3_EmailSendAdvanced_JSON}) to call endpoint:\newline
+\textbf{https://\{yourUrl\}/ws/domail-input-rest/email/sendAdvanced}
+
+\begin{lstlisting}[caption={Example for POST request for sending email (advanced) only with required fields},label=lst:ScriptExample3_EmailSendAdvanced_JSON]
+{
+  "extId": 100,
+  "sysId": 200,
+  "to": [
+    {
+          "addressName": "NameOfEmail",
+          "emailAddress": "email@email.com"
+    }
+  ],
+  "scenario": "ScenarioName"
+}
+\end{lstlisting}
+
+
+\subsubsection{C\#}
+
+Complete source file is on the next listening \ref{lst:ScriptExample3_EmailSendAdvanced_Csharp} %or the whole solution with examples can be downloaded from: \color{red}TODO: WWW\color{black}
+
+\begin{lstlisting}[language={[Sharp]C},caption={Example for POST request for sending email (advanced) only with required fields in C\#},label=lst:ScriptExample3_EmailSendAdvanced_Csharp]
+try
+{
+    //Create CustomOpenApiClient
+    string url = $"{Configuration.DOMAIL_URL}/ws/domail-input-rest/";
+    var client = new CustomOpenApiClient(url);
+
+    //Create EmailSendAdvancedRequest
+    var emailRequest = new EmailSendAdvancedRequest();
+
+    //set a recipient
+    emailRequest.To = new List<EmailAddressType>() {
+            new EmailAddressType() { AddressName = "NameOfEmail", EmailAddress = "email@email.com"},
+    };
+    emailRequest.Scenario = "ScenarioName";
+    emailRequest.ExtId = "100";
+    emailRequest.SysId = "200";
+
+    //send request through REST API EmailSendAdvancedAsync
+    Task<CommunicationId> taskEmailSendAdvancedAsync = client.EmailSendAdvancedAsync(emailRequest);
+
+    //wait for response
+    var result = taskEmailSendAdvancedAsync.GetAwaiter().GetResult();
+
+    if (result.Id > 0)
+        Console.WriteLine($"call POST OK - result.Id={result.Id}");
+
+}
+catch (ApiException<RestErrorResponse> e1)
+{
+    Console.WriteLine($"ApiException: {e1}\nStatusCode: {e1.StatusCode}\nResult.ResponseCode: {e1.Result?.ResponseCode}\nResult.Message: {e1.Result?.Message}");
+}
+catch (ApiException e2)
+{
+    Console.WriteLine($"ApiException: {e2}, StatusCode: {e2.StatusCode}");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"Exception: {ex}");
+}
+\end{lstlisting}
+
+\subsubsection{Java}
+Another language option is Java. This enhanced Java program illustrates how to send an email by utilizing the HttpURLConnection class to communicate with a REST API. The program builds a JSON request body containing email details and dispatches a POST request to the designated URL, employing Basic Authentication for API access.
+\paragraph{Imports}
+\begin{itemize}
+  \item InputStream and OutputStream: For reading and writing data streams.
+  \item HttpURLConnection: For HTTP communication.
+  \item URL: Represents a URL object.
+  \item Base64: For encoding credentials.
+  \item Scanner: For reading input streams.
+  \item JSONArray and JSONObject: For constructing JSON objects and arrays.
+\end{itemize}
+
+\begin{lstlisting}[language={Java},caption={Import libraries},label=lst:ScriptExample3_EmailSendAdvanced1_Java]
+  import java.io.InputStream;
+  import java.io.OutputStream;
+  import java.net.HttpURLConnection;
+  import java.net.URL;
+  import java.nio.charset.StandardCharsets;
+  import java.util.Base64;
+  import java.util.Scanner;
+  
+  import org.json.JSONArray;
+  import org.json.JSONObject;
+  
+\end{lstlisting}
+
+\paragraph{Main Class and Method}
+\begin{itemize}
+  \item DOMAIL\_URL: The endpoint URL for the email sending service. Replace {{DOMAIL\_URL}} with the actual URL.
+  \item USERNAME and PASSWORD: Credentials for Basic Authentication.
+
+\end{itemize}
+
+\begin{lstlisting}[language={Java},caption={Main Class and Method},label=lst:ScriptExample3_EmailSendAdvanced2_Java]
+  public class Main {
+
+    private static final String DOMAIL_URL = "{{DOMAIL_URL}}/ws/domail-input-rest/email/sendAdvanced";
+    private static final String USERNAME = "username";
+    private static final String PASSWORD = "XXXXXXXXXX";
+
+    public static void main(String[] args) {
+        try {
+            // Construct the JSON payload
+            JSONObject jsonPayload = createJsonPayload();
+
+            // Send the POST request
+            HttpURLConnection connection = sendPostRequest(jsonPayload);
+
+            // Handle the response
+            handleResponse(connection);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+  
+\end{lstlisting}
+
+
+\paragraph{Create JSON Payload}
+\begin{itemize}
+  \item createJsonPayload: Constructs the JSON object representing the request body with the following parameters:
+  \begin{itemize}
+    \item scenario: The scenario for the email (e.g., "Default\_REST").
+    \item to: A list of recipients.
+    \item extId: An external identifier for tracking.
+    \item sysId: An identifier of system.
+  \end{itemize}
+\end{itemize}
+
+\begin{lstlisting}[language={Java},caption={Create JSON Payload},label=lst:ScriptExample3_EmailSendAdvanced3_Java]
+  private static JSONObject createJsonPayload() {
+    JSONArray recipients = new JSONArray();
+    recipients.put(new JSONObject().put("addressName", "Recipient").put("emailAddress", "recipient@example.com"));
+
+    JSONObject jsonPayload = new JSONObject();
+    jsonPayload.put("scenario", "Default_REST");
+    jsonPayload.put("to", recipients);
+    jsonPayload.put("extId", "2600");
+    jsonPayload.put("sysId", "100");
+
+    return jsonPayload;
+}
+  
+\end{lstlisting}
+
+\paragraph{Send POST Request}
+\begin{itemize}
+  \item sendPostRequest: Opens a connection, sets up the request, and sends the JSON payload.
+  \item Basic Authentication: Encodes the username and password, setting it in the request header.
+\end{itemize}
+
+\begin{lstlisting}[language={Java},caption={Send POST Request},label=lst:ScriptExample3_EmailSendAdvanced4_Java]
+  private static HttpURLConnection sendPostRequest(JSONObject jsonPayload) throws Exception {
+    URL url = new URL(DOMAIL_URL);
+    HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+    
+    connection.setRequestMethod("POST");
+    connection.setRequestProperty("Content-Type", "application/json; utf-8");
+    connection.setRequestProperty("Accept", "application/json");
+    connection.setDoOutput(true);
+
+    String userCredentials = USERNAME + ":" + PASSWORD;
+    String basicAuth = "Basic " + Base64.getEncoder().encodeToString(userCredentials.getBytes(StandardCharsets.UTF_8));
+    connection.setRequestProperty("Authorization", basicAuth);
+
+    try (OutputStream os = connection.getOutputStream()) {
+        byte[] input = jsonPayload.toString().getBytes(StandardCharsets.UTF_8);
+        os.write(input, 0, input.length);
+    }
+
+    return connection;
+}
+  
+\end{lstlisting}
+
+\paragraph{Handle Response}
+\begin{itemize}
+  \item handleResponse: Retrieves and prints the response code and message, reads and prints the response content.
+\end{itemize}
+
+\begin{lstlisting}[language={Java},caption={Handle Response},label=lst:ScriptExample3_EmailSendAdvanced5_Java]
+  private static void handleResponse(HttpURLConnection connection) throws Exception {
+    int responseCode = connection.getResponseCode();
+    System.out.println("Response Code: " + responseCode + " " + connection.getResponseMessage());
+
+    InputStream responseStream = connection.getErrorStream();
+    if (responseStream == null) {
+        responseStream = connection.getInputStream();
+    }
+
+    try (Scanner scanner = new Scanner(responseStream)) {
+        scanner.useDelimiter("\\Z");
+        System.out.println(scanner.next());
+    }
+}
+}
+
+  
+\end{lstlisting}
+
+
+
+
+
+
+\subsubsection{Python}
+This Python script demonstrates how to send an email using the domail-input-rest service with the sendAdvanced endpoint. It uses the requests library for making HTTP requests and Basic Authentication for securing the API call.
+
+\paragraph{Imports}
+\begin{itemize}
+  \item requests: A library for making HTTP requests.
+  \item HTTPBasicAuth: A class for handling HTTP Basic Authentication.
+\end{itemize}
+
+\begin{lstlisting}[language={Python},caption={Import libraries},label=lst:ScriptExample3_EmailSendAdvanced1_Python]
+  import requests
+  from requests.auth import HTTPBasicAuth  
+\end{lstlisting}
+
+
+\paragraph{Configuration}
+\begin{itemize}
+  \item url: The endpoint URL for the email sending service. Replace {{DOMAIL\_URL}} with your URL.
+  \item user: Your username for Basic Authentication.
+  \item password: Your password for Basic Authentication. Replace XXXXXXXXXX with your actual password.
+\end{itemize}
+
+\begin{lstlisting}[language={Python},caption={Configuration},label=lst:ScriptExample3_EmailSendAdvanced2_Python]
+  url = '{{DOMAIL_URL}}/domail-input-rest/email/sendAdvanced'
+
+  user = 'username'
+  password = 'XXXXXXXXXX'
+
+\end{lstlisting}
+
+
+\paragraph{Data Payload}
+\begin{itemize}
+  \item scenario: The scenario for the email, e.g., "Default\_REST".
+  \item sysId: An identifier of system.
+  \item extId: An external identifier.
+  \item to: A list of recipients. Each recipient includes:
+  \begin{itemize}
+    \item addressName: The name of the recipient.
+    \item emailAddress: The email address of the recipient.
+  \end{itemize}
+\end{itemize}
+
+\begin{lstlisting}[language={Python},caption={Data Payload},label=lst:ScriptExample3_EmailSendAdvanced3_Python]
+data = {
+  "scenario": "Default_REST",
+  "sysId": "100",
+  "extId": "200",
+  "to": [
+    {
+      "addressName": "Recipient",
+      "emailAddress": "recipient@example.com"
+    }
+  ],
+}
+
+\end{lstlisting}
+
+
+\paragraph{Sending the Request}
+\begin{itemize}
+  \item requests.post: Sends a POST request to the specified URL with the provided JSON data and authentication.
+  \item response.raise\_for\_status(): Checks if the request was successful. If not, it raises an HTTPError.
+  \item except requests.exceptions.RequestException as e: Catches any exceptions that occur during the request and prints an error message.
+\end{itemize}
+
+\begin{lstlisting}[language={Python},caption={Sending the Request},label=lst:ScriptExample3_EmailSendAdvanced4_Python]
+try:
+  # Send a POST request with the JSON data and Basic Authentication
+  response = requests.post(url, json=data, auth=HTTPBasicAuth(user, password))
+
+  # Check if the request was successful
+  response.raise_for_status()
+
+  # Print the response status code and content
+  print(f"Response Code: {response.status_code}")
+  print("Response Content:", response.json())
+
+except requests.exceptions.RequestException as e:
+  # Print the error if the request fails
+  print(f"An error occurred: {e}")
+
+\end{lstlisting}
+
+
+\endinput

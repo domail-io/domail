@@ -1,0 +1,12 @@
+/build/
+*.aux
+*.fdb_latexmk
+*.fls
+*.idx
+*.log
+*.ilg
+*.ind
+*.lof
+*.out
+*.toc
+*.synctex.gz

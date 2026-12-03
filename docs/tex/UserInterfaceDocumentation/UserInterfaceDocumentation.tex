@@ -1,0 +1,2481 @@
+\documentclass{article}
+
+\usepackage[utf8]{inputenc} % Required for inputting international characters
+
+% --- LWARP IS LOADED NEXT ---
+\usepackage[
+% HomeHTMLFilename=index, % Filename of the homepage.
+% HTMLFilename={node-}, % Filename prefix of other pages.
+% IndexLanguage=english, % Language for xindy index, glossary.
+% latexmk, % Use latexmk to compile.
+% OSWindows, % Force Windows. (Usually automatic.)
+% mathjax, % Use MathJax to display math.
+]{lwarp}
+% \boolfalse{FileSectionNames} % If false, numbers the files.
+
+\usepackage{float}
+\usepackage[svgnames]{xcolor} % Required for colour specification
+\usepackage{graphicx} % Required for box manipulation
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[user,titleref]{zref}
+\usepackage{titlesec}
+\usepackage{eso-pic}
+\usepackage{listings}
+\usepackage{comment}
+
+
+% --- OTHER PACKAGES ARE LOADED AFTER LWARP ---
+\usepackage{imakeidx}
+\makeindex[columns=3, title=Alphabetical Index, intoc] % Create the default index
+%\indexsetup{level=\section}
+\usepackage{xcolor}
+\usepackage[hypertexnames=false]{hyperref}
+
+\graphicspath{{Pictures/}} %Setting the graphicspath
+
+\UseRawInputEncoding
+
+% Set up a title
+\title{User interface doMail}
+\date{2023-05-12}
+\author{Dominanz spol. s r.o.}
+
+
+
+
+%New colors defined below
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+%Code listing style named "mystyle"
+\lstdefinestyle{mystyle}{
+  backgroundcolor=\color{backcolour}, commentstyle=\color{codegreen},
+  keywordstyle=\color{magenta},
+  numberstyle=\tiny\color{codegray},
+  stringstyle=\color{codepurple},
+  basicstyle=\ttfamily\footnotesize,
+  breakatwhitespace=false,         
+  breaklines=true,                 
+  captionpos=b,                    
+  keepspaces=true,                 
+  numbers=left,                    
+  numbersep=5pt,                  
+  showspaces=false,                
+  showstringspaces=false,
+  showtabs=false,                  
+  tabsize=2
+}
+
+
+%%%%%%%%%%%%%%  PAGE SETUP %%%%%%%%%%%%%%%%%
+% LaTeX has big default margins
+% The following sets them to 1in
+\usepackage[margin=1.5in]{geometry}
+
+% The following sets up some headers
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\lhead{User interface DoMail} % Left Header
+\rhead{\thepage} % Right Header
+\cfoot{} % Center Foot (empty)
+
+
+% \titleclass{\subsubsubsection}{straight}[\subsection]
+
+% \newcounter{subsubsubsection}[subsubsection]
+% \renewcommand\thesubsubsubsection{\thesubsubsection.\arabic{subsubsubsection}}
+% \renewcommand\theparagraph{\thesubsubsubsection.\arabic{paragraph}} 
+
+% \titleformat{\subsubsubsection}
+%   {\normalfont\normalsize\bfseries}{\thesubsubsubsection}{1em}{}
+% \titlespacing*{\subsubsubsection}
+% {0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{5}{\z@}%
+  {3.25ex \@plus1ex \@minus.2ex}%
+  {-1em}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\subparagraph{\@startsection{subparagraph}{6}{\parindent}%
+  {3.25ex \@plus1ex \@minus .2ex}%
+  {-1em}%
+  {\normalfont\normalsize\bfseries}}
+\def\toclevel@subsubsubsection{4}
+\def\toclevel@paragraph{5}
+\def\toclevel@paragraph{6}
+\def\l@subsubsubsection{\@dottedtocline{4}{7em}{4em}}
+\def\l@paragraph{\@dottedtocline{5}{10em}{5em}}
+\def\l@subparagraph{\@dottedtocline{6}{14em}{6em}}
+\makeatother
+
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+
+%-- Backround image
+\newcommand\BackgroundPic{%
+    \put(0,0){%
+    \parbox[b][\paperwidth]{\paperheight}{%
+    \vfill
+    {\rotatebox{90}{
+    \includegraphics[width=\paperheight,height=\paperwidth]{background.jpg}%
+    }}
+    \vfill
+}}}
+
+
+
+
+%"mystyle" code listing set
+\lstset{style=mystyle}
+\begin{document}
+\pagenumbering{gobble}
+
+%----------------------------------------------------------------------------------------
+%-- Title page
+%----------------------------------------------------------------------------------------
+\AddToShipoutPicture*{\BackgroundPic}    % If you wish to use the picture on multiple pages, skip the *
+
+% Then use this command to stop using the background picture:
+% \ClearShipoutPicture
+
+\begin{titlepage} % Suppresses headers and footers on the title page
+
+	\centering % Centre all text
+	
+	%------------------------------------------------
+	%	Title and subtitle
+	%------------------------------------------------
+	
+	\setlength{\unitlength}{0.9\textwidth} % Set the width of the curly brackets above and below the titles
+	
+	{\color{White}\resizebox*{\unitlength}{\baselineskip}{\rotatebox{90}{$\}$}}}\\[\baselineskip] % Top curly bracket
+	
+	\textcolor{White}{\textit{\Huge User interface documentation}}\\[\baselineskip] % Title
+	
+	{\color{White}\Large doMail server}\\ % Subtitle or further description
+	
+	{\color{White}\resizebox*{\unitlength}{\baselineskip}{\rotatebox{-90}{$\}$}}}
+	 % Bottom curly bracket
+	
+	\vfill % Whitespace between the title and the author name
+	
+	%------------------------------------------------
+	%	Author
+	%------------------------------------------------
+	
+	{\color{White}\Large\textbf{Dominanz spol. s r.o.}}\\ % Author name
+	
+	\vfill % Whitespace between the author name and the publisher logo
+	
+
+\end{titlepage}
+
+%----------------------------------------------------------------------------------------
+\newpage
+\tableofcontents
+
+%----------------------------------------------------------------------------------------
+\newpage
+\cleardoublepage
+\phantomsection
+%\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures	
+
+
+
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+%----------------------------------------------------------------------------------------
+%-- doMail
+%----------------------------------------------------------------------------------------
+\clearpage
+\section{doMail}
+\index{doMail}
+\index{doMail system}
+
+doMail is a tool for the age of mass electronic communication. It provides bulk processing of communications and many more:\newline
+
+\begin{itemize}
+    \item Ensures control over outgoing communications
+    \item Relieves you of the burden of tracking technical details in applications sending communications
+    \item Centralizes the sending of communications
+    \item Includes automated tools for outbound message composition, processing and delivery tracking, monitoring support
+    \item Processes large batches of communications
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+\subsection{Basic functionalities}
+\index{Basic functionalities}
+
+\begin{itemize}
+    \item Entering a new communication - via two fundamentally different interfaces: the SMTP interface, which allows you to use DoMail without modification in your REST applications, and the SOAP interfaces, which expect input data from which the resulting communication is assembled
+    \item Communication processing - according to the identification data, a control script and parameters for message composition are selected for each message
+    \item Sending - compiled communications are sent to the server according to the type (e-mail, SMS) - they are controlled by priority and it is also possible to postpone sending at a specified time
+    \item Archiving - sent communications are archived with a set retention period
+    \item Blacklist - addresses that repeatedly fail to send a message are blacklisted and subsequent communication is rejected for these addresses
+    \item Status tracking - sending, delivery, read and error status handling    
+\end{itemize}
+
+All these functionalities can also be accessed via user interface which we will now describe in the following chapters.
+
+%----------------------------------------------------------------------------------------
+%--Basic screens of DoMail UI
+%----------------------------------------------------------------------------------------
+\clearpage
+\section{Basic screens of doMail UI}
+\index{doMail UI}
+Description of the basic screens of the doMail UI.
+
+%----------------------------------------------------------------------------------------
+\subsection{Login page}
+\index{Login page}
+
+On the figure \ref{fig:LoginPage}, you see the Login page with username and password fields. The 'Login' button is used to login to DoMail UI. 
+It is possible to choose the language before logging in doMail.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{LoginPage.png}
+  \caption{Login page}
+  \label{fig:LoginPage}
+\end{figure}
+
+If the Dark mode is set, the Login page looks like on the figure \ref{fig:LoginPageDarkMode}. You can also see that the doMail system validates not entered or entered data.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=300pt]{LoginPageDarkMode.png}
+  \caption{Login page in dark mode}
+  \label{fig:LoginPageDarkMode}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+%--Header
+%----------------------------------------------------------------------------------------
+\subsection{Header}
+\index{Header}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{Header.png}
+  \caption{Header}
+  \label{fig:header}
+\end{figure}
+
+Figure \ref{fig:header} shows the menu header:
+\begin{enumerate}
+    \item sidebar (visible / hidden)
+    \item search panel
+    \item switch to light/dark mode UI
+    \item switch language
+    \item information on the current logged user
+    \item current page
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+%--Sidebar
+%----------------------------------------------------------------------------------------
+\subsection{Sidebar}
+\index{Sidebar}
+
+Figure \ref{fig:Sidebar} shows sidebar of doMail:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=150pt]{Sidebar.png}
+  \caption{Sidebar}
+  \label{fig:Sidebar}
+\end{figure}
+
+ 
+%----------------------------------------------------------------------------------------
+%--Dashboard
+%----------------------------------------------------------------------------------------
+\newpage
+\section{Dashboard}
+\index{Dashboard}
+\index{Dashboard modes}
+
+The following figure \ref{fig:dashboard} shows Dashboard. Dashboard has several modes.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardScreen.png}
+  \caption{Dashboard screen - communication in the last days }
+  \label{fig:dashboard}
+\end{figure}
+
+Dashboard has several modes:
+\begin{enumerate}
+    \item \ztitleref{subsec:DashboardMode1}
+    \item \ztitleref{subsec:DashboardMode2}
+    \begin{enumerate}
+        \item per \textbf{day} in the \textbf{last 7 days}
+        \item per \textbf{current day of week} in the \textbf{last 2 months}
+        \item per \textbf{current week of month} in the \textbf{last 6 months}
+        \item per \textbf{current month} in the \textbf{last 6 years}
+    \end{enumerate}
+    \item \ztitleref{subsec:DashboardMode3}
+    \begin{enumerate}
+        \item per \textbf{day} in the \textbf{last 7 days}
+        \item per \textbf{current week of month} in the \textbf{last 6 months}
+        \item per \textbf{current month} in the \textbf{last 6 years}
+    \end{enumerate}
+    \item \ztitleref{subsec:DashboardMode4}
+    \begin{enumerate}
+        \item per \textbf{day} in the \textbf{last 7 days}
+        \item per \textbf{current week of month} in the \textbf{last 6 months}
+        \item per \textbf{current month} in the \textbf{last 6 years}
+    \end{enumerate}
+    \item \ztitleref{subsec:DashboardMode5}
+    \begin{enumerate}
+        \item per \textbf{day} in the \textbf{last 7 days}
+        \item per \textbf{current week of month} in the \textbf{last 6 months}
+        \item per \textbf{current month} in the \textbf{last 6 years}
+    \end{enumerate}
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+\subsection{General summary}\zlabel{subsec:DashboardMode1}
+
+\begin{wrapfigure}{l}{0.25\textwidth}
+    \centering
+    \includegraphics[width=0.25\textwidth]{DaysMonths.png}
+\end{wrapfigure}
+
+The period setting can be set for 'Days' or 'Months'.\newline 
+Days will display the communications of the last month.\newline
+Months will display the communications of the last 12 months.\\*
+
+
+\begin{wrapfigure}{l}{0.25\textwidth}
+    \centering
+    \includegraphics[width=0.25\textwidth]{CommunicationsErrorsScenarios.png}
+\end{wrapfigure}
+
+The contents of the graph can be switched using this switchbox: the graph can display communications (1), errors (2), or scenarios (3).\\*\newline
+
+%----------------------------------------------------------------------------------------
+\subsubsection{Communications}
+
+The following picture \ref{fig:dashboardScreen} shows communications for the set period (Months)
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardScreen.png}
+  \caption{Dashboard screen - communication for the last months }
+  \label{fig:dashboardScreen}
+\end{figure}
+
+The following picture \ref{fig:DashboardCommunicationLastDays} shows communications for the set period (Days)
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationLastDays.png}
+  \caption{Dashboard - communications for the last days}
+  \label{fig:DashboardCommunicationLastDays}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\subsubsection{Errors}
+
+The following picture \ref{fig:DashboardErrorsMonths} shows errors for the set period (Months)
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardErrorsMonths.png}
+  \caption{Dashboard screen - errors for the last months}
+  \label{fig:DashboardErrorsMonths}
+\end{figure}
+
+
+The following picture \ref{fig:DashboardErrorsDays} shows errors for the set period (Days)
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardErrorsDays.png}
+  \caption{Dashboard - errors for the last days}
+  \label{fig:DashboardErrorsDays}
+\end{figure}
+
+
+%----------------------------------------------------------------------------------------
+\subsubsection{Scenarios}
+
+The following picture \ref{fig:DashboardScenariosMonths} shows scenarios for the set period (Months)
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardScenariosMonths.png}
+  \caption{Dashboard screen - scenarios for the last months}
+  \label{fig:DashboardScenariosMonths}
+\end{figure}
+
+
+The following picture \ref{fig:DashboardScenariosDays} shows scenarios for the set period (Days)
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardScenariosDays.png}
+  \caption{Dashboard - scenarios for the last days}
+  \label{fig:DashboardScenariosDays}
+\end{figure}
+
+
+
+%----------------------------------------------------------------------------------------
+\subsection{Communications by channels}\zlabel{subsec:DashboardMode2}
+
+The screen \ref{fig:dashboardCommunicationsByChannels} shows data by channel type of the current month for the last 6 years. 
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardCommunicationsByChannels.png}
+  \caption{Dashboard screen - communications by channels}
+  \label{fig:dashboardCommunicationsByChannels}
+\end{figure}
+
+
+\begin{figure}
+    \begin{subfigure}[b]{0.2\textwidth}
+        \centering
+        \includegraphics[height=2.2em]{DashboardCommByChannelBtnSettings.png} 
+        \caption{Normal mode}
+        \label{fig:DashboardCommByChannelBtnSettingsNormal}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.8\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{DashboardCommByChannelBtnSettingsAll.png}
+        \caption{After click}
+        \label{fig:DashboardCommByChannelBtnSettingsAll}
+    \end{subfigure}
+    \caption{Dashboard communications by channels - settings button}
+    \label{fig:DashboardCommByChannelBtnSettings}
+\end{figure}
+
+The graph on the screen \ref{fig:dashboardCommunicationsByChannels} allows you to change the settings (\ref{fig:DashboardCommByChannelBtnSettings}):\newline
+\begin{enumerate} 
+\item Reload the graph
+
+\item Set the period:
+    \begin{enumerate}
+        \item today - per \textbf{days} in last 7 days
+        \item Wednesday - per \textbf{current day} in last 7 days
+        \item 3rd week - per \textbf{current week of month} in last 6 months
+        \item September - per \textbf{current month} in last 6 years
+    \end{enumerate}
+
+\item Period:
+    \begin{enumerate}
+        \item Periodic period
+        \item Nearest period
+    \end{enumerate}
+
+\item Counts:
+    \begin{enumerate}
+        \item Average counts
+        \item Total counts
+    \end{enumerate}
+
+\end{enumerate}
+
+Filter contains all types of channels (\ref{fig:DashboardCommByChannelsFilterAll}).
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardCommByChannelsFilterAll.png}
+  \caption{Dashboard communications by channels - all types of channel in filter}
+  \label{fig:DashboardCommByChannelsFilterAll}
+\end{figure}
+
+Filter in the picture \ref{fig:DashboardCommByChannelsFilterSelected3} contains three selected types of channels. The last item in the picture \ref{fig:DashboardCommByChannelsFilterSelected3} is the possibility to add missing channel types.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardCommByChannelsFilterSelected3.png}
+  \caption{Dashboard communications by channels - three selected types of channels in filter}
+  \label{fig:DashboardCommByChannelsFilterSelected3}
+\end{figure}
+
+After mouseover, the last item is changed (\ref{fig:DashboardCommByChannelsFilterSelected3AddNew}). 
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardCommByChannelsFilterSelected3AddNew.png}
+  \caption{Dashboard communications by channels - three selected types of channel in filter with the possibility of adding a new type}
+  \label{fig:DashboardCommByChannelsFilterSelected3AddNew}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\subsection{Communications by errors}\zlabel{subsec:DashboardMode3}
+
+The screen \ref{fig:DashboardCommunicationsByErrors} shows data by error type of the current month for the last 6 years. 
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardCommunicationsByErrors.png}
+  \caption{Dashboard screen - communications by errors}
+  \label{fig:DashboardCommunicationsByErrors}
+\end{figure}
+
+
+
+The graph on the screen \ref{fig:DashboardCommunicationsByErrors} allows you to change the settings (\ref{fig:DashboardCommByChannelBtnSettings}):\newline
+\begin{enumerate}
+\item Reload the graph
+
+\item Set the period:
+    \begin{enumerate}
+        \item today - per \textbf{days} in last 7 days
+        \item 3rd week - per \textbf{current week of month} in last 6 months
+        \item September - per \textbf{current month} in last 6 years
+    \end{enumerate}
+
+\end{enumerate}
+
+
+Filter in the picture \ref{fig:DashboardCommByErrorsFilterAll} contains all types of errors.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardCommByErrorsFilterAll.png}
+  \caption{Dashboard communications by errors - all types of errors in filter}
+  \label{fig:DashboardCommByErrorsFilterAll}
+\end{figure}
+
+
+Filter in the picture \ref{fig:DashboardCommByErrorsFilterSelected4} contains four selected types of errors. The last item in the picture \ref{fig:DashboardCommByErrorsFilterSelected4} is the possibility to add missing error types.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardCommByErrorsFilterSelected4.png}
+  \caption{Dashboard communications by errors - four selected types of errors in filter}
+  \label{fig:DashboardCommByErrorsFilterSelected4}
+\end{figure}
+
+After mouseover, the last item is changed (\ref{fig:DashboardCommByErrorsFilterSelected4AddNew}). 
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardCommByErrorsFilterSelected4AddNew.png}
+  \caption{Dashboard communications by errors - four selected types of errors in filter with the possibility of adding a new type}
+  \label{fig:DashboardCommByErrorsFilterSelected4AddNew}
+\end{figure}
+
+
+%----------------------------------------------------------------------------------------
+\subsection{Communication by scenarios}\zlabel{subsec:DashboardMode4}
+
+The screen \ref{fig:DashboardCommunicationsByScenarios} shows data by scenarios.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardCommunicationsByScenarios.png}
+  \caption{Dashboard screen - communications by scenarios}
+  \label{fig:DashboardCommunicationsByScenarios}
+\end{figure}
+
+
+The graph on the screen \ref{fig:DashboardCommunicationsByScenarios} allows you to change the settings (\ref{fig:DashboardCommByChannelBtnSettings}):\newline
+\begin{enumerate}
+\item Reload the graph
+
+\item Set the period:
+    \begin{enumerate}
+        \item today - per \textbf{days} in last 7 days
+        \item 3rd week - per \textbf{current week of month} in last 6 months
+        \item September - per \textbf{current month} in last 6 years
+    \end{enumerate}
+
+\item Period:
+    \begin{enumerate}
+        \item Periodic period
+        \item Nearest period
+    \end{enumerate}
+
+\end{enumerate}
+
+
+Filter in the picture \ref{fig:DashboardCommByScenariosFilterAll} contains preselected all types of scenarios.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardCommByScenariosFilterAll.png}
+  \caption{Dashboard communications by scenarios - preselected all types of scenarios in filter}
+  \label{fig:DashboardCommByScenariosFilterAll}
+\end{figure}
+
+
+Filter in the picture \ref{fig:DashboardCommByScenariosFilterSelected3} contains three selected types of scenarios. The last item on the picture \ref{fig:DashboardCommByScenariosFilterSelected3} is the possibility to add missing scenarios.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardCommByScenariosFilterSelected3.png}
+  \caption{Dashboard communications by scenarios - three selected types of scenarios in filter}
+  \label{fig:DashboardCommByScenariosFilterSelected3}
+\end{figure}
+
+After mouseover, the last item is changed (\ref{fig:DashboardCommByScenariosFilterSelected3AddNew}). 
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardCommByScenariosFilterSelected3AddNew.png}
+  \caption{Dashboard communications by scenarios - four selected types of errors in filter with the possibility of adding a new type}
+  \label{fig:DashboardCommByScenariosFilterSelected3AddNew}
+\end{figure}
+
+
+
+%----------------------------------------------------------------------------------------
+\subsection{Track-link confirmed user opens}\zlabel{subsec:DashboardMode5}
+
+The following picture \ref{fig:DashboardTrackLinksMonths} shows track link confirmed user opens for the set period (Months)
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardTrackLinksMonths.png}
+  \caption{Dashboard screen - track link confirmed user opens for the last months}
+  \label{fig:DashboardTrackLinksMonths}
+\end{figure}
+
+
+The following picture \ref{fig:DashboardTrackLinksDays} shows track link confirmed user opens for the set period (Days)
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{DashboardTrackLinksDays.png}
+  \caption{Dashboard - track link confirmed user opens for the last days}
+  \label{fig:DashboardTrackLinksDays}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+%-- Communications
+%----------------------------------------------------------------------------------------
+\newpage
+\section{Communications}
+\index{Communications}
+
+The screen \ref{fig:CommunicationsScreen} shows all communications. 
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationsScreen.png}
+  \caption{Communications screen}
+  \label{fig:CommunicationsScreen}
+\end{figure}
+
+The table allows sorting according to each column in the table, group actions over individual communications or to expand information about communications (picture \ref{fig:CommunicationsScreenExtendDetailInfo}).
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationsScreenExtendDetailInfo.png}
+  \caption{Communications screen - extended detail info about selected communication}
+  \label{fig:CommunicationsScreenExtendDetailInfo}
+\end{figure}
+
+Button Refresh (\ref{fig:CommunicationsBtnRefresh}) is used to refresh the currently loaded table.
+\begin{figure}[H]
+    \centering
+    \includegraphics{CommunicationsBtnRefresh.png}
+    \caption{Communications screen - button Refresh}
+    \label{fig:CommunicationsBtnRefresh}
+\end{figure}
+
+In the next picture \ref{fig:CommunicationsScreenWithSelectedRows} you can see the option 'Action' which applies selected action to selected communications.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{CommunicationsScreenWithSelectedRows.png}
+    \caption{Communications screen with selected rows}
+    \label{fig:CommunicationsScreenWithSelectedRows}
+\end{figure}
+
+The following menu in the picture \ref{fig:CommunicationsBtnActionWithMenu} offers several actions for group selection of communications in the table. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics{CommunicationsBtnActionWithMenu.png}
+    \caption{Communications screen - button Action with list of actions in menu}
+    \label{fig:CommunicationsBtnActionWithMenu}
+\end{figure}
+
+Actions for group selection:
+\begin{enumerate}
+    \item cancel
+    \item resend
+    \item reprocess
+    \item export
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+\subsection{Communication states}
+\index{Communications!Communication states}
+\index{Communication states}
+
+The Communication states are:
+\begin{description}
+    \item 2 - RECEIVED
+    \item 3 - COMPLETED
+    \item 4 - FAILED
+    \item 6 - DUPLICATE
+    \item 7 - COAR\_ARCHIVED
+    \item 8 - PROCESSING
+    \item 9 - BLACKLISTED
+    \item 10 - DISPATCHING
+    \item 11 - DISPATCHED
+    \item 12 - DISPATCH ERROR
+    \item 13 - CANCELED
+    \item 15 - DELIVERY FAILED
+    \item 16 - DELIVERY\_NONE
+    \item 17 - DELIVERY\_UNKNOWN
+    \item 18 - DELIVERY\_CONFIRMED!
+    \item 20 - DELIVERY\_AMBIGUOUS
+    \item 21 - ARCHIVING
+    \item 22 - COAR\_ARCH\_FAILED
+\end{description}
+
+%----------------------------------------------------------------------------------------
+\subsection{Filter}
+\label{sec:CommunicationsFilter}
+\index{Communications!Filter}
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationsScreenWithFilter.png}
+  \caption{Communications screen with tab filter}
+  \label{fig:communicationsScreenWithFilter}
+\end{figure}
+
+Filtering of loaded communications is divided into the 4 parts:
+
+\begin{enumerate}
+    \item Header
+    \item Recipient
+    \item Log
+    \item Tag
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+\subsubsection{Header}
+\index{Communications!Filter!Header}
+
+The filter allows you to enter specific communication ID, channel, status, external ID or system ID, and the send time (from - to).
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationsFilterHeader.png}
+  \caption{Communications screen - tab Header in filter}
+  \label{fig:CommunicationsFilterHeader}
+\end{figure}
+
+
+%----------------------------------------------------------------------------------------
+\subsubsection{Recipient}
+\index{Communications!Filter!Recipient}
+
+The filter allows you to enter recipient, address name, state, and message type.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationsFilterAddress.png}
+  \caption{Communications screen - tab Recipient in filter}
+  \label{fig:CommunicationsFilterAddress}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\subsubsection{Log}
+\index{Communications!Filter!Log}
+
+The filter allows you to enter origin, level or message.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationsFilterLog.png}
+  \caption{Communications screen - tab Log in filter}
+  \label{fig:CommunicationsFilterLog}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\subsubsection{Tag}
+\index{Communications!Filter!Tag}
+
+The filter allows you to enter tag.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationsFilterTag.png}
+  \caption{Communications screen tab Tag in filter}
+  \label{fig:CommunicationsFilterTag}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\subsection{Menu action - Cancel}
+
+
+The email can be canceled if it is in the state: RECEIVED, PROCESSING, COMPLETE, DISPATCHING.
+
+%----------------------------------------------------------------------------------------
+\subsection{Menu action - Resend}
+\index{Communications!Menu action!Resend}
+The sent email can be sent again via the action 'Resend'. The email will be created and the icon 'Multiple Runs' will be added to the line of the selected communication - number 1 in the picture \ref{fig:CommunicationsActionReset1}. The numbers 2 and 3 in the picture \ref{fig:CommunicationsActionReset1} (2 icons) indicates that the given communication is in the state 'Created'.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{CommunicationsActionReset1.png}
+    \caption{Communications - action resend - before}
+    \label{fig:CommunicationsActionReset1}
+\end{figure}
+
+After the email is successfully sent, the status is changed to DISPATCHED - picture \ref{fig:CommunicationsActionReset2}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{CommunicationsActionReset2.png}
+    \caption{Communications - action resend - after}
+    \label{fig:CommunicationsActionReset2}
+\end{figure}
+
+In the picture \ref{fig:CommunicationsActionReset3}, you can see when the individual sends were made.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{CommunicationsActionReset3.png}
+    \caption{Communications - action resend - result}
+    \label{fig:CommunicationsActionReset3}
+\end{figure}
+
+The email can be resend if it is in the state: COMPLETE, DISPATCHED, DISPATCH\_ERROR, DISPATCHING (more precisely, there must be an email in the communication that is in that state, the email for each address is considered the same except for some small things like a track pixel).
+
+
+%----------------------------------------------------------------------------------------
+\subsection{Menu action - Reprocess}
+\index{Communications!Menu action!Reprocess}
+
+Action 'Reprocess' allows to start the complete sending process again.
+
+Email can be processed repeatedly if it is in the following state: CANCELLED, COMPLETE, FAILED, BLACKLISTED, DISPATCHING, DISPATCH\_ERROR, DISPATCHED.
+
+Difference between 'Resend' and 'Reprocess' action: Action 'Resend' only takes the generated email and sends it to another TO address. Action 'Reprocess' generates the entire email for the same TO address again. Reprocess can be affected by changes in the scenario, script or template.
+
+%----------------------------------------------------------------------------------------
+\subsection{Menu action - Export}
+\index{Communications!Menu action!Export}
+
+Action 'Export' enables the export of selected communications to an export file.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{CommunicationsActionExportSelectType.png}
+    \caption{Communications - action export}
+    \label{fig:CommunicationsActionExportSelectType}
+\end{figure}
+
+
+In the picture \ref{fig:CommunicationsActionExportCsv} is the structure the exported CSV file.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{CommunicationsActionExportCsv.png}
+    \caption{Communications - action export - CSV file}
+    \label{fig:CommunicationsActionExportCsv}
+\end{figure}
+
+In the picture \ref{fig:CommunicationsActionExportXml} is the structure the exported XML file.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{CommunicationsActionExportXml.png}
+    \caption{Communications - action export - XML file}
+    \label{fig:CommunicationsActionExportXml}
+\end{figure}
+
+
+
+%----------------------------------------------------------------------------------------
+%-- Campaigns
+%----------------------------------------------------------------------------------------
+\newpage
+\section{Campaigns}
+\index{Campaigns}
+
+The next figure \ref{fig:CampaignsScreen} shows the screen where the campaigns are managed. By clicking the button 'Add campaign' it is possible to add a new campaign.
+Campaigns are used for scheduled sending of prepared emails.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CampaignsScreen.png}
+  \caption{Campaigns screen}
+  \label{fig:CampaignsScreen}
+\end{figure}
+
+\subsection{Add campaign}
+\index{Campaigns!Add campaign}
+On the next screen \ref{fig:CampaignsAddCampaign} you can see the first step of campaign creation. Mandatory data is the name of the campaign and the selection of the scenario with a linked template.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CampaignsAddCampaign.png}
+  \caption{Add campaign}
+  \label{fig:CampaignsAddCampaign}
+\end{figure}
+
+After entering the data and clicking on the 'Save' button, the campaign will be created and it is necessary to add more data, which are described in the following section in the 'Campaign detail'.
+
+\subsection{Campaign detail}
+\index{Campaigns!Campaign detail}
+
+This part shows the details of the campaign. It is divided into 3 parts:
+\begin{itemize}
+    \item General data
+    \item Source data 
+    \item History
+\end{itemize}
+
+\subsubsection{General data}
+\index{Campaigns!Campaign detail!General data}
+
+The following screen \ref{fig:CampaignsCampaignDetail} shows the campaign detail.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CampaignsCampaignDetail.png}
+  \caption{Detail of new campaign - general data}
+  \label{fig:CampaignsCampaignDetail}
+\end{figure}
+
+The screen shows the 'Remove campaign' button which removes the campaign. The next button 'Validate' is used to validate the whole campaign and the last button 'Start now' is used to start the processing.
+
+\subsubsection{Source data}
+\index{Campaigns!Campaign detail!Source data}
+
+In the second tab 'Source data' (picture \ref{fig:CampaignsCampaignSourceData1}) you can find 'Main source' which is needed for processing when sending the campaign.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CampaignsCampaignSourceData1.png}
+  \caption{Detail of new campaign - source data 1}
+  \label{fig:CampaignsCampaignSourceData1}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CampaignsCampaignSourceData2.png}
+  \caption{Detail of new campaign - source data 2}
+  \label{fig:CampaignsCampaignSourceData2}
+\end{figure}
+
+
+After loading and validating the JSON file (Listing \ref{lst:FileJsonExampleSourceData}), the loaded data is displayed on the screen \ref{fig:CampaignsCampaignSourceData3}.
+
+\lstinputlisting[label={lst:FileJsonExampleSourceData}, caption={JSON example for source data}]{Files/data.json}
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CampaignsCampaignSourceData3.png}
+  \caption{Detail of new campaign - source data 3}
+  \label{fig:CampaignsCampaignSourceData3}
+\end{figure}
+
+\subsubsection{History}
+\index{Campaigns!Campaign detail!History}
+
+The following screen \ref{fig:CampaignsCampaignHistory} shows the processing history of the campaign.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CampaignsCampaignHistory.png}
+  \caption{Detail of new campaign - history}
+  \label{fig:CampaignsCampaignHistory}
+\end{figure}
+
+
+
+%----------------------------------------------------------------------------------------
+%-- Statistics
+%----------------------------------------------------------------------------------------
+\newpage
+\section{Statistics}
+\index{Statistics}
+
+The statistics screen provides a display of outgoing communications processings. Groups by parameters are clickable for a deeper view of the group. Functions available from the screen:
+
+\begin{itemize}
+    \item Filter to search by different parameters
+    \item Delve into lower levels of groups
+    \item View groups, view totals for groups
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+\subsection{Filter}
+\index{Statistics!Filter}
+As we defined in section \ref{sec:CommunicationsFilter}, the filter allows you to enter e.g. specific communication ID, channel, status or external ID or system ID, and send time (from - to). Other filter tabs are also described in section \ref{sec:CommunicationsFilter}.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{StatisticsFilter.png}
+  \caption{Statistics screen - filter}
+  \label{fig:statisticsFilter}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\subsection{Group by}
+\index{Statistics!Group by}
+The resulting graphs can be grouped by
+
+\begin{enumerate}
+    \item scenarios
+    \item groups
+    \item tags
+    \item addresses
+\end{enumerate}
+
+
+%----------------------------------------------------------------------------------------
+\begin{comment}
+\subsubsection{Group by runs}
+\index{Statistics!Group by!Runs}
+If we choose group by 'Runs', we will see the following graphs (\ref{fig:StatisticsGroupByRuns}).
+
+\begin{figure}[H]
+  \includegraphics[width=\linewidth]{StatisticsGroupByRuns.png}
+  \caption{Statistics - Group by runs}
+  \label{fig:StatisticsGroupByRuns}
+\end{figure}
+
+
+In the picture \ref{fig:statisticsOverviewByAmounts} - the number of the run is on the x-axis. On the Y-axis is the number of runs.
+
+\begin{figure}[H]
+  \includegraphics[width=\linewidth]{StatisticsOverviewByAmounts.png}
+  \caption{Statistics - Overview according to amounts.}
+  \label{fig:statisticsOverviewByAmounts}
+\end{figure}
+
+In the picture \ref{fig:statisticsCommunicationDetailInTime} is the number of communications in time.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{StatisticsCommunicationDetailInTime.png}
+  \caption{Statistics - Communication detail in time (day).}
+  \label{fig:statisticsCommunicationDetailInTime}
+\end{figure}
+
+
+In the next part (picture \ref{fig:statisticsOverviewByStatuses}) there are 2 graphs. In the left graph (Overview of system statuses) are divided communications according to the state of sending the communications. In the second graph (Overview of delivery statuses) are divided communications according to the delivery state.
+
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{StatisticsOverviewByStatuses.png}
+  \caption{Statistics screen - Overview of system statuses/Overview of delivery statuses.}
+  \label{fig:statisticsOverviewByStatuses}
+\end{figure}
+
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{StatisticsTables.png}
+  \caption{Statistics screen - tables.}
+  \label{fig:statisticsTables}
+\end{figure}
+\end{comment}
+
+%----------------------------------------------------------------------------------------
+\subsubsection{'Group by' statistics}
+\index{Statistics!Group by}
+
+If we choose any of the 'group by' option, we will see the following statistics (\ref{fig:StatisticsGroupByScenariosOverviewByAmounts}):
+
+\begin{enumerate}
+    \item delivery rate
+    \item open rate
+    \item click-through rate (CTR)
+    \item click-to-open rate (CTOR)
+    \item without interaction
+    \item unopened rate
+    \item bounce rate
+    \item ambiguity rate
+\end{enumerate}
+
+\begin{figure}[H]
+  \includegraphics[width=\linewidth]{StatisticsGroupByScenariosOverviewByAmountsNew.png}
+  \caption{Statistics - Group by - Overview}
+  \label{fig:StatisticsGroupByScenariosOverviewByAmounts}
+\end{figure}
+
+In the picture \ref{fig:StatisticsGroupByScenariosCommunicationDetailInTime}, you see the following statistics: overview according to amounts and communication detail in time (day).
+
+\begin{figure}[H]
+  \includegraphics[width=\linewidth]{StatisticsGroupByScenariosCommunicationDetailInTimeNew.png}
+  \caption{Statistics - Group by - Overview according to amounts and Communication detail in time}
+  \label{fig:StatisticsGroupByScenariosCommunicationDetailInTime}
+\end{figure}
+
+
+In the picture \ref{fig:StatisticsGroupByScenariosGraphs} there are 2 graphs. In the left graph (Overview of system statuses) are scenarios divided according to the state of sending the communications. In the second graph (Overview of delivery statuses) communications are divided according to the delivery state.
+
+\begin{figure}[H]
+  \includegraphics[width=\linewidth]{StatisticsGroupByScenariosGraphs.png}
+  \caption{Statistics - Group by -  Graphs}
+  \label{fig:StatisticsGroupByScenariosGraphs}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\begin{comment}
+\subsubsection{Group by groups}
+\index{Statistics!Group by!Groups}
+
+If we choose group by 'Groups', we will see the following graphs (\ref{fig:StatisticsGroupByGroups}).
+
+\begin{figure}[H]
+  \includegraphics[width=\linewidth]{StatisticsGroupByGroups.png}
+  \caption{Statistics - Group by groups}
+  \label{fig:StatisticsGroupByGroups}
+\end{figure}
+
+In the picture \ref{fig:StatisticsGroupByGroupsOverviewByAmounts} - the number of the run is on the x-axis. On the Y-axis is the number of runs.
+
+
+\begin{figure}[H]
+  \includegraphics[width=\linewidth]{StatisticsGroupByGroupsOverviewByAmounts.png}
+  \caption{Statistics - Group by groups - Overview according to amounts.}
+  \label{fig:StatisticsGroupByGroupsOverviewByAmounts}
+\end{figure}
+
+In the picture \ref{fig:StatisticsGroupByGroupsCommunicationDetailInTime} is the number of communications in time.
+
+\begin{figure}[H]
+  \includegraphics[width=\linewidth]{StatisticsGroupByGroupsCommunicationDetailInTime}
+  \caption{Statistics - Group by groups -  Communication detail in time.}
+  \label{fig:StatisticsGroupByGroupsCommunicationDetailInTime}
+\end{figure}
+
+
+
+
+%----------------------------------------------------------------------------------------
+\subsubsection{Group by tags}
+\index{Statistics!Group by!Tags}
+
+If we choose group by 'Tags', we will see the following graphs (\ref{fig:StatisticsGroupByTags}).
+
+\begin{figure}[H]
+  \includegraphics[width=\linewidth]{StatisticsGroupByTags.png}
+  \caption{Statistics - Group by tags}
+  \label{fig:StatisticsGroupByTags}
+\end{figure}
+
+In the picture \ref{fig:StatisticsGroupByTagsOverviewByAmounts} - the number of the run is on the x-axis. On the Y-axis is the number of runs.
+
+\begin{figure}[H]
+  \includegraphics[width=\linewidth]{StatisticsGroupByTagsOverviewByAmounts.png}
+  \caption{Statistics - Group by tags - Overview according to amounts.}
+  \label{fig:StatisticsGroupByTagsOverviewByAmounts}
+\end{figure}
+
+In the picture \ref{fig:StatisticsGroupByTagsCommunicationDetailInTime} is the number of communications in time.
+
+\begin{figure}[H]
+  \includegraphics[width=\linewidth]{StatisticsGroupByTagsCommunicationDetailInTime}
+  \caption{Statistics - Group by tags -  Communication detail in time.}
+  \label{fig:StatisticsGroupByTagsCommunicationDetailInTime}
+\end{figure}
+
+
+%----------------------------------------------------------------------------------------
+\subsubsection{Group by addresses}
+\index{Statistics!Group by!Addresses}
+
+If we choose group by 'Addresses', we will see the following graphs (\ref{fig:StatisticsGroupByAddresses}).
+
+\begin{figure}[H]
+  \includegraphics[width=\linewidth]{StatisticsGroupByAddresses.png}
+  \caption{Statistics - Group by addresses}
+  \label{fig:StatisticsGroupByAddresses}
+\end{figure}
+
+In the picture \ref{fig:StatisticsGroupByAddressesOverviewByAmounts} - the number of the run is on the x-axis. On the Y-axis is the number of runs.
+
+\begin{figure}[H]
+  \includegraphics[width=\linewidth]{StatisticsGroupByAddressesOverviewByAmounts.png}
+  \caption{Statistics - Group by addresses - Overview according to amounts.}
+  \label{fig:StatisticsGroupByAddressesOverviewByAmounts}
+\end{figure}
+
+In the picture \ref{fig:StatisticsGroupByAddressesCommunicationDetailInTime} is the number of communications in time.
+
+\begin{figure}[H]
+  \includegraphics[width=\linewidth]{StatisticsGroupByAddressesCommunicationDetailInTime}
+  \caption{Statistics - Group by addresses -  Communication detail in time.}
+  \label{fig:StatisticsGroupByAddressesCommunicationDetailInTime}
+\end{figure}
+\end{comment}
+
+%----------------------------------------------------------------------------------------
+%-- Configuration
+%----------------------------------------------------------------------------------------
+\newpage
+\section{Configuration}
+\index{Configuration}
+
+In 'Configuration' section of the menu, we can view and manage scenarios, templates, scripts, files, and track links.
+%----------------------------------------------------------------------------------------
+\subsection{Scenarios}
+\index{Scenarios}
+\index{Configuration!Scenarios}
+\index{Configuration!Scenarios!Add new scenario}
+\index{Configuration!Scenarios!Edit}
+
+Based on the communication data, a processing scenario is selected. The scenario as the main determines the script to compose the outgoing message.
+It is possible to set values for various constants for the scenario, which are then used in scripts or further processing.
+
+In the picture \ref{fig:ConfigurationScenarios}, a list of scenarios is displayed.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationScenarios.png}
+  \caption{Scenarios screen}
+  \label{fig:ConfigurationScenarios}
+\end{figure}
+
+In the following picture \ref{fig:ConfigurationScenariosFilter} there is a basic filter that is used to search for scenarios. You can enter the name of the scenario and the type of channel.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationScenariosFilter.png}
+  \caption{Scenarios screen - filter}
+  \label{fig:ConfigurationScenariosFilter}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\subsubsection{Add new scenario}
+\index{Add new scenario}
+
+After clicking the 'Add scenario' button in the picture \ref{fig:ConfigurationScenarios}, the following \ref{fig:ConfigurationScenariosAdd} screen will be displayed for adding a new scenario.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationScenariosAdd.png}
+  \caption{Scenario screen - add new}
+  \label{fig:ConfigurationScenariosAdd}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\paragraph{Basic information} \mbox{} \newline
+When adding a new scenario, it is necessary to fill in all mandatory fields.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationScenariosAdd2.png}
+  \caption{Scenario screen - add new - required fields}
+  \label{fig:ConfigurationScenariosAdd2}
+\end{figure}
+
+After creating a new scenario, the new scenario is disabled (\ref{fig:ConfigurationScenariosAdd3}). For enabling the scenario, it is necessary to toggle the 'Enabled' switch.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationScenariosAdd3.png}
+  \caption{Scenario screen - created of new scenario}
+  \label{fig:ConfigurationScenariosAdd3}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\subsubsection{Scenario - edit}
+
+In scenarios, you can edit its constants, custom blacklist and whitelist. The constants as shown on figure \ref{fig:ScenarioConstants} have their default values as specified in the left column and can be modified when adding to the right column using the 'Add' button. The screenshot shows modified constants for the email and PDF signing, and turning on the trackPixel.  
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ScenarioConstants.png}
+  \caption{Scenario screen - constants}
+  \label{fig:ScenarioConstants}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\begin{comment}
+\subsubsubsection{Conditions}
+\index{Conditions}
+
+Next, it is necessary to set the conditions for use, after creation they are set by default (\ref{fig:ConfigurationScenariosAdd4}). It is usually set to FALSE.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationScenariosAdd4.png}
+  \caption{Scenarios screen - created of new scenario - conditions.}
+  \label{fig:ConfigurationScenariosAdd4}
+\end{figure}
+
+When adding/editing a scenario, it is possible to specify the conditions under which the given scenario will be used. A good helper is the table where the Script builder is located.
+After clicking on 'Add step' in the table, the requested script is added to the new line.
+
+It is also possible to enter the condition manually, the auto complete help also helps with the description (picture \ref{fig:ConfigurationScenariosAdd5}).
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationScenariosAdd5.png}
+  \caption{Scenarios screen - created of new scenario - conditions - edit.}
+  \label{fig:ConfigurationScenariosAdd5}
+\end{figure}
+\end{comment}
+
+
+
+
+
+%----------------------------------------------------------------------------------------
+\subsection{Templates}
+\index{Templates}
+\index{Configuration!Templates}
+
+The picture \ref{fig:ConfigurationTemplateList} shows a list of templates which is under 'Templates' section.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationTemplateList.png}
+  \caption{Template screen}
+  \label{fig:ConfigurationTemplateList}
+\end{figure}
+
+In the following picture \ref{fig:ConfigurationTemplateFilter} there is a basic filter that is used to search for templates. You can enter the name of the template.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationTemplateFilter.png}
+  \caption{Template - filter}
+  \label{fig:ConfigurationTemplateFilter}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\subsubsection{Create new template}
+\index{Configuration!Templates!Create new template}
+
+
+After clicking the 'Add template' button in the picture \ref{fig:ConfigurationTemplateList}, the following \ref{fig:ConfigurationTemplateNew1} screen will be displayed for adding new template.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationTemplateNew1.png}
+  \caption{Template - add new}
+  \label{fig:ConfigurationTemplateNew1}
+\end{figure}
+
+
+\paragraph{General data}\mbox{} \newline
+After creating the new template, the following screen will be displayed  (\ref{fig:ConfigurationTemplateNew2}).
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationTemplateNew2.png}
+  \caption{Template - general data}
+  \label{fig:ConfigurationTemplateNew2}
+\end{figure}
+
+The screen displays basic information about the template, such as the name, description of the template and provides information about the creation time and the last time of modification of the template.
+
+\subparagraph{Duplicate}\mbox{} \newline
+The button 'Duplicate' creates a duplicate template from the current one.
+
+\subparagraph{Validate}\mbox{} \newline
+The button 'Validate' validates the current template - it checks whether it is correct and free of errors.
+
+\subparagraph{Remove templates}\mbox{} \newline
+The button 'Remove template' removes the current template.
+
+\subparagraph{Save all}\mbox{} \newline
+The button 'Save all' saves all unsaved changes.
+
+\subparagraph{Refresh all}\mbox{} \newline
+The button 'Refresh all' will restore all data from the server.
+
+\subparagraph{Cancel}\mbox{} \newline
+The button 'Cancel' cancels all unsaved changes.
+
+
+%----------------------------------------------------------------------------------------
+\subsubsection{Edit}
+\index{Template data}
+\index{Configuration!Templates!Edit}
+
+\paragraph{Template data}
+
+Data/variables can be edited in the 'Template data' tab which then can be used in the 'Design' folder.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationTemplateData.png}
+  \caption{Template - template data}
+  \label{fig:ConfigurationTemplateData}
+\end{figure}
+
+\paragraph{Main source}\mbox{} \newline
+The data source for the template can be either key-value pairs, CSV or JSON.
+
+
+\subparagraph{CSV}\mbox{} \newline
+\index{CSV}
+\index{Configuration!Templates!Main source!CSV}
+
+In next listing \ref{lst:FileCsvExample1}, we can see CSV example for import in Main source.
+
+\lstinputlisting[label={lst:FileCsvExample1}, caption={CSV example}]{Files/TemplateExample.csv}
+
+After clicking on the button 'Choose', we will load a CSV file. 
+
+In the next step \ref{fig:ConfigurationTemplateDataCsvParsing}, it is necessary to set the delimiter, specify the string delimiter and indicate whether the file contains a header  and set the flag indicating whether the file contains a header.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationTemplateDataCsvParsing.png}
+  \caption{Template - CSV template data - parsing}
+  \label{fig:ConfigurationTemplateDataCsvParsing}
+\end{figure}
+
+For the sample CSV file, it is necessary to set that the file contains a header and the delimiter is a semicolon.
+After successful loading, we will see the data on the screen \ref{fig:ConfigurationTemplateDataCsvLoaded}. You will see that 4 new variables have been created, which will be later used in the design (\ref{fig:ConfigurationTemplateDesign2}) or 'Email params'.
+The variable name is taken from the 'Custom column name' column.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationTemplateDataCsvLoaded.png}
+  \caption{Template - CSV template data - loaded}
+  \label{fig:ConfigurationTemplateDataCsvLoaded}
+\end{figure}
+
+
+From our sample file, these are the four variables:
+\begin{itemize}
+    \item First name
+    \item Last name
+    \item Company
+    \item Email
+\end{itemize}
+
+
+\subparagraph{JSON}\mbox{} \newline
+\index{JSON}
+\index{Configuration!Templates!Main source!JSON}
+
+In next listing \ref{lst:FileJsonExample1}, we can see JSON example for import in Main source.
+
+\lstinputlisting[label={lst:FileJsonExample1}, caption={JSON example}]{Files/TemplateExample.json}
+
+After clicking on the button 'Choose', we will load a JSON file. 
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{ConfigurationTemplateDataJsonLoaded.png}
+  \caption{Template - JSON template data - loaded}
+  \label{fig:ConfigurationTemplateDataJsonLoaded}
+\end{figure}
+
+
+From our sample file, these are the four variables:
+\begin{itemize}
+    \item First name
+    \item Last name
+    \item Company
+    \item Email
+\end{itemize}
+
+\paragraph{Email params}\mbox{} \newline
+This section offers the possibility to enter the subject of the message and the list of recipients.
+We can use variables created from CSV/JSON files.
+
+
+\begin{figure}[H]
+    \centering
+  \includegraphics[width=\linewidth]{ConfigurationTemplateEmailParams.png}
+  \caption{Email params in template data}
+  \label{fig:ConfigurationTemplateEmailParams}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\paragraph{Design}
+\index{Design}
+In the screen \ref{fig:ConfigurationTemplateDesign}, you can design an email template and you can also use variables from the 'Template data' tab .
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationTemplateDesign.png}
+  \caption{Empty template design}
+  \label{fig:ConfigurationTemplateDesign}
+\end{figure}
+
+
+On the following images \ref{fig:ConfigurationTemplateDesign2_AddParameter} and \ref{fig:ConfigurationTemplateDesign2}, there are examples of how variables/parameters are added to the design.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationTemplateDesign2_AddParameter.png}
+  \caption{Template - design - use created parameter in template}
+  \label{fig:ConfigurationTemplateDesign2_AddParameter}
+\end{figure}
+
+In the image \ref{fig:ConfigurationTemplateDesign2}, you can see the resulting design with the used variables.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationTemplateDesign2.png}
+  \caption{Template - design - used paremeters in template }
+  \label{fig:ConfigurationTemplateDesign2}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\paragraph{Attachments}
+\index{Attachments}
+
+In this tab (\ref{fig:ConfigurationTemplateAttachments}) you can add the attachments that will be send with the email.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationTemplateAttachments.png}
+  \caption{Attachments}
+  \label{fig:ConfigurationTemplateAttachments}
+\end{figure}
+
+In the picture \ref{fig:ConfigurationAttachmentsFromDevice} you can see a loaded attachment.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ConfigurationAttachmentsFromDevice.png}
+  \caption{Attachments - a loaded attachment}
+  \label{fig:ConfigurationAttachmentsFromDevice}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\paragraph{Images}
+\index{Images}
+
+In this tab (\ref{fig:ConfigurationTemplateImages}) you can add images that will be send with the email.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{ConfigurationTemplateImages.png}
+    \caption{Images}
+    \label{fig:ConfigurationTemplateImages}
+\end{figure}
+
+
+%----------------------------------------------------------------------------------------
+\subsection{Scripts}
+\index{Scripts}
+\index{Configuration!Scripts}
+
+The script is implemented in JavaScript which provides a wide range of options for processing incoming communication.
+The task of the script is to compile the MIME/SMS and set the parameters of the message to be sent.
+The editor provides an inline helper to find the function and a helper to call the function.
+
+In the following picture \ref{fig:ConfigurationScriptsList} you can see the list of scripts. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{ConfigurationScriptsList.png}
+    \caption{Script - list}
+    \label{fig:ConfigurationScriptsList}
+\end{figure}
+
+\subsubsection{Constants}
+\index{Constants}
+\index{Configuration!Scripts!Constants}
+
+In the following picture \ref{fig:ConfigurationScriptsConstants} you can see the list of constants. Constants can be used in script.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{ConfigurationScriptsConstants.png}
+    \caption{Script - constants}
+    \label{fig:ConfigurationScriptsConstants}
+\end{figure}
+
+
+
+\subsubsection{Create a new script}
+\index{Configuration!Scripts!Create new script}
+
+On the screen \ref{fig:ConfigurationScriptsList} there is an 'Add script' button to add a new script. When clicked the button 'Add script', a screen \ref{fig:ConfigurationScriptsAddNew1}  for creating a new script is displayed, where all required fields must be filled in.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{ConfigurationScriptsAddNew1.png}
+    \caption{Script - add script}
+    \label{fig:ConfigurationScriptsAddNew1}
+\end{figure}
+
+After filling in the script name and description, it is possible to save the script and continue creating. After saving the script, the 'Script header' tab is displayed, see image \ref{fig:ConfigurationScriptsAddNew2ScriptHeader}. The tab 'Script header'  offers to change the script name, script description and then 2 switches to 'Save to COAR' and 'Send email'.
+%\mbox{} \newline
+\paragraph{Switch - Save to COAR} - if switch is turned off and this script is used in the communication, the communication is processed but will not be stored on COAR. \paragraph{Switch - Send email} - If switch is turned off and this script is used in the communication, the communication is processed and ready but the email is not sent.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{ConfigurationScriptsAddNew2ScriptHeader.png}
+    \caption{Script - add new - script header}
+    \label{fig:ConfigurationScriptsAddNew2ScriptHeader}
+\end{figure}
+
+In the following picture \ref{fig:ConfigurationScriptsAddNew2Script} there is a 'Script builder' in which it is possible to choose what commands a given script will execute when processing a given communication.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{ConfigurationScriptsAddNew2Script.png}
+    \caption{Script - add new - script}
+    \label{fig:ConfigurationScriptsAddNew2Script}
+\end{figure}
+
+In the following image \ref{fig:ConfigurationScriptsAddNew2Script} you can find the following script:
+
+\begin{lstlisting}[language=Java, label={lst:ScriptExample1}, caption={Script example}]
+ to(); // adresa "TO" z poziadavky
+ text(); // nastavi text emailu z poziadavky
+ html(); // html text emailu z poziadavky
+ subject(); // subjekt z poziadavky
+ from(); 
+ cc();
+ returnPath(); 
+ replyTo(); 
+ smtpServer(); // pouzit standardny smtp server
+ attachment(); // prilohy z poziadavky
+ trackPixel(); // nastavi track pixel ak je v HTML
+\end{lstlisting}
+
+The given commands are executed if the given script is assigned to some communication. For example, if an email doesn't have a trackPixel, it will add one, or we can change its Subject or ReplyTo.
+When working in the 'Script builder' there is a table at the top where all the commands we can use are listed but we can also write commands manually with the help of auto complete.
+
+%----------------------------------------------------------------------------------------
+\subsection{Files}
+\index{Files}
+\index{Configuration!Files}
+
+\subsubsection{Images}
+\index{Images}
+\index{Configuration!Files!Images}
+
+The screen \ref{fig:ConfigurationsGalleryImages} is used to manage images which can then be used in templates. The screen contains a basic filter to search by image name.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{ConfigurationsGalleryImages.png}
+    \caption{Images}
+    \label{fig:ConfigurationsGalleryImages}
+\end{figure}
+
+
+\subsubsection{Attachments}
+\index{Attachments}
+\index{Configuration!Files!Attachments}
+
+The screen \ref{fig:ConfigurationsGalleryAttachments} is used to manage attachments which can then be used in templates. The screen contains a basic filter to search by attachment name.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{ConfigurationsGalleryAttachments.png}
+    \caption{Attachments}
+    \label{fig:ConfigurationsGalleryAttachments}
+\end{figure}
+
+
+%----------------------------------------------------------------------------------------
+\subsection{TrackLinks}
+\index{TrackLinks}
+\index{Configuration!TrackLinks}
+
+Track links are used to track whether a user has clicked on a link provided in an email. A list of created track links can be found in the \textit{Configuration > TrackLinks} section, where the track link name, URL (the address to which the user will be redirected after clicking the link), Title (the tooltip text that appears when you hover over the link), Type, Scenario, and the "Open in a new window" flag are listed in a table.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{TrackLinks.png}
+    \caption{TrackLinks}
+    \label{fig:TrackLinks}
+\end{figure}
+
+\subsubsection{Create a track link}
+\index{Configuration!TrackLinks!Create a track link}
+
+There are two ways to create a track link: using the "Create TrackLink" button in the Configuration > TrackLinks section, or while editing the template's graphic design.
+
+The required fields when creating a track link are its Name and the URL to which the link will point. Optional fields include the Title (tooltip text that appears when you hover over the link) and the "Open in a new window" checkbox, which opens the link in a new browser window.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{CreateTrackLink.png}
+    \caption{Create a track link}
+    \label{fig:CreateTrackLink}
+\end{figure}
+
+\subsubsection{Using a track link in a template}
+\index{Configuration!TrackLinks!Using a track link}
+
+Once a track link has been created, it can then be used in a template - in the body of the email itself. To insert it into an email, go to the "Design" tab in the template details and select the text or image you want to turn into a link-after selecting it, a context menu will appear; click the "Track Links" button to assign an existing track link to the link or create a new one.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{TrackLinkTemplate.png}
+    \caption{Apply a track link on a text in a template}
+    \label{fig:TrackLinkTemplate}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{TrackLinkTemplate2.png}
+    \caption{Apply a track link on a image in a template}
+    \label{fig:TrackLinkTemplate2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{TrackLinkTemplateAction.png}
+    \caption{Track link - existing or new}
+    \label{fig:TrackLinkTemplateAction}
+\end{figure}
+
+When you select the "Select existing TrackLink" option, a window will appear where you must select the link you want to use in the template from the existing links in the "List of trackLinks" field. Once selected, its details - such as the name and URL - will be displayed below. You can further specify the portion of the URL that the tracking link will point to, starting from the root URL. For example, as shown in the image, the value "/support" was added to the root URL https://domail.io in the URL field. You can also use the dropdown menu to dynamically set parameters in this URL.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{TrackLinkSelectExisting.png}
+    \caption{Track link - select existing track link}
+    \label{fig:TrackLinkSelectExisting}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{TrackLinkSelectExisting2.png}
+    \caption{Track link - details of existing track link}
+    \label{fig:TrackLinkSelectExisting2}
+\end{figure}
+
+When you select the "Create TrackLink" action, fields will appear just as they do when creating a track link in the \textit{Configuration > TrackLinks} section. After clicking "Save", a track link will be created in the list of track links; you must then click "Insert", which will apply the created track link to the selected text or image.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{TrackLinkCreateNew.png}
+    \caption{Track link - create a new track link}
+    \label{fig:TrackLinkCreateNew}
+\end{figure}
+
+
+\subsubsection{Activation of track links}
+\index{Configuration!TrackLinks!Activation of track links}
+
+To enable track links, you must set the trackLink() function in the script.
+
+\subsubsection{Enabling automatic track links in a scenario}
+\index{Configuration!TrackLinks!Enabling automatic track links in a scenario}
+
+If you do not want to define your own track links, you can use the feature to create automatic track links, which are generated for every link used in the body of the email. To enable this feature, set the \textit{trackLink.standard.all} constant to true in the details of the relevant scenario (check the box to the left of the constant name > click the "Add" button > in the "Selected constants with custom value" section, change the value of this constant from false to true > save the scenario).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{TrackLinkConstants.png}
+    \caption{Track link - constants}
+    \label{fig:TrackLinkConstants}
+\end{figure}
+
+\subsubsection{Overview of track links in a communication}
+\index{Configuration!TrackLinks!Overview of track links in a communication}
+
+After launching a campaign using track links in the template, we can then view the details of the track links used in the communication details. This table also includes any track pixels that may have been used (an entry with a positive flag in the "TrackPixel" column). If a track link was opened by a person, a positive flag is set in the "Opened by user" column, and the date and time it was opened are displayed in the "Timestamp of opening by user" column.
+
+When you expand a track link record, you can view additional information such as the time of the first call, the time of the last call, the total number of calls, the average time to click, or details about the calling device.
+
+In the caller device details, the "Evaluated Type" section shows whether the track link was opened by a person or a bot (email server). This type can be manually changed using the "Change Evaluated Type to Bot/User" button.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{TrackLinkCommunicationDetail.png}
+    \caption{Track links in communication detail}
+    \label{fig:TrackLinkCommunicationDetail}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{TrackLinkCommunicationDetail2.png}
+    \caption{Track link - detail}
+    \label{fig:TrackLinkCommunicationDetail2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{TrackLinkCommunicationDetail3.png}
+    \caption{Caller detail}
+    \label{fig:TrackLinkCommunicationDetail3}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\subsection{Track pixel}
+\index{Track pixel}
+\index{Configuration!Track pixel}
+
+A track pixel is a type of track link used to determine whether a given email has been opened. To configure it for a specific email, go to the scenario details and set the \textit{trackPixel.standard.add} constant to true (check the box to the left of the constant name > click the "Add" button > in the "Selected constants with custom value" section, change the value of this constant from false to true > save the scenario). Enabling this parameter adds track links named tp-first and tp-last to the beginning and end of the email.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{TrackLinkConstants.png}
+    \caption{Track pixel - constants}
+    \label{fig:TrackPixelConstants}
+\end{figure}
+
+After launching a campaign that uses track pixels in the scenario, we can then view the tracking pixel details in the communication details.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{TrackPixel.png}
+    \caption{Track pixel in communication detail}
+    \label{fig:TrackPixel}
+\end{figure}
+
+
+\subsubsection{Activation of track pixel}
+
+To enable track pixel, you must set the trackPixel() function in the script.
+
+%----------------------------------------------------------------------------------------
+%-- Administration
+%----------------------------------------------------------------------------------------
+\newpage
+\section{Administration}
+\index{Administration}
+
+%----------------------------------------------------------------------------------------
+\subsection{Users}
+\index{Users}
+\index{Administration!Users}
+
+The screen \ref{fig:AdministrationUsers} shows the users of the system.
+The screen contains a basic filter to search by user name.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationUsers.png}
+    \caption{Users}
+    \label{fig:AdministrationUsers}
+\end{figure}
+
+\subsubsection{User detail}
+\index{User detail}
+
+In the following image \ref{fig:AdministrationUserDetail} you can see a detail of the system user with the assigned role which can be changed.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationUserDetail.png}
+    \caption{User detail}
+    \label{fig:AdministrationUserDetail}
+\end{figure}
+
+It is also possible to assign not only the role but also permissions to a specific scenario, group, and category via 'Special Access Rules'.
+The user can also be blocked via the 'Enabled' switch.
+
+%----------------------------------------------------------------------------------------
+\subsection{Roles}
+\index{Roles}
+\index{Administration!Roles}
+
+In the following image \ref{fig:AdministrationRoles} you can  manage 'Roles' in the doMail system.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationRoles.png}
+    \caption{Roles}
+    \label{fig:AdministrationRoles}
+\end{figure}
+
+\subsubsection{New Role} 
+\index{New Role}
+
+In the following image \ref{fig:AdministrationNewRole} you can create new role -  button 'Add role'.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationNewRole.png}
+    \caption{Roles - New role}
+    \label{fig:AdministrationNewRole}
+\end{figure}
+
+In the following image \ref{fig:AdministrationNewRole_specialAccessRules} you can assign permissions to a specific scenario, group, and category via 'Special Access Rules'.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[]{AdministrationNewRole_specialAccessRules.png}
+    \caption{Roles - New role - special access rules}
+    \label{fig:AdministrationNewRole_specialAccessRules}
+\end{figure}
+
+\subsubsection{Role detail} 
+\index{Role detail}
+
+In the following image \ref{fig:AdministrationRoleDetail} you can see role detail. You can change this role, for example you can change name, description, roles, and special access rules. You can delete the role using the 'Delete role' button.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationRoleDetail.png}
+    \caption{Roles detail}
+    \label{fig:AdministrationRoleDetail}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\subsection{Monitoring}
+\index{Monitoring}
+\index{Administration!Monitoring}
+
+This page shows a basic overview of how the doMail server works. It is divided into several parts.
+
+\begin{comment}
+\subsubsection{Services} 
+\index{Services}
+
+The following image \ref{fig:AdministrationMonitoringServices} shows a list of services running in the background. Individual services of the doMail server can be refreshed and purged of pending messages.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationMonitoringServices.png}
+    \caption{Monitoring - services}
+    \label{fig:AdministrationMonitoringServices}
+\end{figure}
+\end{comment}
+
+\subsubsection{Queues}
+\index{Queues}
+\index{ActiveMQ}
+
+The following image \ref{fig:AdministrationMonitoringQueues} shows a list of queues running in the ActiveMQ. Individual queues can be cleared via the button 'Purge pending messages'.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationMonitoringQueues.png}
+    \caption{Monitoring - queues}
+    \label{fig:AdministrationMonitoringQueues}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\subsection{Blacklist}
+\index{Blacklist}
+\index{Administration!Blacklist}
+
+The doMail system includes the functionality to block certain addresses that are specified in the blacklist. The following image \ref{fig:AdministrationBlacklist} shows a list of blocked email address.
+Adding another entry to the blacklist is realized on the server side. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationBlacklist.png}
+    \caption{Blacklist}
+    \label{fig:AdministrationBlacklist}
+\end{figure}
+
+
+
+%----------------------------------------------------------------------------------------
+\subsection{Whitelist}
+\index{Whitelist}
+\index{Administration!Whitelist}
+
+The following image \ref{fig:AdministrationWhitelist} shows a list of allowed email addresses. Whitelist is a list of addresses to which you will be allowed to send email. This means that if Whitelist is enabled and the email address is not in the list, the email will not be sent.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationWhitelist.png}
+    \caption{Whitelist}
+    \label{fig:AdministrationWhitelist}
+\end{figure}
+
+If there is a message at the header saying 'Whitelist is not active...'.
+To enable Whitelist, the 'app.whitelist.global.active' setting (picture \ref{fig:AdministrationWhitelist_setttings}) needs to be set to TRUE in the global settings. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[]{AdministrationWhitelist_setttings.png}
+    \caption{Whitelist - on/off in setttings}
+    \label{fig:AdministrationWhitelist_setttings}
+\end{figure}
+
+\subsubsection{Whitelist data item}
+
+In the following picture \ref{fig:AdministrationWhitelistDataItem} you can see the detail of the specific email.  In the detail you can either enable/disable the whitelist for the email or delete this whitelist item.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationWhitelistDataItem.png}
+    \caption{Whitelist data item}
+    \label{fig:AdministrationWhitelistDataItem}
+\end{figure}
+
+
+
+%----------------------------------------------------------------------------------------
+\begin{comment}
+\subsection{Settings}
+\index{Settings}
+\index{Administration!Settings}
+
+In this part of the system (image \ref{fig:AdministrationSettings}) there are settings that can be changed by the user. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationSettings.png}
+    \caption{Settings}
+    \label{fig:AdministrationSettings}
+\end{figure}
+
+It is divided into 4 parts:
+\begin{enumerate}
+    \item Main
+    \item Debug
+    \item SMTP
+    \item DKIM
+\end{enumerate}
+
+Each item has expanding information in the tooltip above the row (picture \ref{fig:AdministrationSettingsTooltipInfo}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationSettingsTooltipInfo.png}
+    \caption{Settings}
+    \label{fig:AdministrationSettingsTooltipInfo}
+\end{figure}
+
+A more detailed description of each parameter in the settings can be found in the administrator's technical manual.
+
+\subsubsection{Main}
+
+In this part of the 'MAIN' settings - the following images \ref{fig:AdministrationSettingsMain1}, \ref{fig:AdministrationSettingsMain2}, \ref{fig:AdministrationSettingsMain3}, and \ref{fig:AdministrationSettingsMain4} are mainly the settings for the doMail server.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationSettingsMain1.png}
+    \caption{Settings - Main 1}
+    \label{fig:AdministrationSettingsMain1}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationSettingsMain2.png}
+    \caption{Settings - Main 2}
+    \label{fig:AdministrationSettingsMain2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationSettingsMain3.png}
+    \caption{Settings - Main 3}
+    \label{fig:AdministrationSettingsMain3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationSettingsMain4.png}
+    \caption{Settings - Main 4}
+    \label{fig:AdministrationSettingsMain4}
+\end{figure}
+
+
+\subsubsection{Debug}
+\index{Debug}
+In this section are the settings for the 'Debug' mode.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationSettingsDebug.png}
+    \caption{Settings - Debug}
+    \label{fig:AdministrationSettingsDebug}
+\end{figure}
+
+\subsubsection{SMTP}
+\index{SMTP}
+In this section are the settings for 'SMTP'.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationSettingsSMTP1.png}
+    \caption{Settings - SMTP 1}
+    \label{fig:AdministrationSettingsSMTP1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationSettingsSMTP2.png}
+    \caption{Settings - SMTP 2}
+    \label{fig:AdministrationSettingsSMTP2}
+\end{figure}
+
+\subsubsection{DKIM}
+\index{DKIM}
+In this section are the settings for 'DKIM'.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationSettingsDKIM.png}
+    \caption{Settings - DKIM}
+    \label{fig:AdministrationSettingsDKIM}
+\end{figure}
+\end{comment}
+
+%----------------------------------------------------------------------------------------
+\subsection{Certificates}
+\index{Certificates}
+\index{Administration!Certificates}
+
+Certificates are managed in this part of the system.
+
+\subsubsection{Domail certificates}
+
+In the following picture \ref{fig:AdministrationCertificatesDomailCertificates} you can see the management of certificates that are uploaded to the doMail server and then can be used for processing.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationCertificatesDomailCertificates.png}
+    \caption{Certificates - Domail certificates}
+    \label{fig:AdministrationCertificatesDomailCertificates}
+\end{figure}
+
+After clicking on the button '+', the window from the picture will be displayed \ref{fig:AdministrationCertificatesDomailCertificatesWizzardStep1}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationCertificatesDomailCertificatesWizzardStep1.png}
+    \caption{Certificates - Domail certificates - wizzard}
+    \label{fig:AdministrationCertificatesDomailCertificatesWizzardStep1}
+\end{figure}
+
+After clicking on the button 'Next', a dialog will be displayed to read the certificate (file with the PEM attachment).
+
+
+\subsubsection{DKIM}
+\index{DKIM}
+
+DKIM is a technology for increasing the trustworthiness of emails, which helps to detect spoofed messages. The sent message is signed by the SMTP server with the private key of the sender's domain. This signature is stored in the email header. The receiving server compares this signature with the public key stored in the domain's DNS records. By matching the signature, it is proven that the email actually originated from the sender's domain and was not modified during the transmission of the message.
+
+In the following picture \ref{fig:AdministrationCertificatesDKIM} you can see the management of DKIM certificates that are uploaded to the DoMail server and then can be used for processing.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationCertificatesDKIM.png}
+    \caption{Certificates - DKIM}
+    \label{fig:AdministrationCertificatesDKIM}
+\end{figure}
+
+After clicking on the button '+', the window from the picture will be displayed \ref{fig:AdministrationCertificatesDKIM_addNew}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{AdministrationCertificatesDKIM_addNew.png}
+    \caption{Certificates - DKIM - wizzard}
+    \label{fig:AdministrationCertificatesDKIM_addNew}
+\end{figure}
+
+After clicking on the button 'Next', a dialog will be displayed to read the DKIM certificate (file with the PEM attachment).\newpage
+
+%----------------------------------------------------------------------------------------
+%-- Use cases
+%----------------------------------------------------------------------------------------
+\newpage
+\section{Use cases}
+\index{Use cases}
+
+\subsection{Creating a campaign}
+\index{Use cases!Creating a campaign}
+
+A prerequisite for creating a campaign is creating a scenario that will be used in the campaign. This scenario must also be assigned a template, which defines the email's graphic design, and a script that specifies the procedure for processing emails.
+
+\subsubsection{Creating a Template}
+A template can be created in the Configuration > Templates section by clicking the "Add template" button where the "Name" field is required and the "Description" field is optional. After saving, a window for editing the details of the created template will appear. 
+On the "Input Data" tab, you must define the main data source for the template in the form of key-value pairs, CSV, or JSON. Values from the main data source can then be linked in the "Email Parameters" section to the Send To, Subject, and Address name fields. 
+  
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=25em]{EmailFields.png}
+    \label{fig:EmailFields}
+\end{figure}
+
+Attachments and images for the email can be uploaded on the "Attachments" and "Images" tabs, respectively, either directly from your disk or from the Gallery located in the Configuration > Gallery section. 
+On the "Graphic Design" tab, you can edit the body of the email itself. Using the "Add Parameter" dropdown, you can add parameter values from a defined data source. From the "Gallery" dropdown, you can add images that are assigned to the template in the "Images" tab. 
+ 
+Using a key-value pair as the primary data source and linking it to email parameters: 
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Campaign1.png}
+    \label{fig:Campaign1}
+\end{figure}
+ 
+Using CSV as the main data source and linking it to email parameters (CSV provided as listing): 
+ 
+\lstinputlisting[label={lst:CSVMainDataSource}, caption={CSV main data source}]{Files/main.csv}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Campaign2.png}
+    \label{fig:Campaign2}
+\end{figure}
+
+
+Using parameters from the main data source in the email design:
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Campaign3.png}
+    \label{fig:Campaign3}
+\end{figure}
+  
+You can test the template's validity by clicking the "Validate" button.
+
+
+\subsubsection{Creating a script}
+A script can be created in the Configuration > Scripts section by clicking the "Add script" button, where the "Script name" field is required and the "Description" field is optional. When creating a script, you can also save it to COAR or IXOS, and by checking the "Send email" and "Send SMS" boxes, you can enable the sending of emails or SMS messages, if specified in the body of the script. If the "Send email" checkbox is not selected, emails in the campaign will not be sent.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Campaign4.png}
+    \label{fig:Campaign4}
+\end{figure}
+  
+The script body itself can be edited after creating the script by clicking the "Save" button - script editing is performed on the Script tab in the script details. The default script body looks as follows: 
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Campaign5.png}
+    \label{fig:Campaign5}
+\end{figure}
+  
+There are also two pre-built scripts available: "Default script1" and "Default script for requests received via SMTP2." 
+
+
+\subsubsection{Creating a scenario}
+A scenario can be created in the Configuration > Scenarios section by clicking the "Add scenario" button, where the required fields are Scenario (represents the scenario name), Type (SOAP/REST, SOAP/REST with template, SMTP) - when creating a campaign, you must select the "SOAP/REST with Template" type, Script (a dropdown list of existing scripts), and for the "SOAP/REST with Template" type, the Template selection is also a required field. Other optional fields include Description, and the Priority toggle. 
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Campaign6.png}
+    \label{fig:Campaign6}
+\end{figure}
+  
+After creating the scenario, you must activate it in the scenario details using the Enabled toggle. 
+  
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Campaign7.png}
+    \label{fig:Campaign7}
+\end{figure}
+ 
+\subsubsection{Creating a Campaign}
+To create a campaign, click the "Add campaign" button on the Campaigns tab and fill in the required fields: Campaign name and the Scenario to be used in the campaign. Other optional fields include Description, Schedule (the date and time when the campaign will start), and the Paused toggle, which pauses the campaign. 
+Click the "Save" button to create the campaign. 
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Campaign8.png}
+    \label{fig:Campaign8}
+\end{figure}
+ 
+\subsubsection{Details of the Created Campaign}
+The campaign details page contains three tabs with campaign data: General Information, Source Data, and History. Above the campaign name there are buttons that allow you to launch, validate, or delete the campaign.  
+
+\subsubsection{General Information}
+In addition to the information entered when creating the campaign, the General Information tab contains the following fields: Template (a read-only field containing the name of the template associated with the given scenario), Created and Created By (when and by whom the campaign was created), Modified and Modified By (when and by whom the campaign was modified). 
+   
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Campaign9.png}
+    \label{fig:Campaign9}
+\end{figure}
+
+\subsubsection{Source Data}
+On this tab, you must specify the main data source - i.e., the email addresses to which the campaign will be sent - along with any additional data defined in the template. Based on the definition specified in the template (template details > Template Data tab), you must enter or upload the source data - this can be in key-value, CSV, or JSON format. 
+
+Example for the key-value type: 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Campaign10.png}
+    \label{fig:Campaign10}
+\end{figure}
+   
+Example for CSV: 
+Main data source  
+ 	 
+\lstinputlisting[label={lst:CSVMainDataSource2}, caption={CSV main data source}]{Files/main.csv}
+
+
+Additional sources
+\lstinputlisting[label={lst:CSVAdditionalDataSource}, caption={CSV additional data source}]{Files/additional.csv}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Campaign11.png}
+    \label{fig:Campaign11}
+\end{figure}
+   
+Example for JSON: 
+
+\lstinputlisting[label={lst:JSONMainDataSource}, caption={JSON main data source}]{Files/main.json}
+
+ 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Campaign12.png}
+    \label{fig:Campaign12}
+\end{figure}
+   
+\subsubsection{History}
+The History tab displays a list of runs of the campaign, including the launch time, who launched the campaign, and its status. 
+
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Signing Emails}
+\index{Use cases!Signing Emails}
+
+To sign an email you need an S/MIME certificate which must be uploaded in the Administration > Certificates section under "Domail Certificates". When used in Domail, it is then referenced by its name (alias).
+To sign an email, follow these steps:
+\begin{enumerate}
+    \item You must use signEmail() function in the script
+    \item Set the \textit{signEmail.sign} constant to 'true' and the \textit{signEmail.certificate.alias} constant to the alias (name) of the certificate in the "Constants" tab of the scenario.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{SigningEmails1.png}
+    \caption{certificate (alias: domail)}
+    \label{fig:SigningEmails1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{SigningEmails2.png}
+    \caption{script, function signEmail()}
+    \label{fig:SigningEmails2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{SigningEmails3.png}
+    \caption{scenario with changed constants}
+    \label{fig:SigningEmails3}
+\end{figure}
+
+After launching a campaign with this modified scenario - which includes a script for signing emails - you can then view the email signature in the "Tasks" and "Logs" sections of the communication details.
+ 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{SigningEmails4.png}
+    \caption{Communication detail > Tasks}
+    \label{fig:SigningEmails4}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{SigningEmails5.png}
+    \caption{Communication detail > Logs}
+    \label{fig:SigningEmails5}
+\end{figure}
+
+In an EML file - i.e. in an email in its plain-text form - the following attributes are visible in the signature: 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{SigningEmails6.png}
+    \label{fig:SigningEmails6}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+
+
+\subsection{Signing PDF attachments}
+\index{Use cases!Signing PDF attachments}
+
+PDF attachments are signed in a similar way as email:
+\begin{enumerate}
+    \item You must use the signPdf() function in the script
+    \item In the scenario, under the "Constants" tab, set the \textit{signPdf.sign} constant to "true" and the \textit{signPdf.certificate.alias} constant to the alias (name) of the certificate
+    \begin{enumerate}
+      \item If you set the additional constant \textit{signPdf.visibleSignature} to "true", the signature details will be written in the upper-left corner of the PDF file
+    \end{enumerate}
+\end{enumerate}
+ 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{SigningPDF1.png}
+    \caption{Attachment in a template}
+    \label{fig:SigningPDF1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{SigningPDF2.png}
+    \caption{script, function signPdf()}
+    \label{fig:SigningPDF2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{SigningPDF3.png}
+    \caption{scenario with modified constants}
+    \label{fig:SigningPDF3}
+\end{figure}
+
+
+When signPdf.visibleSignature is enabled, the signature details are embedded in the PDF file itself in the format shown in Figure \ref{fig:SigningPDF4}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{SigningPDF4.png}
+    \caption{Detail of the signature in a signed PDF file with signPdf.visibleSignature enabled}
+    \label{fig:SigningPDF4}
+\end{figure}
+
+You can verify the signature of a PDF file, for example, in Adobe Acrobat Reader under the "Signatures" section.
+ 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{SigningPDF5.png}
+    \caption{Detail of a PDF file signature in Adobe Acrobat Reader}
+    \label{fig:SigningPDF5}
+\end{figure}
+
+
+%----------------------------------------------------------------------------------------
+
+
+\subsection{DKIM, SPF, DMARC}
+\index{Use cases!DKIM, SPF, DMARC}
+
+DKIM allows the sender to electronically sign messages so that recipients can verify them using a public key.
+SPF specifies which hosts are authorized to send messages from a particular domain by creating an SPF record.
+DMARC is a specification that allows the two authentication technologies, SPF and DKIM, to be linked and informs the server receiving the message which rules to apply to messages from a specific domain.
+
+In the view of the original message (EML file), you can determine whether the email passed the checks for these authentication methods - if "pass" appears next to a given check, it means the check was successful. 
+ 
+ \begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{SigningPDF6.png}
+    \label{fig:SigningPDF6}
+\end{figure}
+
+
+
+%----------------------------------------------------------------------------------------
+%-- Index
+%----------------------------------------------------------------------------------------
+%\section{Index}
+
+\printindex \newpage
+
+\end{document}

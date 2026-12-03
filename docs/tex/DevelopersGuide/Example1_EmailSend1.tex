@@ -1,0 +1,329 @@
+% !TEX root = ./DevelopersGuide.tex  
+
+\subsubsection{JSON}
+
+
+Now follows a simple HTTP POST example to call endpoint:\newline
+\textbf{https://\{yourUrl\}/ws/domail-input-rest/email/send}
+
+We can test this e.g. via Postman.
+
+\begin{lstlisting}[caption={Example for POST request for sending email (simple) only with required fields},label=lst:ScriptExample1_EmailSendSimple_JSON]
+{
+    "to": [
+        {
+          "addressName": "NameOfEmail",
+          "emailAddress": "email@email.com"
+        }
+    ],
+    "scenario": "Default_REST"
+}
+\end{lstlisting}
+
+Alternatively, it can be called using the command CURL.
+
+
+\subsubsection{C\#}
+Another language is C\#, in which we used an object of type 'CustomOpenApiClient' created by us, which is inherited from the object of type 'Client'. 
+
+At the beginning we need to initialize an instance of the 'CustomOpenApiClient' object, through which we connect to the doMail system.
+
+\begin{lstlisting}[language={[Sharp]C}]
+//Create CustomOpenApiClient
+string url = $"{Configuration.DOMAIL_URL}/ws/domail-input-rest/";
+var client = new CustomOpenApiClient(url);
+\end{lstlisting}
+
+Next, we will prepare an object of type 'EmailSendRequest', which will contain all the information about the request sent to the server. We fill the same fields as we filled in the example in JSON.
+
+\begin{lstlisting}[language={[Sharp]C}]
+//Create EmailSendRequest
+EmailSendRequest emailRequest = new EmailSendRequest();
+
+//set a recipient
+emailRequest.To = new List<EmailAddressType>() {
+        new EmailAddressType() { AddressName = "NameOfEmail", EmailAddress = "email@email.com"}
+};
+
+//set a scenario
+emailRequest.Scenario = "Default_REST";
+\end{lstlisting}
+    
+Now the prepared request is sent via the ASYNC call provided by the system doMail. Since we want to wait for a response, we wait for processing to print the return.
+
+\begin{lstlisting}[language={[Sharp]C}]
+//send request through REST API EmailSendSimpleAsync
+Task<CommunicationId> taskEmailSendSimpleAsync = client.EmailSendSimpleAsync(emailRequest);
+
+//wait for resposne
+var result = taskEmailSendSimpleAsync.GetAwaiter().GetResult();
+
+if (result.Id > 0)
+    Console.WriteLine($"call POST OK - result.Id={result.Id}");
+\end{lstlisting}
+
+\begin{lstlisting}[language={[Sharp]C}]
+try
+{
+    ...
+}
+catch (ApiException<RestErrorResponse> e1)
+{
+    Console.WriteLine($"ApiException: {e1}\nStatusCode: {e1.StatusCode}\nResult.ResponseCode: {e1.Result?.ResponseCode}\nResult.Message: {e1.Result?.Message}");
+}
+catch (ApiException e2)
+{
+    Console.WriteLine($"ApiException: {e2}, StatusCode: {e2.StatusCode}");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"Exception: {ex}");
+}
+\end{lstlisting}
+
+
+Complete source file is in the next listing \ref{lst:ScriptExample1_EmailSendSimple_Csharp} %or the whole solution with examples can be downloaded from: \color{red}TODO: WWW\color{black}
+
+\begin{lstlisting}[language={[Sharp]C},caption={Example for POST request for sending email (simple) only with required fields in C\#},label=lst:ScriptExample1_EmailSendSimple_Csharp]
+try
+{
+    //Create CustomOpenApiClient
+    string url = $"{Configuration.DOMAIL_URL}/ws/domail-input-rest/";
+    var client = new CustomOpenApiClient(url);
+
+    //Create EmailSendRequest
+    EmailSendRequest emailRequest = new EmailSendRequest();
+
+    //set a recipient
+    emailRequest.To = new List<EmailAddressType>() {
+            new EmailAddressType() { AddressName = "NameOfEmail", EmailAddress = "email@email.com"}
+    };
+
+    //set a scenario
+    emailRequest.Scenario = "Default_REST";
+    
+    //send reqest throug REST API EmailSendSimpleAsync
+    Task<CommunicationId> taskEmailSendSimpleAsync = client.EmailSendSimpleAsync(emailRequest);
+
+    //wait for resposne
+    var result = taskEmailSendSimpleAsync.GetAwaiter().GetResult();
+
+    if (result.Id > 0)
+        Console.WriteLine($"call POST OK - result.Id={result.Id}");
+
+}
+catch (ApiException<RestErrorResponse> e1)
+{
+    Console.WriteLine($"ApiException: {e1}\nStatusCode: {e1.StatusCode}\nResult.ResponseCode: {e1.Result?.ResponseCode}\nResult.Message: {e1.Result?.Message}");
+}
+catch (ApiException e2)
+{
+    Console.WriteLine($"ApiException: {e2}, StatusCode: {e2.StatusCode}");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"Exception: {ex}");
+}
+\end{lstlisting}
+
+
+
+
+
+\subsubsection{Java}
+Another language is Java. This improved Java program demonstrates how to send an email using the HttpURLConnection class to interact with a REST API. The program constructs a JSON request body with email details and sends a POST request to the specified URL. Basic Authentication is used for API access.
+
+\paragraph{Import Statements}
+These import statements include the necessary classes for handling network connections, input/output streams, and JSON manipulation.
+\begin{lstlisting}[language=java,caption={Import Statements},label={lst:EmailSend_Java_REST_1}]
+    import java.io.InputStream;
+    import java.io.OutputStream;
+    import java.net.HttpURLConnection;
+    import java.net.URL;
+    import java.nio.charset.StandardCharsets;
+    import java.util.Base64;
+    import java.util.Scanner;
+    import org.json.JSONArray;
+    import org.json.JSONObject;
+\end{lstlisting}
+
+\paragraph{Main Class and Method}
+Main Method: The main method calls sendEmail and handles any exceptions.
+
+\begin{lstlisting}[language=java,caption={Main Class and Method},label={lst:EmailSend_Java_REST_2}]
+    public class Main {
+
+    private static final String SERVICE_URL = "{Configuration.DOMAIL_URL}/ws/domail-input-rest/email/send";
+    private static final String USER_CREDENTIALS = "name:XXXXXXXXXX";
+    private static final String SCENARIO = "Default_REST";
+    private static final String SUBJECT = "Test sending email via Java REST.";
+    private static final String PLAIN_TEXT_BODY = "Hello, this is test of sending email via Java.";
+
+    public static void main(String[] args) {
+        try {
+            sendEmail();
+        } catch (Exception e) {
+            System.err.println("Error sending email: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+\end{lstlisting}
+
+\paragraph{'sendEmail' Method}
+\begin{itemize}
+    \item URL Initialization: The URL of the email service is defined using the SERVICE\_URL constant.
+    \item JSON Object Creation: A JSONObject is created to represent the email, and a JSONArray is used to hold the recipient details.
+    \item HttpURLConnection Setup: The HttpURLConnection object is created and configured for a POST request.
+    \item Basic Authentication: Basic Authentication is set up using the encoded user credentials.
+    \item Request Headers: Request headers are set to indicate that the content type is JSON.
+    \item Output Stream: The JSON request body is written to the output stream using UTF-8 encoding.
+    \item Response Handling: The response code and message are printed. The input stream is read to get the response body. If an error stream is available, it is used instead.
+    \item Resource Management: Try-with-resources is used to ensure the output stream and scanner are properly closed.
+    \item Exception Handling: Specific exceptions are caught and printed to the console.
+\end{itemize}
+
+\begin{lstlisting}[language=java,caption={'sendEmail' Method},label={lst:EmailSend_Java_REST_3}]
+    private static void sendEmail() throws Exception {
+        // Define the URL of the service
+        URL url = new URL(SERVICE_URL);
+        JSONArray arr = new JSONArray();
+        arr.put(new JSONObject().put("addressName", "Recipient").put("emailAddress", "recipient@example.com"));
+
+        // Create a JSON object with email details
+        JSONObject json = new JSONObject();
+        json.put("scenario", SCENARIO);
+        json.put("to", arr);
+        json.put("testmode", false);
+        json.put("subject", SUBJECT);
+        json.put("plainTextBody", PLAIN_TEXT_BODY);
+
+        // Open a connection to the URL
+        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+
+        // Set the request method to POST
+        connection.setRequestMethod("POST");
+
+        // Setting up Basic Authentication
+        String basicAuth = "Basic " + Base64.getEncoder().encodeToString(USER_CREDENTIALS.getBytes(StandardCharsets.UTF_8));
+        connection.setRequestProperty("Authorization", basicAuth);
+
+        // Set the request headers
+        connection.setRequestProperty("Content-Type", "application/json; utf-8");
+        connection.setRequestProperty("Accept", "application/json");
+
+        // Enable input and output streams
+        connection.setDoOutput(true);
+
+        // Write the JSON request body to the output stream
+        try (OutputStream os = connection.getOutputStream()) {
+            byte[] input = json.toString().getBytes(StandardCharsets.UTF_8);
+            os.write(input, 0, input.length);
+        }
+
+        // Get the response code and message
+        int responseCode = connection.getResponseCode();
+        System.out.println("Response Code: " + responseCode + " " + connection.getResponseMessage());
+
+        // Read the response from the input stream
+        InputStream stream = connection.getErrorStream();
+        if (stream == null) {
+            stream = connection.getInputStream();
+        }
+
+        try (Scanner scanner = new Scanner(stream)) {
+            scanner.useDelimiter("\\Z");
+            System.out.println(scanner.next());
+        }
+
+        // Disconnect the connection
+        connection.disconnect();
+    }
+}
+
+\end{lstlisting}
+
+\subsubsection{Python}
+To send an email using Python and the requests library to interact with a domail server, follow these steps:
+
+\paragraph{Import Statements}
+
+These import statements include the necessary classes for sending HTTP requests and handling Basic Authentication.
+
+\begin{lstlisting}[language=python,caption={Import Statements},label={lst:EmailSend_Python_REST_1}]
+    import requests
+    from requests.auth import HTTPBasicAuth
+\end{lstlisting}
+
+\paragraph{Define URL and Credentials}
+
+\begin{itemize}
+    \item url: The URL endpoint of the email sending service.
+    \item user and password: The credentials for Basic Authentication.
+\end{itemize}
+
+\begin{lstlisting}[language=python,caption={Define URL and Credentials},label={lst:EmailSend_Python_REST_2}]
+    # Define the URL of the email sending service
+    url = 'https://{{yourUrl}}/ws/domail-input-rest/email/send'
+
+    # User credentials for Basic Authentication
+    user = 'username'
+    password = 'XXXXXXXXXX'
+\end{lstlisting}
+
+\paragraph{Create Data Payload}
+
+\begin{itemize}
+    \item plainTextBody: The body of the email in plain text.
+    \item scenario: The scenario to be used.
+    \item subject: The subject of the email.
+    \item testmode: A boolean indicating whether to use test mode.
+    \item to: A list of recipient details, each containing addressName and emailAddress.
+\end{itemize}
+
+\begin{lstlisting}[language=python,caption={Create Data Payload},label={lst:EmailSend_Python_REST_3}]
+    # Data payload to be sent in the POST request
+    data = {
+        "plainTextBody": "Hello, this is test of sending email via Python.",
+        "scenario": "Default_REST",
+        "subject": "Test sending email via Python REST.",
+        "testmode": False,
+        "to": [
+            {
+                "addressName": "Recipient",
+                "emailAddress": "recipient@example.com"
+            }
+        ]
+    }
+
+\end{lstlisting}
+
+\paragraph{Send POST Request}
+
+\begin{itemize}
+    \item The requests.post method sends a POST request to the specified URL with the given JSON data and Basic Authentication.
+    \item response.raise\_for\_status() checks if the request was successful and raises an exception if an error occurred.
+    \item The response status code and content are printed.
+    \item In case of an exception (e.g., network error, authentication error), it is caught and printed.
+\end{itemize}
+
+\begin{lstlisting}[language=python,caption={Send POST Request},label={lst:EmailSend_Python_REST_4}]
+    try:
+        # Send a POST request with the JSON data and Basic Authentication
+        response = requests.post(url, json=data, auth=HTTPBasicAuth(user, password))
+
+        # Check if the request was successful
+        response.raise_for_status()
+
+        # Print the response status code and content
+        print(f"Response Code: {response.status_code}")
+        print("Response Content:", response.json())
+
+    except requests.exceptions.RequestException as e:
+        # Print the error if the request fails
+        print(f"An error occurred: {e}")
+
+\end{lstlisting}
+
+
+\endinput

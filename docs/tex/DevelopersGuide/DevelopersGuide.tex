@@ -1,0 +1,3937 @@
+\documentclass[a4paper]{article}
+\usepackage[ascii]{inputenc} % Required for inputting international characters
+
+% --- LWARP IS LOADED NEXT ---
+\usepackage[
+% HomeHTMLFilename=index, % Filename of the homepage.
+% HTMLFilename={node-}, % Filename prefix of other pages.
+% IndexLanguage=english, % Language for xindy index, glossary.
+% latexmk, % Use latexmk to compile.
+% OSWindows, % Force Windows. (Usually automatic.)
+% mathjax, % Use MathJax to display math.
+]{lwarp}
+% \boolfalse{FileSectionNames} % If false, numbers the files.
+
+\usepackage{float}
+\usepackage[svgnames]{xcolor} % Required for colour specification
+\usepackage{graphicx} % Required for box manipulation
+
+\usepackage{wrapfig}
+\usepackage{subcaption}
+\usepackage[user,titleref]{zref}
+\usepackage{titlesec}
+\usepackage{eso-pic}
+\usepackage[hypertexnames=false]{hyperref}
+
+\usepackage{xcolor}
+\usepackage{import}
+
+\usepackage{imakeidx}
+
+\usepackage{fancyvrb}
+\usepackage{bookmark}
+\usepackage{listings}
+
+\usepackage{multirow, booktabs}
+\usepackage{longtable}
+
+\usepackage[backend=biber,style=numeric,sorting=ynt]{biblatex}
+\usepackage{tcolorbox}
+\addbibresource{DevelopersGuide.bib}
+
+\makeindex[columns=3, title=Alphabetical Index, intoc] % Create the default index
+%\indexsetup{level=\section}
+
+\graphicspath{{Pictures/}} %Setting the graphicspath
+
+\UseRawInputEncoding
+
+% Set up a title
+\title{Developers Guide}
+\date{2023-06-13}
+\author{Dominanz spol. s r.o.}
+
+
+
+\usepackage{bera}% optional: just to have a nice mono-spaced font
+\import{}{json-lang.tex}
+
+
+
+%%%%%%%%%%%%%%  PAGE SETUP %%%%%%%%%%%%%%%%%
+% LaTeX has big default margins
+% The following sets them to 1in
+\usepackage[margin=1.5in]{geometry}
+
+% The following sets up some headers
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\lhead{Developers Guide} % Left Header
+\rhead{\thepage} % Right Header
+\cfoot{} % Center Foot (empty)
+
+
+\titleclass{\subsubsubsection}{straight}[\subsection]
+
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand\thesubsubsubsection{\thesubsubsection.\arabic{subsubsubsection}}
+\renewcommand\theparagraph{\thesubsubsubsection.\arabic{paragraph}} % optional; useful if paragraphs are to be  numbered
+
+\titleformat{\subsubsubsection}
+  {\normalfont\normalsize\bfseries}{\thesubsubsubsection}{1em}{}
+\titlespacing*{\subsubsubsection}
+{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{5}{\z@}%
+  {3.25ex \@plus1ex \@minus.2ex}%
+  {-1em}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\subparagraph{\@startsection{subparagraph}{6}{\parindent}%
+  {3.25ex \@plus1ex \@minus .2ex}%
+  {-1em}%
+  {\normalfont\normalsize\bfseries}}
+\def\toclevel@subsubsubsection{4}
+\def\toclevel@paragraph{5}
+\def\toclevel@paragraph{6}
+\def\l@subsubsubsection{\@dottedtocline{4}{7em}{4em}}
+\def\l@paragraph{\@dottedtocline{5}{10em}{5em}}
+\def\l@subparagraph{\@dottedtocline{6}{14em}{6em}}
+\makeatother
+
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+
+%-- Backround image
+\newcommand\BackgroundPic{%
+    \put(0,0){%
+    \parbox[b][\paperwidth]{\paperheight}{%
+    \vfill
+    {\rotatebox{90}{
+    \includegraphics[width=\paperheight,height=\paperwidth]{background.jpg}%
+    }}
+    \vfill
+}}}
+
+\lstdefinelanguage{JavaScript}{
+  morekeywords=[1]{break, continue, delete, else, for, function, if, in,
+    new, return, this, typeof, var, void, while, with},
+  % Literals, primitive types, and reference types.
+  morekeywords=[2]{false, null, true, boolean, number, undefined,
+    Array, Boolean, Date, Math, Number, String, Object},
+  % Built-ins.
+  morekeywords=[3]{eval, parseInt, parseFloat, escape, unescape},
+  sensitive,
+  morecomment=[s]{/*}{*/},
+  morecomment=[l]//,
+  morecomment=[s]{/**}{*/}, % JavaDoc style comments
+  morestring=[b]',
+  morestring=[b]"
+}[keywords, comments, strings]
+
+%"mystyle" code listing set
+\lstset{style=mystyle}
+
+
+
+
+
+\begin{document}
+\pagenumbering{gobble}
+
+%----------------------------------------------------------------------------------------
+%-- Title page
+%----------------------------------------------------------------------------------------
+\AddToShipoutPicture*{\BackgroundPic}    % If you wish to use the picture on multiple pages, skip the *
+
+% Then use this command to stop using the background picture:
+% \ClearShipoutPicture
+
+\begin{titlepage} % Suppresses headers and footers on the title page
+
+	\centering % Centre all text
+	
+	%------------------------------------------------
+	%	Title and subtitle
+	%------------------------------------------------
+	
+	\setlength{\unitlength}{0.9\textwidth} % Set the width of the curly brackets above and below the titles
+	
+	{\color{White}\resizebox*{\unitlength}{\baselineskip}{\rotatebox{90}{$\}$}}}\\[\baselineskip] % Top curly bracket
+	
+	\textcolor{White}{\textit{\Huge Developers Guide}}\\[\baselineskip] % Title
+	
+	{\color{White}\Large doMail server}\\ % Subtitle or further description
+	
+	{\color{White}\resizebox*{\unitlength}{\baselineskip}{\rotatebox{-90}{$\}$}}}
+	 % Bottom curly bracket
+	
+	\vfill % Whitespace between the title and the author name
+	
+	%------------------------------------------------
+	%	Author
+	%------------------------------------------------
+	
+	{\color{White}\Large\textbf{Dominanz spol. s r.o.}}\\ % Author name
+	
+	\vfill % Whitespace between the author name and the publisher logo
+	
+
+\end{titlepage}
+
+%----------------------------------------------------------------------------------------
+\newpage
+\tableofcontents
+
+%----------------------------------------------------------------------------------------
+\newpage
+\cleardoublepage
+\phantomsection
+%\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures	
+
+
+
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+
+\clearpage
+%----------------------------------------------------------------------------------------
+%-- SMTP
+%----------------------------------------------------------------------------------------
+\section{SMTP}
+\index{SMTP}
+
+\paragraph*{What is SMTP?}
+Simple Mail Transfer Protocol (SMTP) is a quick and easy way to send email from one server to another.
+
+\paragraph*{How is SMTP different from other email protocols?}
+The main difference between these protocols is that SMTP is the only protocol for sending or pushing email from one unknown mail server to another.\newline
+POP and IMAP are protocols for receiving or pulling mail for the recipient from their own mail server.
+
+\begin{figure}[H]
+	\centering
+    \includegraphics[width=\linewidth]{smtp-protocol.png}
+    \caption{SMTP protocol}
+    \label{fig:smtp-protocol}
+\end{figure}
+
+By default, SMTP lacks encryption and can be used for sending without any protection in place, leaving emails with an SMTP setup susceptible to man-in-the-middle attacks and eavesdropping from bad actors while messages are in transit.
+SMTPS uses additional SSL or TLS cryptographic protocols for improved security (the extra "S" stands for "secure").\newline
+Secure SMTP can be achieved by enabling TLS on your mail server. By enabling TLS, you encrypt the SMTP protocol on the transport layer by wrapping SMTP inside a TLS connection. This effectively secures SMTP and transforms it into SMTPS.\newline
+Port 587 and 465 are both frequently used for SMTPS traffic. Port 587 is often used to encrypt SMTP messages using STARTTLS, which allows the email client to establish secure connections by requesting that the mail server upgrade the connection through TLS.\newline
+Port 465 is used for implicit TLS and can be used to facilitate secure communications for mail services. According to the Internet Engineering Task Force (IETF), this is preferred over using STARTTLS on port 587.\newline
+Lastly, port 2525 is sometimes also used. Some residential ISPs will block port 25 to stop users from running their own mail servers. To combat this, enthusiasts and small home businesses use port 2525.\newline
+SMTPS plays a key role in email security but it cannot protect against all email-based threats.
+
+
+
+
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Send email with SMTP in Python}
+To send an email using Python and the smtplib library to interact with a domail SMTP server, follow these steps:
+\begin{itemize}
+    \item First, ensure you have Python installed on your system and that you have the credentials for your email account. You'll need the SMTP server address (\textbf{https://\{yourUrl\}}), port number, and your email login details.
+    \item Start by importing the necessary libraries for creating and sending emails. Use smtplib to handle the connection to the SMTP server and email.mi\-me.mul\-ti\-part and email.mime.text to construct the email message. Use ssl provides functions and classes to use Secure Sockets Layer (SSL) and Transport Layer Security (TLS) to secure communication on both server and client side.
+    \item Next, configure the SMTP server settings. Specify the server address and port number. If the server requires TLS, initiate a secure connection using the starttls method. Then, log in to the server using your email username and password.
+    \item Compose your email by setting the sender's address, the recipient's address, the subject line, and the body of the email. Use the MIMEMultipart class to create the email message and attach the body content.
+    \item Once the email is composed, send it using the sendmail function of the smtplib server instance.
+    \item Finally, log out from the SMTP server and close the connection using the quit method to ensure a clean exit. This process allows you to send an email programmatically using Python with the domail.
+\end{itemize}
+
+The following code example (\ref{lst:EmailSend_Python_SMTP}) is lets you send personalized emails:
+
+\begin{lstlisting}[language=Python,caption={Example code for sending an email with SMTP in Python},label={lst:EmailSend_Python_SMTP}]
+    # Step 1 - Import required packages
+    from email.mime.multipart import MIMEMultipart
+    from email.mime.text import MIMEText
+    import smtplib, ssl
+     
+    # Step 2 - Create message object instance
+    msg = MIMEMultipart()
+     
+    # Step 3 - Declare SMTP credentials
+    password = "XXXXXXXXXX"
+    username = "XXXXXXXXXX"
+    smtphost = "yourUrl:port"
+    context = ssl.create_default_context()
+     
+    # Step 4 - Create the server connection
+    server = smtplib.SMTP(smtphost)
+    
+    server.ehlo()
+
+    # Step 5 secure the connection
+    server.starttls(context=context)
+    
+    server.ehlo()
+
+    # Step 6 - Authenticate with the server
+    server.login(username, password)
+
+    # Step 7 - Create message body
+    message = "Test from Python via AuthSMTP"
+
+    # Step 8 - Declare message elements
+    msg['From'] = "sender@example.com"
+    msg['To'] = "recipient@example.com"
+    msg['Subject'] = "Test from Python via AuthSMTP"
+     
+    # Step 9 - Add the message body to the object instance
+    msg.attach(MIMEText(message, 'plain'))
+     
+    # Step 10 - Send the message
+    server.sendmail(msg['From'], msg['To'], msg.as_string())
+    
+    # Step 11 - Disconnect
+    server.quit()
+\end{lstlisting}
+
+
+
+
+
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Send email with SMTP in Java}
+
+\subsubsection{Prerequisites}
+ 
+\begin{itemize}
+    \item Java Development Kit (JDK): Ensure you have the JDK installed on your system.
+    \item JavaMail API: Download the JavaMail API and include it in your project's classpath. You can also use Maven or Gradle to include the necessary dependencies.
+\end{itemize}
+
+\subsubsection{Steps to Send an Email}
+\begin{itemize}
+    \item Import the Necessary Classes:
+    \begin{itemize}
+        \item You will need to import classes from the java.util, javax.mail and javax.ac\-tivation packages.
+    \end{itemize}
+
+    \item Set Up the SMTP Server Properties:
+    \begin{itemize}
+        \item Configure the SMTP server settings by creating a Properties object. Set the SMTP server address (yourUrl), port number (e.g. 567), and authentication properties. 
+        \item If your SMTP server requires TLS or SSL, configure the properties accordingly.
+    \end{itemize}
+
+    \item Create a Session:
+    \begin{itemize}
+        \item Create a Session object using the configured properties. 
+        \item You will need to provide an Authenticator that contains your email username and password.
+    \end{itemize}
+
+    \item Compose the Email:
+    \begin{itemize}
+        \item Create a MimeMessage object using the Session. 
+        \item Set the sender's address, recipient's address, subject line, and the body of the email.
+        \item Use MimeBodyPart and Multipart if you need to attach files or include different content types.
+    \end{itemize}
+
+    \item Send the Email:
+    \begin{itemize}
+        \item Use the Transport class to send the MimeMessage object.
+        \item The send method will handle the connection to the SMTP server and send the email.
+    \end{itemize}
+
+\end{itemize}
+
+The following listing (\ref{lst:EmailSend_Java_SMTP}) is an example for sending an email in Java using SMTP with SSL authentication:
+
+\begin{lstlisting}[language=java,caption={Example code for sending an email with SMTP in Java},label={lst:EmailSend_Java_SMTP}]
+import java.util.*;
+import javax.mail.*;
+import javax.mail.internet.*;
+import javax.activation.*;
+
+public class Main {
+
+    public static void main(String[] args) {
+        // change accordingly
+        final String username = "XXXXXXXXXX";
+
+        // change accordingly
+        final String password = "XXXXXXXXXX";
+
+        // SMTP host
+        final String host = "yourUrl";
+
+        //SMTP port
+        final String port = "587";
+
+        // Get system properties
+        Properties props = new Properties();
+
+        // enable authentication
+        props.put("mail.smtp.auth", "true");
+
+        // enable STARTTLS
+        props.put("mail.smtp.starttls.enable", "true");
+
+        // Setup mail server
+        props.put("mail.smtp.host", host);
+
+        // TLS Port
+        props.put("mail.smtp.port", port);
+
+        // creating Session instance referenced to
+        // Authenticator object to pass in
+        // Session.getInstance argument
+        Session session = Session.getInstance(props,
+                new javax.mail.Authenticator() {
+
+                    //override the getPasswordAuthentication method
+                    protected PasswordAuthentication
+                    getPasswordAuthentication() {
+
+                        return new PasswordAuthentication(username,
+                                password);
+                    }
+                });
+
+        try {
+
+            // compose the message
+            // javax.mail.internet.MimeMessage class is
+            // mostly used for abstraction.
+            Message message = new MimeMessage(session);
+
+            // header field of the header.
+            message.setFrom(new InternetAddress("sender@example.com"));
+
+            message.setRecipients(Message.RecipientType.TO, InternetAddress.parse("recipient@example.com"));
+            message.setSubject("Test from Java via AuthSMTP");
+            message.setText("Test from Java via AuthSMTP");
+
+            //send Message
+            Transport.send(message);
+
+        } catch (MessagingException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
+\end{lstlisting}
+
+To send an attachment, replace "message.setText()" with the following code (\ref{lst:EmailSendAttachment_Java_SMTP}):
+
+\begin{lstlisting}[language=java,caption={Example code for sending an attachment with SMTP in Java},label={lst:EmailSendAttachment_Java_SMTP}]
+    //create MimeBodyPart object and set your message text
+    BodyPart messageBodyPart1 = new MimeBodyPart();
+    messageBodyPart1.setText("Test from Java via AuthSMTP");
+
+    //create new MimeBodyPart object and set DataHandler object to this object
+    MimeBodyPart messageBodyPart2 = new MimeBodyPart();
+
+    //change accordingly
+    String filename = "sample.pdf";
+
+    DataSource source = new FileDataSource(filename);
+    messageBodyPart2.setDataHandler(new DataHandler(source));
+    messageBodyPart2.setFileName(filename);
+
+
+    //create Multipart object and add MimeBodyPart objects to this object
+    Multipart multipart = new MimeMultipart();
+    multipart.addBodyPart(messageBodyPart1);
+    multipart.addBodyPart(messageBodyPart2);
+
+    //set the multiplart object to the message object
+    message.setContent(multipart);
+\end{lstlisting}
+
+
+
+
+
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Send email with SMTP in Thunderbird}
+
+To use Thunderbird for sending emails via the Domail, follow these steps:
+
+\subsubsection{Prerequisites}
+ 
+\begin{itemize}
+    \item Download and Install Thunderbird.
+    \item Have your Domail email account credentials (username and password) and SMTP server details (server address and port) ready.
+\end{itemize}
+
+\subsubsection{Steps to Configure Thunderbird}
+
+\begin{itemize}
+    \item Open Thunderbird
+    \item Add a New Email Account (New > Existing Mail Account)
+    \item Alternatively, if you are setting up Thunderbird for the first time, you will be prompted to create a new email account.
+    \item Enter your name, email address (e.g., admin@example.com), and password.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{thunderbird-smtp1.png}
+        \caption{Thunderbird configuration }
+        \label{fig:thunderbird-smtp1}
+    \end{figure}
+
+    \item Thunderbird will attempt to automatically configure the server settings. If it doesn't find the correct settings, you can manually configure them:
+    \begin{itemize}
+        \item Server Name: yourUrl (replace with your actual Domail SMTP server address)
+        \item Port: 587 (for TLS) or 465 (for SSL)
+        \item Connection Security: STARTTLS (for port 587) or SSL/TLS (for port 465)
+        \item Authentication Method: Normal password
+        \item User Name: admin@example.com (your full email address)
+        \item Click Re-test to check the settings.
+    \end{itemize}
+    \item Click Done to finish setting up your account.
+    
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{thunderbird-smtp2.png}
+        \caption{Thunderbird manual configuration }
+        \label{fig:thunderbird-smtp2}
+    \end{figure}
+
+    \item Go to Account Settings by clicking on your email address in the folder pane and selecting View settings for this account.
+    \item Select Outgoing Server (SMTP) from the list on the left.
+    \item Ensure the correct SMTP server is selected and configured.
+    \item Click Write to compose a new email.
+    \item Enter the recipient's email address, subject, and email body.
+    \item Click Send to send the email using the Domail SMTP server.
+\end{itemize}
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
+%----------------------------------------------------------------------------------------
+%-- SOAP
+%----------------------------------------------------------------------------------------
+\section{SOAP}
+\index{SOAP}
+
+The WSDL file describes the web services provided by doMail. It outlines the service definitions, operations, messages, bindings, and types used in the communication processes. The WSDL specification provides an XML format for documents for this purpose. WSD can be accessed by calling the endpoint below: 
+\textbf{https://\{yourUrl\}/ws/domail-input-ws/domail-input-ws-wsdl.wsdl}. The definition is written in the file WSDL version 1.1
+\subsection{Operations}
+
+\begin{itemize}
+    \item emailSend -- urn:dominanz.sk/domail/emailSend
+    \item emailSendAdv -- urn:dominanz.sk/domail/emailSendAdv
+    \item emailSendWithTemplate -- urn:dominanz.sk/domail/emailSendWithTemplate
+    \item emailSendWithTemplateAdv -- \newline urn:dominanz.sk/\-domail/emailSendWithTemplateAdv
+    \item communicationGet -- urn:dominanz.sk/domail/communicationGet
+    \item communicationGetState -- urn:dominanz.sk/domail/communicationGetState
+    \item smsSend -- urn:dominanz.sk/domail/smsSend
+    \item smsSendAdv -- urn:dominanz.sk/domail/smsSendAdv
+\end{itemize}
+
+
+%----------------------------------------------------------------------------------------
+
+\subsubsection[emailSend]{emailSend -- urn:dominanz.sk/domail/emailSend}
+\begin{itemize}
+    \item Endpoint is used to simply send an email via SOAP,
+    \item Body of request is XML object type of 'EmailSendRequestType',
+    \item Response is object type of 'CommunicationResponseType'
+\end{itemize}
+
+In the following code (\ref{lst:EmailSend_EmailSendRequestType_XML}) is the definition of the XML object 'EmailSendRequestType':
+
+\begin{lstlisting}[language=XML,caption={Object type of 'EmailSendRequestType'},label={lst:EmailSend_EmailSendRequestType_XML}]
+<xsd:element name="emailSendRequestElement" type="EmailSendRequestType">
+</xsd:element>
+<xsd:complexType name="EmailSendRequestType">
+    <xsd:sequence>
+        <xsd:element name="to" type="EmailAddressType"
+            minOccurs="1" maxOccurs="100">
+        </xsd:element>
+        <xsd:element name="subject" type="SubjectType"
+            minOccurs="0" maxOccurs="1">
+        </xsd:element>
+        <xsd:element name="htmlBody" type="HtmlTextType"
+            minOccurs="0" maxOccurs="1">
+        </xsd:element>
+        <xsd:element name="textBody" type="PlainTextType"
+            minOccurs="0" maxOccurs="1">
+        </xsd:element>
+        <xsd:element name="attachment"
+            type="FileHandlerType" minOccurs="0" maxOccurs="20">
+        </xsd:element>
+        <xsd:element name="scenario" type="ScenarioType"
+            minOccurs="1" maxOccurs="1">
+        </xsd:element>
+        <xsd:element name="testMode" type="xsd:boolean"
+            minOccurs="0" maxOccurs="1">
+        </xsd:element>
+        <xsd:element name="statistics" type="StatisticsType" minOccurs="0" maxOccurs="1"></xsd:element>
+    </xsd:sequence>
+</xsd:complexType>
+\end{lstlisting}
+
+\begin{itemize}
+    \item \textbf{to} ({\color{red}required field})
+    \begin{itemize}
+        \item list of email address of recipients 
+        \item minimum count of recipients is 1 and maximum 100 recipients
+
+        \item One recipient of type \textbf{EmailAddressType}:
+        \begin{itemize}
+            \item \textbf{name}
+            \begin{itemize}
+                \item Recipient name
+                \item maximum length is 255 characters
+                \item string
+            \end{itemize}
+
+            \item \textbf{emailAddress} ({\color{red}required field})
+            \begin{itemize}
+                \item Email address of recipient
+                \item maximum length is 512 characters
+                \item string
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+        
+    \item \textbf{subject} 
+    \begin{itemize}
+        \item subject of email
+        \item maximum length is 255 characters
+        \item string
+    \end{itemize}
+
+    \item \textbf{htmlBody}
+    \begin{itemize}
+        \item html text body of email
+        \item string
+    \end{itemize}
+
+    \item \textbf{textBody}
+    \begin{itemize}
+        \item plain text body of email
+        \item string
+    \end{itemize}
+
+    \item \textbf{attachment}
+    \begin{itemize}
+        \item array of attachments
+        \item maximum count of items is 20
+       
+        \item One item of type \textbf{FileHandlerType}:
+        \begin{itemize}
+            \item \textbf{filename}  ({\color{red}required field})
+            \begin{itemize}
+                \item File name
+                \item maximum length is 255 characters
+                \item string
+            \end{itemize}
+
+            \item \textbf{contentID}
+            \begin{itemize}
+                \item Content ID
+                \item string
+            \end{itemize}
+
+            \item \textbf{mimeType}
+            \begin{itemize}
+                \item MimeType (Example: application/text)
+                \item string
+            \end{itemize}
+
+            \item \textbf{encoding}
+            \begin{itemize}
+                \item Encoding (Example: utf-8)
+                \item string
+            \end{itemize}
+
+            \item \textbf{dataHandler}  ({\color{red}required field})
+            \begin{itemize}
+                \item Attachment Content
+                \item Base64 string
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+    
+    \item \textbf{scenario} ({\color{red}required field})
+    \begin{itemize}
+        \item the name of the script to be used for this communication
+        \item pattern: [-0-9a-zA-Z\_@\#\'/]+
+        \item maximum length is 255 characters
+        \item string
+    \end{itemize}
+
+    \item \textbf{testMode}
+    \begin{itemize}
+        \item if the field is set to TRUE, the communication is in test mode
+        \item default value is FALSE
+        \item boolean
+    \end{itemize}
+
+
+    \item \textbf{statistics}
+    \begin{itemize}
+        \item statistical data that help to classify a given communication
+        \item \textbf{group}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+            \item string
+        \end{itemize}
+        
+        \item \textbf{operation}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+            \item string
+        \end{itemize}
+        
+        \item \textbf{category}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+            \item string
+        \end{itemize}
+        
+        \item \textbf{tag}
+        \begin{itemize}
+            \item maximum count of items is 5
+            \begin{itemize}
+                \item pattern: [-0-9a-zA-Z\_@\#/]+
+                \item maximum length is 50 characters
+                \item string
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+    
+\end{itemize}
+
+In the following code (\ref{lst:EmailSend_CommunicationResponseType_XML}) is the definition of the XML object 'CommunicationResponseType':
+
+\begin{lstlisting}[language=XML,caption={Object type of 'CommunicationResponseType'},label={lst:EmailSend_CommunicationResponseType_XML}]
+<xsd:element name="communicationResponse" type="CommunicationResponseType">
+</xsd:element>
+<xsd:complexType name="CommunicationResponseType">
+    <xsd:sequence>
+        <xsd:element name="id" type="p:long" maxOccurs="1" minOccurs="0"></xsd:element>
+    </xsd:sequence>
+</xsd:complexType>
+\end{lstlisting}
+
+\begin{itemize}
+    \item \textbf{id} 
+    \begin{itemize}
+        \item Id of sent communication in the system doMail,
+        \item It has to be bigger than 0
+    \end{itemize}
+\end{itemize}
+
+
+
+%----------------------------------------------------------------------------------------
+
+\subsubsection[emailSendAdv]{emailSendAdv -- urn:dominanz.sk/domail/emailSendAdv}
+\begin{itemize}
+    \item Send email (advanced),
+    \item Body of request is XML object type of 'EmailSendAdvRequestType',
+    \item Response is object type of 'CommunicationId'
+\end{itemize}
+
+In the following code (\ref{lst:EmailSendAdv_EmailSendAdvRequestType_XML}) is the definition of the XML object 'EmailSendAdvRequestType'. This object type is inherited from object type of 'EmailSendRequestType' (\ref{lst:EmailSend_EmailSendRequestType_XML}).
+
+\begin{lstlisting}[language=XML,caption={Object type of 'EmailSendAdvRequestType'},label={lst:EmailSendAdv_EmailSendAdvRequestType_XML}]
+    <xsd:element name="emailSendAdvRequest" type="EmailSendAdvRequestType">
+    </xsd:element>
+    <xsd:complexType name="EmailSendAdvRequestType">
+        <xsd:sequence>
+            <xsd:element name="emailSendRequest"
+                type="EmailSendRequestType">
+            </xsd:element>
+            <xsd:element name="sysId" type="Std50RegexType"
+                minOccurs="1" maxOccurs="1">
+            </xsd:element>
+            <xsd:element name="extId" type="Std128RegexType"
+                minOccurs="1" maxOccurs="1">
+            </xsd:element>
+            <xsd:element name="advreqdata" type="AdvReqType" minOccurs="0" maxOccurs="1"></xsd:element>
+            <xsd:element name="additionalContent"
+                type="AdditionalContentType" minOccurs="0"
+                maxOccurs="unbounded">
+            </xsd:element>
+        </xsd:sequence>
+    </xsd:complexType>
+\end{lstlisting}
+
+
+New fields are:
+\begin{itemize}
+    \item \textbf{sysId} ({\color{red}required field})
+    \begin{itemize}
+        \item the unique id/name of the external system which uses doMail
+        \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \item maximum length is 50 characters
+    \end{itemize}
+
+    \item \textbf{extId} ({\color{red}required field})
+    \begin{itemize}
+        \item the unique id in external system which uses doMail. 
+        \item doMail checks if duplicity is enabled/disabled. \color{red}If 'duplicity' is disabled it will not send more emails with the same 'extId'\color{black}
+        \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \item maximum length is 128 characters
+    \end{itemize}
+
+    \item \textbf{advreqdata} - object type is 'AdvReqType', subfields are:
+    \begin{itemize}
+        \item \textbf{priority}
+        \begin{itemize}
+            \item if we want to send a high priority email, we set the value to TRUE
+            \item boolean
+            \item value is true/false
+        \end{itemize}
+
+        \item \textbf{duplicity}
+        \begin{itemize}
+            \item if we want to send more emails with the same extId, we have to set the value to TRUE 
+            \item boolean
+            \item value is true/false
+        \end{itemize}  
+
+        \item \textbf{sendTime}
+        \begin{itemize}
+            \item If it is set, the email will be sent at that time
+            \item string (date-time)
+        \end{itemize}
+    \end{itemize}
+    \item \textbf{additionalContent} - array of objects type 'AdditionalContentType'. Subfields of object type 'AdditionalContentType' are:
+        \begin{itemize}
+            \item \textbf{key}
+            \begin{itemize}
+                \item Key is unique name of item
+                \item pattern: [-0-9a-zA-Z\_@\#/]+
+                \item maximum length is 50 characters
+            \end{itemize} 
+
+            \item \textbf{value}
+            \begin{itemize}
+                \item Value of item
+                \item Base64 string
+            \end{itemize} 
+        \end{itemize} 
+\end{itemize}
+
+
+
+
+
+%----------------------------------------------------------------------------------------
+
+\subsubsection[emailSendWithTemplate]{emailSendWithTemplate -- urn:dominanz.sk/domail/emailSend\-WithTemplate}
+\begin{itemize}
+    \item Endpoint is used to simply send an email with template via SOAP,
+    \item Body of request is XML object type of 'EmailSendWithTemplateRequestType',
+    \item Response is object type of 'EmailSendWithTemplateResponseType'
+\end{itemize}
+
+In the following code (\ref{lst:EmailSendWithTemplate_EmailSendWithTemplateRequestType_XML}) is the definition of the XML object 'EmailSendWithTemplateRequestType':
+
+
+\begin{lstlisting}[language=XML,caption={Object type of 'EmailSendWithTemplateRequestType'},label={lst:EmailSendWithTemplate_EmailSendWithTemplateRequestType_XML}]
+    <xsd:element name="emailSendWithTemplateRequest" type="EmailSendWithTemplateRequestType">
+    </xsd:element>
+    <xsd:complexType name="EmailSendWithTemplateRequestType">
+        <xsd:sequence>
+            <xsd:element name="scenario" type="ScenarioType"
+                minOccurs="1" maxOccurs="1">
+            </xsd:element>
+            <xsd:element name="statistics" type="StatisticsType"
+                minOccurs="0" maxOccurs="1">
+            </xsd:element>
+            <xsd:element name="testMode" type="xsd:boolean"
+                minOccurs="0" maxOccurs="1">
+            </xsd:element>
+            <xsd:element name="fillParams"
+                type="ParametersTemplateType" minOccurs="1"
+                maxOccurs="unbounded">
+            </xsd:element>
+            <xsd:element name="attachments" type="FileHandlerType" minOccurs="0" maxOccurs="20"></xsd:element>
+        </xsd:sequence>
+    </xsd:complexType>
+\end{lstlisting}
+
+Properties of object type 'EmailSendWithTemplateRequestType':
+\begin{itemize}
+    \item \textbf{scenario}     ({\color{red}required field})
+    \begin{itemize}
+        \item the name of the process to be used for this communication
+        \item pattern: [-0-9a-zA-Z\_@\#\'/]+
+        \item maximum length is 255 characters
+        \item string
+    \end{itemize}
+
+    \item \textbf{statistics}
+    \begin{itemize}
+        \item statistical data that help to classify a given communication
+        \item \textbf{group}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+            \item string
+        \end{itemize}
+        
+        \item \textbf{operation}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+            \item string
+        \end{itemize}
+        
+        \item \textbf{category}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+            \item string
+        \end{itemize}
+        
+        \item \textbf{tag}
+        \begin{itemize}
+            \item maximum count of items is 5
+            \begin{itemize}
+                \item pattern: [-0-9a-zA-Z\_@\#/]+
+                \item maximum length is 50 characters
+                \item string
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{testMode}
+    \begin{itemize}
+        \item if the field is set to TRUE, the communication will be to send in test mode
+        \item default value is FALSE
+    \end{itemize}
+
+    \item \textbf{fillParams} ({\color{red}required field})
+    \begin{itemize}
+        \item list of parameters to be used in the template
+        \item array of objects type of 'ParametersTemplateType'
+        \item \textbf{key} ({\color{red}required field})
+        \begin{itemize}
+            \item string
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \end{itemize}
+        \item \textbf{value} ({\color{red}required field})
+        \begin{itemize}
+            \item string
+            \item maximum length is 1024 characters
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{attachments}
+    \begin{itemize}
+        \item array of attachments
+        \item maximum count of items is 20
+       
+        \item One item of type \textbf{FileHandlerType}:
+        \begin{itemize}
+            \item \textbf{filename}  ({\color{red}required field})
+            \begin{itemize}
+                \item File name
+                \item maximum length is 255 characters
+                \item string
+            \end{itemize}
+
+            \item \textbf{contentID}
+            \begin{itemize}
+                \item Content ID
+                \item string
+            \end{itemize}
+
+            \item \textbf{mimeType}
+            \begin{itemize}
+                \item MimeType (Example: application/text)
+                \item string
+            \end{itemize}
+
+            \item \textbf{encoding}
+            \begin{itemize}
+                \item Encoding (Example: utf-8)
+                \item string
+            \end{itemize}
+
+            \item \textbf{dataHandler}  ({\color{red}required field})
+            \begin{itemize}
+                \item Attachment Content
+                \item Base64 string
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+  
+\end{itemize}
+
+In the following code (\ref{lst:EmailSendWithTemplate_EmailSendWithTemplateResponseType_XML}) is the definition of the XML object 'EmailSendWithTemplateResponseType':
+
+\begin{lstlisting}[language=XML,caption={Object type of 'EmailSendWithTemplateResponseType'},label={lst:EmailSendWithTemplate_EmailSendWithTemplateResponseType_XML}]
+<xsd:element name="emailSendWithTemplateResponse" type="EmailSendWithTemplateResponseType">
+</xsd:element>
+<xsd:complexType name="EmailSendWithTemplateResponseType">
+    <xsd:sequence>
+        <xsd:element name="metaCommunication"
+            type="p:long" minOccurs="1" maxOccurs="1">
+        </xsd:element>
+        <xsd:element name="subCommunication"
+            type="p:long" minOccurs="0" maxOccurs="unbounded">
+        </xsd:element>
+    </xsd:sequence>
+</xsd:complexType>
+\end{lstlisting}
+
+Response XML object 'EmailSendWithTemplateResponseType': 
+\begin{itemize}
+    \item \textbf{metaCommunication} 
+    \begin{itemize}
+        \item id of the main meta communication,
+        \item It has to be bigger than 0
+    \end{itemize}
+
+    \item \textbf{subCommunication} - array of type integer 64bit (long)
+        \begin{itemize}
+        \item List of subcommunication IDs that were created based on the defined template
+    \end{itemize}
+\end{itemize}
+
+
+
+
+
+%----------------------------------------------------------------------------------------
+
+\subsubsection[emailSendWithTemplateAdv]{emailSendWithTemplateAdv -- urn:dominanz.sk/domail/email\-Send\-With\-Tem\-plate\-Adv}
+
+\begin{itemize}
+    \item Send of email with template (Advanced)
+    \item Body of request is XML object type of 'emailSendWithTemplateAdvRequestType',
+    \item Response is object type of 'emailSendWithTemplateResponseType'
+\end{itemize}
+
+In the following code (\ref{lst:EmailSendWithTemplateAdv_EmailSendWithTemplateAdvRequestType_XML})is the definition of the XML object 'emailSendWithTemplateAdvRequestType'.
+
+\begin{lstlisting}[language=XML,caption={Object type of 'emailSendWithTemplateAdvRequestType'},label={lst:EmailSendWithTemplateAdv_EmailSendWithTemplateAdvRequestType_XML}]
+    <xsd:element name="emailSendWithTemplateAdvRequest" type="EmailSendWithTemplateAdvRequestType">
+    </xsd:element>
+    <xsd:complexType
+        name="EmailSendWithTemplateAdvRequestType">
+        <xsd:sequence>
+            <xsd:element name="scenario" type="ScenarioType"
+                minOccurs="1" maxOccurs="1">
+            </xsd:element>
+            <xsd:element name="sysId" type="Std50RegexType"
+                minOccurs="1" maxOccurs="1">
+            </xsd:element>
+            <xsd:element name="extId" type="Std128RegexType"
+                minOccurs="1" maxOccurs="1">
+            </xsd:element>
+            <xsd:element name="statistics" type="StatisticsType"
+                minOccurs="0" maxOccurs="1">
+            </xsd:element>
+            <xsd:element name="testMode" type="xsd:boolean"
+                minOccurs="0" maxOccurs="1">
+            </xsd:element>
+            <xsd:element name="advReqData" type="AdvReqType"
+                minOccurs="0" maxOccurs="1">
+            </xsd:element>
+            <xsd:element name="attachments"
+                type="FileHandlerType" minOccurs="0"
+                maxOccurs="unbounded">
+            </xsd:element>
+            <xsd:element name="templateDataJSON"
+                type="templateDataJSONType" minOccurs="0"
+                maxOccurs="1">
+            </xsd:element>
+            <xsd:element name="templateDataCSV" type="templateDataCSVType" minOccurs="0" maxOccurs="1"></xsd:element>
+        </xsd:sequence>
+    </xsd:complexType>
+\end{lstlisting}
+
+
+\begin{itemize}
+    \item \textbf{scenario}     ({\color{red}required field})
+    \begin{itemize}
+        \item the name of the process to be used for this communication
+        \item pattern: [-0-9a-zA-Z\_@\#\'/]+
+        \item maximum length is 255 characters
+    \end{itemize}
+
+    \item \textbf{sysId}     ({\color{red}required field})
+    \begin{itemize}
+        \item the unique id/name of the external system which uses doMail
+        \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \item maximum length is 50 characters
+    \end{itemize}
+
+    \item \textbf{extId}     ({\color{red}required field})
+    \begin{itemize}
+        \item the unique id in external system which uses doMail. 
+        \item doMail checks if duplicity is enabled/disabled. \color{red}If 'duplicity' is disabled it will not send more emails with the same 'extId'\color{black}
+        \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \item maximum length is 128 characters
+    \end{itemize}
+
+    \item \textbf{statistics}   - JSON object type of 'StatisticsType'
+
+    \begin{itemize}
+        \item statistical data that help to classify a given communication
+        \item \textbf{group}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+        \end{itemize}
+        
+        \item \textbf{operation}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+        \end{itemize}
+        
+        \item \textbf{category}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+        \end{itemize}
+        
+        \item \textbf{tag}
+        \begin{itemize}
+            \item maximum count of items is 5
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{testMode}
+    \begin{itemize}
+        \item if the field is set to TRUE, the communication will be to send in test mode
+        \item default value is FALSE
+        \item boolean
+    \end{itemize}
+
+    \item \textbf{advReqData} - object type is 'AdvReqType', subfields are:
+    \begin{itemize}
+        \item \textbf{priority}
+        \begin{itemize}
+            \item if we want to send a high priority email, we set the value to TRUE
+            \item boolean
+            \item value is true/false
+        \end{itemize}   
+
+        \item \textbf{duplicity}
+        \begin{itemize}
+            \item if we want to send more emails with the same extId, we have to set the value to TRUE 
+            \item boolean
+            \item value is true/false
+        \end{itemize}  
+
+        \item \textbf{sendTime}
+        \begin{itemize}
+            \item If it is set, the email will be sent at that time
+            \item string (date-time)
+            \item value have to be time greater than now
+        \end{itemize} 
+    \end{itemize}
+
+    \item \textbf{attachments}
+    \begin{itemize}
+        \item array of attachments
+        \item maximum count of items is 20
+       
+        \item One item of type \textbf{fileHandlerType}:
+        \begin{itemize}
+            \item \textbf{filename}  ({\color{red}required field})
+            \begin{itemize}
+                \item file name
+                \item maximum length is 255 characters
+            \end{itemize}
+
+            \item \textbf{contentID}
+            \begin{itemize}
+                \item Content ID
+                \item string
+            \end{itemize}
+
+            \item \textbf{mimeType}
+            \begin{itemize}
+                \item MimeType (Example: application/text)
+                \item string
+            \end{itemize}
+
+            \item \textbf{encoding}
+            \begin{itemize}
+                \item Encoding (Example: utf-8)
+                \item string
+            \end{itemize}
+
+            \item \textbf{dataHandler}  ({\color{red}required field})
+            \begin{itemize}
+                \item Base64 string
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{templateDataJSON}
+    \begin{itemize}
+        \item array of any objects
+        \item Base64 string
+    \end{itemize}
+
+    \item \textbf{templateDataCSV}
+    \begin{itemize}      
+        \item object of type \textbf{fileHandlerType} - same as was in attachments:
+        \begin{itemize}
+            \item \textbf{filename}  ({\color{red}required field})
+            \begin{itemize}
+                \item file name
+                \item maximum length is 255 characters
+            \end{itemize}
+
+            \item \textbf{contentID}
+            \begin{itemize}
+                \item Content ID
+                \item string
+            \end{itemize}
+
+            \item \textbf{mimeType}
+            \begin{itemize}
+                \item MimeType (Example: application/text)
+                \item string
+            \end{itemize}
+
+            \item \textbf{encoding}
+            \begin{itemize}
+                \item Encoding (Example: utf-8)
+                \item string
+            \end{itemize}
+
+            \item \textbf{dataHandler}  ({\color{red}required field})
+            \begin{itemize}
+                \item Base64 string
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+
+
+
+
+
+%----------------------------------------------------------------------------------------
+
+\subsubsection[communicationGet]{communicationGet -- urn:dominanz.sk/domail/communicationGet}
+
+\begin{itemize}
+    \item Get details of given communication request by Id or extID
+    \item Body of request is XML object type of 'CommunicationGetRequestType',
+    \item Response is object type of 'CommunicationGetResponseType'
+\end{itemize}
+
+In the following code (\ref{lst:CommunicationGet_CommunicationGetRequestType_XML}) is the definition of the XML object 'CommunicationGetRequestType'.
+
+
+\begin{lstlisting}[language=XML,caption={Object type of 'CommunicationGetRequestType'},label={lst:CommunicationGet_CommunicationGetRequestType_XML}]
+    <xsd:element name="communicationGetRequest" type="CommunicationGetRequestType">
+    </xsd:element>
+    <xsd:complexType name="CommunicationGetRequestType">
+        <xsd:sequence>
+            <xsd:element name="id" type="p:long" maxOccurs="1" minOccurs="0"></xsd:element>
+            <xsd:element name="extID" type="Std128RegexType" minOccurs="0" maxOccurs="1"></xsd:element>
+        </xsd:sequence>
+    </xsd:complexType>
+\end{lstlisting}
+
+
+Object of type 'CommunicationGetRequestType' has fields:
+\begin{itemize}
+    \item \textbf{id}
+    \begin{itemize}
+        \item main id of communication 
+    \end{itemize}
+
+    \item \textbf{extId}
+    \begin{itemize}
+        \item the unique id in external system which uses doMail. 
+        \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \item maximum length is 128 characters
+    \end{itemize}
+\end{itemize}
+
+In the following code (\ref{lst:CommunicationGet_CommunicationGetResponseType_XML}) is the definition of the XML object 'CommunicationGetResponseType':
+
+\begin{lstlisting}[language=XML,caption={Object type of 'CommunicationGetResponseType'},label={lst:CommunicationGet_CommunicationGetResponseType_XML}]
+    <xsd:element name="communicationGetResponse" type="CommunicationGetResponseType">
+    </xsd:element>
+    <xsd:complexType name="CommunicationGetResponseType">
+        <xsd:sequence>
+            <xsd:element name="detail"
+                type="CommunicationDetailType" minOccurs="0" maxOccurs="unbounded">
+            </xsd:element>
+
+        </xsd:sequence>
+    </xsd:complexType>
+\end{lstlisting}
+
+Response XML object 'CommunicationGetResponseType': 
+\begin{itemize}
+    \item \textbf{detail}  
+    \begin{itemize}
+        \item object of type \textbf{CommunicationDetailType}
+        \begin{itemize}
+            \item \textbf{id} 
+            \begin{itemize}
+                \item main id of communication 
+            \end{itemize}
+            \item \textbf{sysId} 
+            \begin{itemize}
+                \item the unique id/name of the external system which uses domail
+            \end{itemize}
+            \item \textbf{extId}
+            \begin{itemize}
+                \item the unique id in external system which uses domail. 
+            \end{itemize}
+            \item \textbf{lastState} - object type is 'StateType', subfields are:
+            \begin{itemize}
+                \item \textbf{processingState} 
+                \item \textbf{deliveryState}
+            \end{itemize}
+            \item \textbf{scenario}
+            \begin{itemize}
+                \item the name of the scenario that was used for this communication
+            \end{itemize}
+            \item \textbf{statistics}
+            \begin{itemize}
+                \item statistical data that help to classify a given communication
+            \end{itemize}
+            \item \textbf{testMode}
+            \begin{itemize}
+                \item the communication was sent in test mode
+            \end{itemize}
+            \item \textbf{rcvTime}
+            \item \textbf{advancedReqData}
+            \begin{itemize}
+                \item \textbf{priority}
+                \item \textbf{duplicity}
+                \item \textbf{sendTime}
+            \end{itemize}
+            \item \textbf{runs} - object type is 'CommunicationProcDataType', subfields are:
+            \begin{itemize}
+                \item \textbf{runId}
+                \item \textbf{procTime}
+                \item \textbf{scenarioName}
+                \item \textbf{state} - object type is 'StateType'
+                \item \textbf{sentEmails} - object type is 'SendCommunicationType'
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+
+\end{itemize}
+
+
+
+
+
+
+
+%----------------------------------------------------------------------------------------
+
+\subsubsection[communicationGetState]{communicationGetState -- urn:dominanz.sk/domail/communication\-Get\-State}
+
+\begin{itemize}
+    \item Get state of given communication request by Id or extID
+    \item Body of request is XML object type of 'CommunicationGetRequestType',
+    \item Response is object type of 'CommunicationGetStateResponseType'
+\end{itemize}
+
+In the following code (\ref{lst:CommunicationGet_CommunicationGetStateRequestType_XML}) is the definition of the XML object 'CommunicationGetRequestType'.
+
+
+\begin{lstlisting}[language=XML,caption={Object type of 'CommunicationGetStateRequestType'},label={lst:CommunicationGet_CommunicationGetStateRequestType_XML}]
+    <xsd:element name="communicationGetStateRequest" type="CommunicationGetStateRequestType">
+    </xsd:element>
+    <xsd:complexType name="CommunicationGetStateRequestType">
+        <xsd:sequence>
+            <xsd:element name="id" type="p:long" maxOccurs="1" minOccurs="0"></xsd:element>
+            <xsd:element name="extID" type="Std128RegexType" minOccurs="0" maxOccurs="1"></xsd:element>
+        </xsd:sequence>
+    </xsd:complexType>
+\end{lstlisting}
+
+
+Object of type 'CommunicationGetRequestType' has fields:
+\begin{itemize}
+    \item \textbf{id}
+    \begin{itemize}
+        \item main id of communication 
+    \end{itemize}
+
+    \item \textbf{extId}
+    \begin{itemize}
+        \item the unique id in external system which uses domail. 
+        \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \item maximum length is 128 characters
+    \end{itemize}
+\end{itemize}
+
+In the following code (\ref{lst:CommunicationGet_CommunicationGetStateResponseType_XML}) is the definition of the XML object 'CommunicationGetStateResponseType':
+
+\begin{lstlisting}[language=XML,caption={Object type of 'CommunicationGetStateResponseType'},label={lst:CommunicationGet_CommunicationGetStateResponseType_XML}]
+    <xsd:element name="communicationGetStateResponse" type="CommunicationGetStateResponseType">
+    </xsd:element>
+    <xsd:complexType name="CommunicationGetStateResponseType">
+        <xsd:sequence>
+            <xsd:element name="state"
+                type="CommunicationStateType" minOccurs="0" maxOccurs="unbounded">
+            </xsd:element>
+        </xsd:sequence>
+    </xsd:complexType>
+\end{lstlisting}
+
+Response XML object 'CommunicationGetStateResponseType': 
+\begin{itemize}
+    \item \textbf{state} - object type is 'CommunicationStateType', subfields are:
+    \begin{itemize}
+        \item \textbf{id}
+        \item \textbf{lastState} - object type is 'StateType'
+        \item \textbf{runs} - object type is 'StateRunType'
+    \end{itemize}
+\end{itemize}
+
+
+
+
+
+
+
+%----------------------------------------------------------------------------------------
+
+\subsubsection[smsSend]{smsSend -- urn:dominanz.sk/domail/sms\-Send}
+
+\begin{itemize}
+    \item Endpoint is used to send a text message via SOAP
+    \item Body of request is XML object type of 'SmsSendRequestType',
+    \item Response is object type of 'CommunicationResponseType'
+\end{itemize}
+
+In the following code (\ref{lst:smsSend_smsSendRequestType_XML}) is the definition of the XML object 'SmsSendRequestType'.
+
+
+\begin{lstlisting}[language=XML,caption={Object type of 'SmsSendRequestType'},label={lst:smsSend_smsSendRequestType_XML}]
+    <xsd:element name="smsSendRequestElement" type="SmsSendRequestType"></xsd:element>
+	<xsd:complexType name="SmsSendRequestType">
+		<xsd:sequence>
+			<xsd:element name="to" type="SmsAddressType" minOccurs="1" maxOccurs="100">
+			</xsd:element>
+			<xsd:element name="smsBody" type="SmsTextType" minOccurs="1" maxOccurs="1">
+			</xsd:element>
+			<xsd:element name="scenario" type="ScenarioType" minOccurs="1" maxOccurs="1">
+			</xsd:element>
+			<xsd:element name="testMode" type="xsd:boolean" minOccurs="0" maxOccurs="1">
+			</xsd:element>
+			<xsd:element name="statistics" type="StatisticsType" minOccurs="0" maxOccurs="1"/>
+		</xsd:sequence>
+	</xsd:complexType>
+\end{lstlisting}
+
+
+Object of type 'SmsSendRequestType' has fields:
+
+\begin{itemize}
+    \item \textbf{to} ({\color{red}required field})
+    \begin{itemize}
+        \item list of phone numbers of recipients 
+        \item minimum count of recipients is 1 and maximum 100 recipients
+
+        \item One recipient of type \textbf{SmsAddressType}:
+        \begin{itemize}
+            \item \textbf{name}
+            \begin{itemize}
+                \item Recipient name
+                \item maximum length is 255 characters
+                \item string
+            \end{itemize}
+
+            \item \textbf{smsAddress} ({\color{red}required field})
+            \begin{itemize}
+                \item Phone number of recipient
+                \item maximum length is 25 characters
+                \item pattern: (\\+)?[0-9]\{7,15\}
+                \item string
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+        
+    \item \textbf{smsBody}
+    \begin{itemize}
+        \item plain text body of text message
+        \item string
+    \end{itemize}
+
+    \item \textbf{scenario} ({\color{red}required field})
+    \begin{itemize}
+        \item the name of the script to be used for this communication
+        \item pattern: [-0-9a-zA-Z\_@\#\'/]+
+        \item maximum length is 255 characters
+        \item string
+    \end{itemize}
+
+    \item \textbf{testMode}
+    \begin{itemize}
+        \item if the field is set to TRUE, the communication is in test mode
+        \item default value is FALSE
+        \item boolean
+    \end{itemize}
+
+
+    \item \textbf{statistics}
+    \begin{itemize}
+        \item statistical data that help to classify a given communication
+        \item \textbf{group}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+            \item string
+        \end{itemize}
+        
+        \item \textbf{operation}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+            \item string
+        \end{itemize}
+        
+        \item \textbf{category}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+            \item string
+        \end{itemize}
+        
+        \item \textbf{tag}
+        \begin{itemize}
+            \item maximum count of items is 5
+            \begin{itemize}
+                \item pattern: [-0-9a-zA-Z\_@\#/]+
+                \item maximum length is 50 characters
+                \item string
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+    
+\end{itemize}
+
+
+In the following code (\ref{lst:smsSend_CommunicationResponseType_XML}) is the definition of the XML object 'CommunicationResponseType':
+
+\begin{lstlisting}[language=XML,caption={Object type of 'CommunicationResponseType'},label={lst:smsSend_CommunicationResponseType_XML}]
+<xsd:element name="communicationResponse" type="CommunicationResponseType">
+</xsd:element>
+<xsd:complexType name="CommunicationResponseType">
+    <xsd:sequence>
+        <xsd:element name="id" type="p:long" maxOccurs="1" minOccurs="0"></xsd:element>
+    </xsd:sequence>
+</xsd:complexType>
+\end{lstlisting}
+
+\begin{itemize}
+    \item \textbf{id} 
+    \begin{itemize}
+        \item Id of sent communication in the system doMail,
+        \item It has to be bigger than 0
+    \end{itemize}
+\end{itemize}
+
+
+
+
+
+
+
+
+%----------------------------------------------------------------------------------------
+
+\subsubsection[smsSendAdv]{smsSendAdv -- urn:dominanz.sk/domail/sms\-Send\-Adv}
+
+\begin{itemize}
+    \item Endpoint is used to send a text message via SOAP (advanced)
+    \item Body of request is XML object type of 'SmsSendAdvRequestType',
+    \item Response is object type of 'CommunicationResponseType'
+\end{itemize}
+
+In the following code (\ref{lst:smsSend_smsSendAdvRequestType_XML}) is the definition of the XML object 'SmsSendAdvRequestType'.
+
+
+\begin{lstlisting}[language=XML,caption={Object type of 'SmsSendAdvRequestType'},label={lst:smsSend_smsSendAdvRequestType_XML}]
+<xsd:element name="smsSendAdvRequest" type="SmsSendAdvRequestType"></xsd:element>
+<xsd:complexType name="SmsSendAdvRequestType">
+	<xsd:sequence>
+		<xsd:element name="smsSendRequest" type="SmsSendRequestType">
+		</xsd:element>
+		<xsd:element name="sysId" type="Std50RegexType" minOccurs="1" maxOccurs="1">
+		</xsd:element>
+		<xsd:element name="extId" type="Std128RegexType" minOccurs="1" maxOccurs="1">
+		</xsd:element>
+		<xsd:element name="advreqdata" type="AdvReqType" minOccurs="0" maxOccurs="1"/>
+		<xsd:element name="additionalContent" type="AdditionalContentType" minOccurs="0" maxOccurs="unbounded">
+		</xsd:element>
+	</xsd:sequence>
+</xsd:complexType>
+\end{lstlisting}
+
+Object of type 'SmsSendAdvRequestType' has fields:
+\begin{itemize}
+    \item \textbf{smsSendRequest}
+
+    \item \textbf{sysId} ({\color{red}required field})
+    \begin{itemize}
+        \item the unique id/name of the external system which uses doMail
+        \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \item maximum length is 50 characters
+    \end{itemize}
+
+    \item \textbf{extId} ({\color{red}required field})
+    \begin{itemize}
+        \item the unique id in external system which uses doMail. 
+        \item doMail checks if duplicity is enabled/disabled. \color{red}If 'duplicity' is disabled it will not send more emails with the same 'extId'\color{black}
+        \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \item maximum length is 128 characters
+    \end{itemize}
+
+    \item \textbf{advreqdata} - object type is 'AdvReqType', subfields are:
+    \begin{itemize}
+        \item \textbf{priority}
+        \begin{itemize}
+            \item if we want to send a high priority email, we set the value to TRUE
+            \item boolean
+            \item value is true/false
+        \end{itemize}
+
+        \item \textbf{duplicity}
+        \begin{itemize}
+            \item if we want to send more emails with the same extId, we have to set the value to TRUE 
+            \item boolean
+            \item value is true/false
+        \end{itemize}  
+
+        \item \textbf{sendTime}
+        \begin{itemize}
+            \item If it is set, the email will be sent at that time
+            \item string (date-time)
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{additionalContent} - array of objects type 'AdditionalContentType'. Subfields of object type 'AdditionalContentType' are:
+        \begin{itemize}
+            \item \textbf{key}
+            \begin{itemize}
+                \item Key is unique name of item
+                \item pattern: [-0-9a-zA-Z\_@\#/]+
+                \item maximum length is 50 characters
+            \end{itemize} 
+
+            \item \textbf{value}
+            \begin{itemize}
+                \item Value of item
+                \item Base64 string
+            \end{itemize} 
+        \end{itemize} 
+\end{itemize}
+
+
+
+In the following code (\ref{lst:smsSendAdv_CommunicationResponseType_XML}) is the definition of the XML object 'CommunicationResponseType':
+
+\begin{lstlisting}[language=XML,caption={Object type of 'CommunicationResponseType'},label={lst:smsSendAdv_CommunicationResponseType_XML}]
+<xsd:element name="communicationResponse" type="CommunicationResponseType">
+</xsd:element>
+<xsd:complexType name="CommunicationResponseType">
+    <xsd:sequence>
+        <xsd:element name="id" type="p:long" maxOccurs="1" minOccurs="0"></xsd:element>
+    </xsd:sequence>
+</xsd:complexType>
+\end{lstlisting}
+
+\begin{itemize}
+    \item \textbf{id} 
+    \begin{itemize}
+        \item Id of sent communication in the system doMail,
+        \item It has to be bigger than 0
+    \end{itemize}
+\end{itemize}
+
+
+
+
+
+\clearpage
+%----------------------------------------------------------------------------------------
+%-- REST API
+%----------------------------------------------------------------------------------------
+\section{REST API}
+\index{REST API}
+
+The definition of the REST API is written in the file YAML in OpenAPI version 3.0.2, which can be downloaded from the doMail website and viewed in Swagger:\newline
+\textbf{https://\{domail\_address\}/ws/swagger-ui.html}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{REST_API_Documentation.png}
+    \caption{REST API Documentation for DoMail server }
+    \label{fig:REST_API_Documentation}
+\end{figure}
+
+\subsection{Definition calls}
+
+\subsubsection{Communication}
+
+The following endpoints are available in communication:
+
+\begin{itemize}
+    \item GET /domail-input-rest/communication/\{id\}/detail
+    \item GET /domail-input-rest/communication/extid/\{extId\}/detail
+    \item GET /domail-input-rest/communication/\{id\}/state
+    \item GET /domail-input-rest/communication/extid/\{extId\}/detail
+\end{itemize}
+
+\paragraph{/domail-input-rest/communication/\{id\}/detail}
+\begin{itemize}
+    \item HTTP GET request
+    \item Get details of given communication request by Id
+    \item The input parameter is the {id}. This is the return value when a request is successfully sent to the doMail system.
+    \item Response is JSON object type of 'CommunicationDetail'. The model of the 'CommunicationDetail' object is shown in the following figure \ref{fig:type_communicationDetail}.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{type_communicationDetail.png}
+    \caption{Model of object CommunicationDetail}
+    \label{fig:type_communicationDetail}
+\end{figure}
+
+\begin{comment}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{type_communicationDetail1.png}
+    \caption{Model of object CommunicationDetail 1 }
+    \label{fig:type_communicationDetail1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{type_communicationDetail2.png}
+    \caption{Model of object CommunicationDetail 2}
+    \label{fig:type_communicationDetail2}
+\end{figure}
+\end{comment}
+
+Object of type 'CommunicationDetail' has fields:
+\begin{itemize}
+    \item \textbf{id} ({\color{red}required field})
+    \begin{itemize}
+        \item main id of communication 
+    \end{itemize}
+    \item \textbf{rcvTime} 
+    \begin{itemize}
+        \item time of receipt of the communication
+    \end{itemize}
+    \item \textbf{sysId}
+    \begin{itemize}
+        \item the unique id/name of the external system which uses domail
+        \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \item maximum length is 50 characters
+    \end{itemize}
+    \item \textbf{extId}
+    \begin{itemize}
+        \item the unique id in external system which uses domail. 
+        \item the doMail checks if duplicity is enabled/disabled. \color{red}If 'duplicity' is disabled  so it will not send more emails with the same 'extId'\color{black}
+        \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \item maximum length is 128 characters
+    \end{itemize}
+    \item \textbf{lastProcessingState} 
+    \begin{itemize}
+        \item last processing status
+        \item string
+        \item one value from values: \{RECEIVED, COMPLETE, FAILED, DUPLICATE,\newline
+        PROCESSING, BLACKLISTED, DISPATCHING, DISPATCHED,\newline
+        DISPATCH\_ERROR, CANCELLED\}
+    \end{itemize}
+    \item \textbf{lastDeliveryState} 
+    \begin{itemize}
+        \item last delivery status
+        \item string
+        \item one value from values: \{DELIVERY\_FAILED, DELIVERY\_NONE,\newline
+        DELIVERY\_UNKNOWN, DELIVERY\_CONFIRMED,\newline
+        DELIVERY\_AMBIGUOUS, DELIVERY\_SEEN\}
+    \end{itemize}
+    \item \textbf{scenario}
+    \begin{itemize}
+        \item the name of the script to be used for this communication
+        \item pattern: [-0-9a-zA-Z\_@\#\'/]+
+        \item maximum length is 255 characters
+    \end{itemize}
+    \item \textbf{testmode}
+    \begin{itemize}
+        \item if the field is set to TRUE, the communication is in test mode
+        \item default value is FALSE
+    \end{itemize}
+    \item \textbf{statistics}
+    \begin{itemize}
+        \item statistical data that help to classify a given communication
+        \item \textbf{group}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+        \end{itemize}
+        
+        \item \textbf{operation}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+        \end{itemize}
+        
+        \item \textbf{category}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+        \end{itemize}
+        
+        \item \textbf{tags}
+        \begin{itemize}
+            \item maximum count of items is 5
+        \end{itemize}
+    \end{itemize}
+    \item \textbf{advancedRequestData} - object type is 'AdvancedRequestType', subfields\newline are:
+    \begin{itemize}
+        \item \textbf{priority}
+        \begin{itemize}
+            \item if we want to send a high priority email, we set the value to TRUE
+            \item boolean
+            \item value is true/false
+        \end{itemize}   
+
+        \item \textbf{duplicity}
+        \begin{itemize}
+            \item if we want to send more emails with the same extId, we have to set the value to TRUE 
+            \item boolean
+            \item value is true/false
+        \end{itemize}  
+
+        \item \textbf{sendTime}
+        \begin{itemize}
+            \item If it is set, the email will be sent at that time
+            \item string (date-time)
+        \end{itemize} 
+    \end{itemize}
+    \item \textbf{runs} - object type is 'CommunicationProcDataType', subfields are:
+    \begin{itemize}
+        \item \textbf{runId}
+        \begin{itemize}
+            \item running id of communication
+            \item integer
+            \item value have to be greater as 0
+        \end{itemize} 
+        \item \textbf{procTime}
+        \begin{itemize}
+            \item date and time of processing
+            \item string (date-time)
+        \end{itemize} 
+        \item \textbf{scenarioName}
+        \begin{itemize}
+            \item the name of the script was used for this communication
+            \item maximum length is 255 characters
+        \end{itemize}
+        \item \textbf{processingState} 
+        \begin{itemize}
+            \item processing status
+            \item string
+            \item one value from values: \{RECEIVED, COMPLETE, FAILED, DUPLICATE,\newline
+            PROCESSING, BLACKLISTED, DISPATCHING, DISPATCHED,\newline
+            DISPATCH\_ERROR, CANCELLED\}
+        \end{itemize}
+        \item \textbf{deliveryState} 
+        \begin{itemize}
+            \item last delivery status
+            \item string
+            \item one value from values: \{DELIVERY\_FAILED, DELIVERY\_NONE,\newline
+            DELIVERY\_UNKNOWN, DELIVERY\_CONFIRMED,\newline
+            DELIVERY\_AMBIGUOUS, DELIVERY\_SEEN\}
+        \end{itemize}
+        \item \textbf{sentEmails}
+        \begin{itemize}
+            \item more emails can be generated during the processing of the communication, here are the details of each
+            \item object type is 'SendCommunicationType'
+            \item subfields are:
+            \item \textbf{addressName}
+            \item \textbf{addressNumber}   ({\color{red}required field})
+            \begin{itemize}
+                \item email number in communication processing
+                \item integer
+            \end{itemize}
+            \item \textbf{emailAddress}
+            \begin{itemize}
+                \item email address
+                \item pattern: \lstinline{[^@]+@[^.]+..+}
+                \item maximum length is 512 characters
+            \end{itemize}
+            \item \textbf{processingState} 
+            \begin{itemize}
+                \item processing status
+                \item string
+                \item one value from values: \{RECEIVED, COMPLETE, FAILED, DUPLICATE,
+                 PROCESSING, BLACKLISTED, DISPATCHING, DISPATCHED, DISPATCH\_ERROR, CANCELLED\}
+            \end{itemize}
+            \item \textbf{deliveryState} 
+            \begin{itemize}
+                \item last delivery status
+                \item string
+                \item one value from values: \{DELIVERY\_FAILED, DELIVERY\_NONE,\newline
+                DELIVERY\_UNKNOWN, DELIVERY\_CONFIRMED,\newline
+                DELIVERY\_AMBIGUOUS, DELIVERY\_SEEN\}
+            \end{itemize}
+            \item \textbf{messageId}
+            \begin{itemize}
+                \item message ID
+                \item maximum length is 80 characters
+            \end{itemize}
+            \item \textbf{sendTime}
+            \begin{itemize}
+                \item If it is set, the email will be sent at that time
+                \item string (date-time)
+            \end{itemize} 
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+
+\paragraph{/domail-input-rest/communication/extid/\{extId\}/detail}
+\begin{itemize}
+    \item HTTP GET request
+    \item Get details of given communication request by ExternalId
+    \item The input parameter is the ExternalId - {extId}. ExternalId is the ID provided to the request when calling doMail system.
+    \item Response is also JSON object type of 'CommunicationDetail'. The model of the 'CommunicationDetail' object is shown in the figures \ref{fig:type_communicationDetail}.
+\end{itemize}
+
+
+\paragraph{/domail-input-rest/communication/\{id\}/state}
+\begin{itemize}
+    \item HTTP GET request
+    \item Get state of given communication request by Id
+    \item The input parameter is the id. This is the return value when a request is successfully sent to the system DoMail.
+\end{itemize}
+
+In the following figure \ref{fig:type_communicationStateType} is the response JSON object of type 'CommunicationStateType'.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{type_communicationStateType.png}
+    \caption{Model of object CommunicationStateType }
+    \label{fig:type_communicationStateType}
+\end{figure}
+
+
+Object of type 'CommunicationStateType' has fields:
+\begin{itemize}
+    \item \textbf{id} ({\color{red}required field})
+    \begin{itemize}
+       \item main id of communication 
+    \end{itemize}
+    \item \textbf{lastDeliveryState} 
+    \begin{itemize}
+        \item last delivery status
+        \item string
+        \item one value from values: \{DELIVERY\_FAILED, DELIVERY\_NONE,\newline
+        DELIVERY\_UNKNOWN, DELIVERY\_CONFIRMED,\newline
+        DELIVERY\_AMBIGUOUS, DELIVERY\_SEEN\}
+    \end{itemize}
+    \item \textbf{lastProcessingState} 
+    \begin{itemize}
+        \item last processing status
+        \item string
+        \item one value from values: \{RECEIVED, COMPLETE, FAILED, DUPLICATE,\newline
+        PROCESSING, BLACKLISTED, DISPATCHING, DISPATCHED,\newline
+        DISPATCH\_ERROR, CANCELLED\}
+    \end{itemize}
+    \item \textbf{runs} - object type is 'StateRunType', subfields are:
+    \begin{itemize}
+        \item \textbf{deliveryState} 
+        \begin{itemize}
+            \item last delivery status
+            \item string
+            \item one value from values: \{DELIVERY\_FAILED, DELIVERY\_NONE, DELIVERY\_UNKNOWN, DELIVERY\_CONFIRMED, DELIVERY\_AMBIGUOUS\}
+        \end{itemize}
+        \item \textbf{processingState} 
+        \begin{itemize}
+            \item processing status
+            \item string
+            \item one value from values: \{RECEIVED, COMPLETE, FAILED, DUPLICATE,\newline
+            PROCESSING, BLACKLISTED, DISPATCHING, DISPATCHED,\newline
+            DISPATCH\_ERROR, CANCELLED\}
+        \end{itemize}
+        \item \textbf{runId}
+        \begin{itemize}
+            \item running id of communication
+            \item integer
+            \item value have to be greater as 0
+        \end{itemize}
+        \item \textbf{sentEmails}
+        \begin{itemize}
+            \item more emails can be generated during the processing of the communication, here are the details of each
+            \item object type is 'StateEmailType'
+            \item subfields are:
+            
+            \item \textbf{addressName}
+            \begin{itemize}
+                \item string
+            \end{itemize}
+            \item \textbf{addressNumber}
+            \begin{itemize}
+                \item email number in communication processing
+                \item integer
+            \end{itemize}
+            \item \textbf{deliveryState} 
+            \begin{itemize}
+                \item last delivery status
+                \item string
+                \item one value from values: \{DELIVERY\_FAILED, DELIVERY\_NONE, DELIVERY\_UNKNOWN,\newline
+                DELIVERY\_CONFIRMED, DELIVERY\_AMBIGUOUS, DELIVERY\_SEEN\}
+            \end{itemize}
+            \item \textbf{emailAddress}
+            \begin{itemize}
+                \item email address
+                \item pattern: \lstinline{[^@]+@[^.]+..+}
+                \item maximum length is 512 characters
+            \end{itemize}
+            \item \textbf{processingState} 
+            \begin{itemize}
+                \item processing status
+                \item string
+                \item one value from values: \{RECEIVED, COMPLETE, FAILED, DUPLICATE, PROCESSING, BLACKLISTED, DISPATCHING, DISPATCHED, DISPATCH\_ERROR, CANCELLED\}
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+    
+\end{itemize}
+
+
+\paragraph{/domail-input-rest/communication/extid/\{extId\}/state}
+\begin{itemize}
+    \item HTTP GET request
+    \item Get state of given communication request by ExternalId
+    \item The input parameter is the ExternalId - {extId}. ExternalId is the ID provided to the request when calling doMail system.
+    \item Response is also JSON object type of 'CommunicationStateType'. The model of the 'CommunicationStateType' object is shown in the figure \ref{fig:type_communicationStateType}.
+\end{itemize}
+
+
+
+
+
+\subsubsection{Email}
+
+The following endpoints are available in email:
+
+\begin{itemize}
+    \item POST /domail-input-rest/email/send
+    \item POST /domail-input-rest/email/sendAdvanced
+    \item POST /domail-input-rest/email/sendWithTemplate
+    \item POST /domail-input-rest/email/sendWithTemplateAdvanced
+\end{itemize}
+
+\paragraph{/domail-input-rest/email/send}
+\begin{itemize}
+    \item HTTP POST request,
+    \item Endpoint is used to simply send an email via REST API,
+    \item Body of POST request is JSON object type of 'EmailSendRequest',
+    \item Response is object type of 'CommunicationId'
+\end{itemize}
+
+In the following figure \ref{fig:Type_emailSendRequest} is the definition of the JSON object 'EmailSendRequest':
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Type_emailSendRequest.png}
+    \caption{Object type of 'EmailSendRequest'}
+    \label{fig:Type_emailSendRequest}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{attachments}
+    \begin{itemize}
+        \item array of attachments
+        \item maximum count of items is 20
+       
+        \item One item of type \textbf{FileHandlerType}:
+        \begin{itemize}
+            \item \textbf{contentId}
+            \begin{itemize}
+                \item Content ID
+                \item string
+            \end{itemize}
+
+            \item \textbf{dataHandler}  ({\color{red}required field})
+            \begin{itemize}
+                \item Base64 string
+            \end{itemize}
+
+            \item \textbf{encoding}
+            \begin{itemize}
+                \item Encoding (Example: utf-8)
+                \item string
+            \end{itemize}
+
+            \item \textbf{filename}  ({\color{red}required field})
+            \begin{itemize}
+                \item file name
+                \item maximum length is 255 characters
+            \end{itemize}
+
+            \item \textbf{mimeType}
+            \begin{itemize}
+                \item MimeType (Example: application/text)
+                \item string
+            \end{itemize}
+
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{htmlBody}
+    \begin{itemize}
+        \item html text body of email
+        \item string
+    \end{itemize}
+
+    \item \textbf{plainTextBody}
+    \begin{itemize}
+        \item plain text body of email
+        \item string
+    \end{itemize}
+    
+    \item \textbf{scenario}  ({\color{red}required field})
+    \begin{itemize}
+        \item the name of the script to be used for this communication
+        \item pattern: [-0-9a-zA-Z\_@\#\'/]+
+        \item maximum length is 255 characters
+    \end{itemize}
+
+    \item \textbf{statistics}
+    \begin{itemize}
+        \item statistical data that help to classify a given communication
+        
+        \item \textbf{category}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+        \end{itemize}
+
+        \item \textbf{group}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+        \end{itemize}
+        
+        \item \textbf{operation}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+        \end{itemize}
+        
+        \item \textbf{tags}
+        \begin{itemize}
+            \item string
+            \item maximum count of items is 5
+        \end{itemize}
+    \end{itemize}
+        
+    \item \textbf{subject} 
+    \begin{itemize}
+        \item subject of email
+        \item maximum length is 255 characters
+    \end{itemize}
+
+    \item \textbf{testmode}
+    \begin{itemize}
+        \item if the field is set to TRUE, the communication is in test mode
+        \item default value is FALSE
+    \end{itemize}
+
+    \item \textbf{to} ({\color{red}required field})
+    \begin{itemize}
+        \item list of email address of recipients of type 'EmailAddressType'
+        \item minimum count of recipients is 1 and maximum 100 recipients
+        \item EmailAddressType fields:
+        \begin{itemize}
+            \item \textbf{addressName}
+            \item \textbf{emailAddress}  ({\color{red}required field})
+        \end{itemize}
+    \end{itemize}
+    
+\end{itemize}
+
+In the following figure \ref{fig:type_communicationId} is the definition of the JSON object 'CommunicationId':
+
+\begin{figure}[H]
+    \centering
+    \includegraphics{type_communicationId.png}
+    \caption{Object type of 'CommunicationId'}
+    \label{fig:type_communicationId}
+\end{figure}
+
+Response JSON object 'CommunicationId': 
+\begin{itemize}
+    \item \textbf{id} 
+    \begin{itemize}
+        \item Id of sent communication in the system doMail,
+        \item It has to be bigger than 0
+    \end{itemize}
+\end{itemize}
+
+
+\paragraph{/domail-input-rest/email/sendAdvanced}
+\begin{itemize}
+    \item HTTP POST request,
+    \item Send email (advanced),
+    \item Body of POST request is JSON object type of 'EmailSendAdvancedRequest',
+    \item Response is object type of 'CommunicationId'
+\end{itemize}
+
+Object type of 'EmailSendAdvancedRequest' (\ref{fig:type_emailSendAdvancedRequest}) is inherited from object type of 'EmailSendRequest' and contains all fields from object type 'EmailSendRequest'.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{type_emailSendAdvancedRequest.png}
+    \caption{Object type of 'EmailSendAdvancedRequest'}
+    \label{fig:type_emailSendAdvancedRequest}
+\end{figure}
+
+Extra fields are:
+\begin{itemize}
+    \item \textbf{sysId}
+    \begin{itemize}
+        \item the unique id/name of the external system which uses domail
+        \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \item maximum length is 50 characters
+    \end{itemize}
+
+    \item \textbf{extId}
+    \begin{itemize}
+        \item the unique id in external system which uses domail. 
+        \item the doMail checks if duplicity is enabled/disabled. \color{red}If 'duplicity' is disabled it will not send more emails with the same 'extId'\color{black}
+        \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \item maximum length is 128 characters
+    \end{itemize}
+
+    \item \textbf{advancedRequestData} - object type is 'AdvancedRequestType', subfields\newline are:
+    \begin{itemize}
+        \item \textbf{priority}
+        \begin{itemize}
+            \item if we want to send a high priority email, we set the value to TRUE
+            \item boolean
+            \item value is true/false
+        \end{itemize}   
+
+        \item \textbf{duplicity}
+        \begin{itemize}
+            \item if we want to send more emails with the same extId, we have to set the value to TRUE 
+            \item boolean
+            \item value is true/false
+        \end{itemize}  
+
+        \item \textbf{sendTime}
+        \begin{itemize}
+            \item If it is set, the email will be sent at that time
+            \item string (date-time)
+            \item value have to be time greater than now
+        \end{itemize} 
+    \end{itemize}
+
+    \item \textbf{additionalContent} - array of objects type 'AdditionalContentType'. Subfields of object type 'AdditionalContentType' are:
+        \begin{itemize}
+            \item \textbf{key}
+            \begin{itemize}
+                \item Key is unique name of item
+                \item pattern: [-0-9a-zA-Z\_@\#/]+
+                \item maximum length is 50 characters
+            \end{itemize} 
+
+            \item \textbf{value}
+            \begin{itemize}
+                \item Value of item
+                \item object
+            \end{itemize} 
+        \end{itemize} 
+\end{itemize}
+
+
+
+
+
+
+
+%------------------------------------------------------------------------------------------
+\paragraph{/domail-input-rest/email/sendWithTemplate}
+
+\begin{itemize}
+    \item HTTP POST request
+    \item Send of email with template
+    \item Body of POST request is JSON object type of 'EmailSendWithTemplateRe\-quest',
+    \item Response is object type of 'CommunicationTemplateId'
+\end{itemize}
+
+In the following figure \ref{fig:type_emailSendWithTemplateRequest} is the definition of the JSON object 'EmailSendWithTemplateRequest':
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{type_emailSendWithTemplateRequest.png}
+    \caption{Object type of 'EmailSendWithTemplateRequest'}
+    \label{fig:type_emailSendWithTemplateRequest}
+\end{figure}
+
+Properties of object type 'EmailSendWithTemplateRequest':
+\begin{itemize}
+    \item \textbf{attachments}
+    \begin{itemize}
+        \item array of attachments
+        \item maximum count of items is 20
+       
+        \item One item of type \textbf{fileHandlerType}:
+        \begin{itemize}
+            \item \textbf{contentId}
+            \begin{itemize}
+                \item Content ID
+                \item string
+            \end{itemize}
+
+            \item \textbf{dataHandler}  ({\color{red}required field})
+            \begin{itemize}
+                \item Base64 string
+            \end{itemize}
+
+            \item \textbf{encoding}
+            \begin{itemize}
+                \item Encoding (Example: utf-8)
+                \item string
+            \end{itemize}
+
+            \item \textbf{filename}  ({\color{red}required field})
+            \begin{itemize}
+                \item file name
+                \item maximum length is 255 characters
+            \end{itemize}
+
+            \item \textbf{mimeType}
+            \begin{itemize}
+                \item MimeType (Example: application/text)
+                \item string
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{params}      ({\color{red}required field})
+    \begin{itemize}
+        \item list of parameters to be used in the template
+        \item array of objects type of 'ParametersTemplate'
+        \item \textbf{key}     ({\color{red}required field})
+        \begin{itemize}
+            \item string
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \end{itemize}
+        \item \textbf{value}     ({\color{red}required field})
+        \begin{itemize}
+            \item string
+            \item maximum length is 1024 characters
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{scenario}     ({\color{red}required field})
+    \begin{itemize}
+        \item the name of the script to be used for this communication
+        \item pattern: [-0-9a-zA-Z\_@\#\'/]+
+        \item maximum length is 255 characters
+    \end{itemize}
+
+    \item \textbf{statistics}   - JSON object type of 'StatisticsType'
+    \begin{itemize}
+        \item statistical data that help to classify a given communication
+        
+        \item \textbf{category}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+        \end{itemize}
+        
+        \item \textbf{group}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+        \end{itemize}
+        
+        \item \textbf{operation}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+        \end{itemize}
+        
+        \item \textbf{tags}
+        \begin{itemize}
+            \item maximum count of items is 5
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{testmode}
+    \begin{itemize}
+        \item if the field is set to TRUE, the communication will be to send in test mode
+        \item default value is FALSE
+    \end{itemize}
+    
+\end{itemize}
+
+In the following figure \ref{fig:type_communicationTemplateId} is the definition of the JSON object 'CommunicationTemplateId':
+
+\begin{figure}[H]
+    \centering
+    \includegraphics{type_communicationTemplateId.png}
+    \caption{Object type of 'CommunicationTemplateId'}
+    \label{fig:type_communicationTemplateId}
+\end{figure}
+
+Response JSON object 'CommunicationTemplateId': 
+\begin{itemize}
+    \item \textbf{mainCommunicationId} 
+    \begin{itemize}
+        \item id of the main meta communication,
+        \item It has to be bigger than 0
+    \end{itemize}
+
+     \item \textbf{subCommunicationId} - array of type integer 64bit (long)
+        \begin{itemize}
+        \item List of subcommunication IDs that were created based on the defined template
+    \end{itemize}
+\end{itemize}
+
+ Now follows the HTTP POST example (\ref{lst:ScriptPostEmailSendWithTemplateRequest}) to call endpoint:\newline
+ \textbf{https://\{yourUrl\}/domail-input-rest/email/sendWithTemplate}
+
+
+\begin{lstlisting}[caption={Example for POST request for sending email with template only with required fields},label={lst:ScriptPostEmailSendWithTemplateRequest}]
+{
+    "scenario": "testTemplate",
+    "params": []
+}
+\end{lstlisting}
+
+After successful sending, the response will arrive as it is in \ref{lst:ScriptPostEmailSendWithTemplateResponse}.
+\begin{lstlisting}[caption={Example for POST request for sending email with template only with required fields},label={lst:ScriptPostEmailSendWithTemplateResponse}]
+{
+    "mainCommunicationId": 1438,
+    "subCommunicationId": []
+}
+\end{lstlisting}
+
+
+
+
+%------------------------------------------------------------------------------------------
+\paragraph{/domail-input-rest/email/sendWithTemplateAdvanced}
+\begin{itemize}
+    \item HTTP POST request
+    \item Send of email with template (Advanced)
+    \item Body of POST request is JSON object type of 'EmailSendWithTemplateAdvancedRequest',
+    \item Response is object type of 'CommunicationTemplateId'
+\end{itemize}
+
+In the following figure \ref{fig:type_emailSendWithTemplateAdvancedRequest} is the definition of the JSON object 'EmailSendWithTemplateAdvancedRequest':
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{type_emailSendWithTemplateAdvancedRequest.png}
+    \caption{Object type of 'EmailSendWithTemplateAdvancedRequest'}
+    \label{fig:type_emailSendWithTemplateAdvancedRequest}
+\end{figure}
+	
+ 
+ 
+ 
+Properties of object type 'EmailSendWithTemplateAdvancedRequest':
+\begin{itemize}
+    \item \textbf{advancedRequestData} - object type is 'AdvancedRequestType', subfields\newline are:
+    \begin{itemize}
+        \item \textbf{priority}
+        \begin{itemize}
+            \item if we want to send a high priority email, we set the value to TRUE
+            \item boolean
+            \item value is true/false
+        \end{itemize}   
+
+        \item \textbf{duplicity}
+        \begin{itemize}
+            \item if we want to send more emails with the same extId, we have to set the value to TRUE 
+            \item boolean
+            \item value is true/false
+        \end{itemize}  
+
+        \item \textbf{sendTime}
+        \begin{itemize}
+            \item If it is set, the email will be sent at that time
+            \item string (date-time)
+            \item value have to be time greater than now
+        \end{itemize} 
+    \end{itemize}
+
+    \item \textbf{attachments}
+    \begin{itemize}
+        \item array of attachments
+        \item maximum count of items is 20
+       
+        \item One item of type \textbf{fileHandlerType}:
+        \begin{itemize}
+            \item \textbf{contentId}
+            \begin{itemize}
+                \item Content ID
+                \item string
+            \end{itemize}
+
+            \item \textbf{dataHandler}  ({\color{red}required field})
+            \begin{itemize}
+                \item Base64 string
+            \end{itemize}
+
+            \item \textbf{encoding}
+            \begin{itemize}
+                \item Encoding (Example: utf-8)
+                \item string
+            \end{itemize}
+
+            \item \textbf{filename}  ({\color{red}required field})
+            \begin{itemize}
+                \item file name
+                \item maximum length is 255 characters
+            \end{itemize}
+
+            \item \textbf{mimeType}
+            \begin{itemize}
+                \item MimeType (Example: application/text)
+                \item string
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{extId}     ({\color{red}required field})
+    \begin{itemize}
+        \item the unique id in external system which uses domail. 
+        \item the doMail checks if duplicity is enabled/disabled. \color{red}If 'duplicity' is disabled  so it will not send more emails with the same 'extId'\color{black}
+        \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \item maximum length is 128 characters
+    \end{itemize}
+
+    \item \textbf{scenario}     ({\color{red}required field})
+    \begin{itemize}
+        \item the name of the script to be used for this communication
+        \item pattern: [-0-9a-zA-Z\_@\#\'/]+
+        \item maximum length is 255 characters
+    \end{itemize}
+    
+    \item \textbf{statistics}   - JSON object type of 'StatisticsType'
+    \begin{itemize}
+        \item statistical data that help to classify a given communication
+        
+        \item \textbf{category}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+        \end{itemize}
+        \item \textbf{group}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+        \end{itemize}
+        
+        \item \textbf{operation}
+        \begin{itemize}
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+            \item maximum length is 50 characters
+        \end{itemize}
+        
+        \item \textbf{tags}
+        \begin{itemize}
+            \item maximum count of items is 5
+            \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{sysId}     ({\color{red}required field})
+    \begin{itemize}
+        \item the unique id/name of the external system which uses domail
+        \item pattern: [-0-9a-zA-Z\_@\#/]+
+        \item maximum length is 50 characters
+    \end{itemize}
+
+    \item \textbf{templateDataCSV}
+    \begin{itemize}      
+        \item object of type \textbf{fileHandlerType} - same as was in attachments:
+        \begin{itemize}
+            \item \textbf{contentId}
+            \begin{itemize}
+                \item Content ID
+                \item string
+            \end{itemize}
+
+            \item \textbf{dataHandler}  ({\color{red}required field})
+            \begin{itemize}
+                \item Base64 string
+            \end{itemize}
+
+            \item \textbf{encoding}
+            \begin{itemize}
+                \item Encoding (Example: utf-8)
+                \item string
+            \end{itemize}
+
+            \item \textbf{filename}  ({\color{red}required field})
+            \begin{itemize}
+                \item file name
+                \item maximum length is 255 characters
+            \end{itemize}
+
+            \item \textbf{mimeType}
+            \begin{itemize}
+                \item MimeType (Example: application/text)
+                \item string
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{templateDataJSON}
+    \begin{itemize}
+        \item array of any objects
+    \end{itemize}
+
+    \item \textbf{testmode}
+    \begin{itemize}
+        \item if the field is set to TRUE, the communication will be to send in test mode
+        \item default value is FALSE
+    \end{itemize}
+\end{itemize}
+
+
+
+%------------------------------------------------------------------------------------------
+\subsection{Create OpenAPI client in C\#}
+
+In the following example \ref{lst:CustomOpenApiClient} there is an object of type CustomOpenApiClient which is inherited from the generated object of type 'Client'. The generated object 'Client' was created based on the definition written in the YAML file that describes the REST API using NSwag. The inherited object 'CustomOpenApiClient' is needed to change the settings in 'JsonSerializerSettings.DateFormatString' to \newline"yyyy\-MM\-ddTHH:mm:ss.fffffffZ" and JsonSerializerSettings.DateTimeZoneHandling to Newtonsoft.Json.DateTimeZoneHandling.Local, because the system doMail works with the local time of the server.
+
+\begin{lstlisting}[language={[Sharp]C},caption={Object type of 'CustomOpenApiClient' inherited from 'Client'},label={lst:CustomOpenApiClient}]
+public class CustomOpenApiClient : Client
+{
+    public CustomOpenApiClient(string baseUrl) : base(baseUrl, new HttpClient())
+    {
+        this.UpdateSerializerSettings();
+    }
+
+
+    private void UpdateSerializerSettings()
+    {
+        //2023-04-14T14:39:55.9794317
+        base.JsonSerializerSettings.DateFormatString = "yyyy-MM-ddTHH:mm:ss.fffffffZ";    
+
+        //base.JsonSerializerSettings.DateFormatHandling = Newtonsoft.Json.DateFormatHandling.MicrosoftDateFormat;
+        base.JsonSerializerSettings.DateTimeZoneHandling = Newtonsoft.Json.DateTimeZoneHandling.Local;
+        
+    }
+}
+\end{lstlisting}
+
+
+\clearpage
+%----------------------------------------------------------------------------------------
+%-- Change state notification queues
+%----------------------------------------------------------------------------------------
+\section{Change state notification queues}
+
+Domail supports notifications via Apache ActiveMQ, which allows for efficient and reliable message queuing. 
+The web interface for Apache ActiveMQ can be accessed at DOMAIL\_URL:8162. 
+This interface provides comprehensive monitoring and management capabilities for all message queues used within the Domail system.
+\newline
+The access credentials for Apache ActiveMQ are configured in the \newline /opt/nuncio/do\-mail/do\-mail\_amq/conf/jetty-realm.properties file. By default, the login credentials are:
+
+\begin{tcolorbox}
+    Administrator
+    \begin{itemize}
+        \item Username: `admin`
+        \item Password: `admin`
+    \end{itemize}
+    User
+    \begin{itemize}
+        \item Username: `user`
+        \item Password: `user`
+    \end{itemize}
+
+\end{tcolorbox}
+
+It is highly recommended to change these default passwords to ensure the security of your system.
+
+\subsection{Key Features and Monitoring Capabilities}
+The Apache ActiveMQ web interface offers several features that allow users to monitor and manage the message queues effectively. Some of the key features include:
+
+\begin{itemize}
+    \item Viewing Queues: Users can view all the available queues in the system. This includes queues for both outgoing and incoming emails.
+    \item Monitoring Messages: Users can see the messages waiting in each queue. This helps in understanding the current load and identifying any potential bottlenecks.
+    \item Processing Workers: The interface provides information on the number of processors working on each queue. This helps in assessing the processing capacity and performance.
+\end{itemize}
+
+\subsection{Important Queues}
+Several queues are particularly important for monitoring within the Domail system. These queues include:
+\begin{itemize}
+    \item COM\_MAIL\_priority: This queue handles priority outgoing email messages. Monitoring this queue ensures that high-priority emails are being processed and sent promptly.
+    \item COM\_MAIL\_normal: This queue manages normal priority outgoing email messages. Keeping an eye on this queue helps ensure that regular emails are processed efficiently.
+    \item COM\_IN\_priority: This queue is for incoming email messages that are marked as priority. Monitoring this queue ensures that important incoming emails are processed quickly.
+    \item COM\_IN\_normal: This queue handles normal priority incoming email messages. This queue should be monitored to ensure that all incoming emails are being processed appropriately.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{Monitoring_Queues.png}
+  \caption{Queues list}
+  \label{fig:QueuesList}
+\end{figure}
+
+\subsection{Using the Domail Web Interface}
+Through the Domail web interface users can:
+\begin{itemize}
+    \item Access All Queues: View and manage all message queues within the system.
+    \item Check Pending Messages: See the number of messages pending in each queue, helping to understand the system load and efficiency.
+    \item Monitor Processing Workers: View the number of workers processing messages in each queue to ensure there are enough resources allocated for efficient processing.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{Activemq-Detail-Communication-Properties.png}
+  \caption{ActiveMQ detail}
+  \label{fig:ActiveMQDetailCommunication}
+\end{figure}
+
+Domail uses ActiveMQ to store every change in the status of communications. 
+These status changes can be tracked not only through the ActiveMQ interface but also in the communication details section under "Tasks". 
+This dual tracking ensures comprehensive monitoring and easier troubleshooting of communication processes.
+
+Domail reports the entire lifecycle of processing and delivering communications to ActiveMQ queues. 
+If needed, multiple queues can be utilized. The appropriate queue is selected based on the cc\_inst field (also known as instance id) of the request.
+
+Consider an example with two separate organizational units - East and West - using a single Domail instance. 
+These two units can differentiate their emails and requests by using different cc\_inst fields: 'east' and 'west'. 
+In the application.properties file, you can specify:
+
+\begin{lstlisting}[caption={Example of two instances},label={lst:CustomDomailActiveMQInstances}]
+    app.mq.notifications.east = QueueNameEast
+    app.mq.notifications.west = QueueNameWest
+\end{lstlisting}
+
+\subsection{Notification Messages}
+Notifications are JSON messages specified by a predefined JSON schema. These messages contain three main parts:
+\begin{itemize}
+    \item Header: Contains communication ID, run ID, and statistical and categorization fields like group, operation, category, tags, etc.
+    \item Request Processing: Information about the processing run, including state and delivery state.
+    \item Email: Information about the email, including address, state, and delivery state.
+\end{itemize}
+
+Predefined JSON schema of notification (listing \ref{lst:DomailNotifJSONSchema}):
+
+\begin{lstlisting}[caption={JSON schema of notification},label={lst:DomailNotifJSONSchema}]
+    {
+        "$schema": "http://json-schema.org/draft-04/schema#",
+        "title": "Domail notification",
+        "description": "Schema for immediate state notification of communications/emails",
+        "type": "object",
+        "required": ["notification"],
+        "properties": {
+          "notification": {
+            "type": "object",
+            "required": ["notificationTime", "header"],
+            "properties": {
+              "notificationTime": { "type": "string", "format": "date-time" },
+              "header": {
+                "type": "object",
+                "required": ["requestKey"],
+                "properties": {
+                  "requestKey": {
+                    "type": "object",
+                    "properties": {
+                      "instanceID": { "type": "string" },
+                      "sysId": { "type": "string" },
+                      "extId": { "type": "string" },
+                      "scenario": { "type": "string" },
+                      "operation": { "type": "string" },
+                      "category": { "type": "string" },
+                      "domailID": { "type": "integer" },
+                      "domailRunID": { "type": "integer" }
+                    },
+                    "required": [
+                      "instanceID",
+                      "sysId",
+                      "extId",
+                      "scenario",
+                      "operation",
+                      "category",
+                      "domailID",
+                      "domailRunID"
+                    ]
+                  },
+                  "tags": { "type": "string" }
+                }
+              },
+              "requestProcessing": {
+                "type": "object",
+                "properties": {
+                  "time": { "type": "string", "format": "date-time" },
+                  "processingStatus": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "Request received",
+                          "Request processed",
+                          "Error",
+                          "Duplicate",
+                          "Request processing",
+                          "Cancelled"
+                        ]
+                      },
+                      "code": { "type": "integer", "enum": [2, 3, 4, 6, 8, 13] },
+                      "message": { "type": "string" }
+                    },
+                    "required": ["status", "code"]
+                  },
+                  "deliveryStatus": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "Not sent yet",
+                          "Delivery unknown",
+                          "Delivery confirmed",
+                          "Delivery failed",
+                          "Delivery ambiguous"
+                        ]
+                      },
+                      "code": { "type": "integer", "enum": [16, 17, 18, 15, 20] },
+                      "message": { "type": "string" }
+                    },
+                    "required": ["status", "code"]
+                  },
+                  "coarArchivationStatus": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "Not archived in COAR",
+                          "Archived in COAR",
+                          "Archivation to COAR",
+                          "Archivation to COAR failed"
+                        ]
+                      },
+                      "code": { "type": "integer", "enum": [0, 7, 21, 22] }
+                    },
+                    "required": ["status", "code"]
+                  }
+                },
+                "required": ["time", "processingStatus", "deliveryStatus"]
+              },
+              "email": {
+                "type": "object",
+                "properties": {
+                  "number": { "type": "integer" },
+                  "addr": { "type": "string" },
+                  "time": { "type": "string", "format": "date-time" },
+                  "processingStatus": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "Request received",
+                          "Request processed",
+                          "Error",
+                          "Request processing",
+                          "Cancelled",
+                          "Email blocked",
+                          "Sending failure",
+                          "Sending",
+                          "Sent",
+                          "Duplicate"
+                        ]
+                      },
+                      "code": {
+                        "type": "integer",
+                        "enum": [2, 3, 4, 8, 13, 9, 12, 10, 11, 6]
+                      },
+                      "message": { "type": "string" }
+                    },
+                    "required": ["status", "code"]
+                  },
+                  "deliveryStatus": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "Not sent yet",
+                          "Delivery unknown",
+                          "Delivery confirmed",
+                          "Delivery failed"
+                        ]
+                      },
+                      "code": { "type": "integer", "enum": [16, 17, 18, 15] },
+                      "smtpMessage": { "type": "string" },
+                      "smtpCode": { "type": "integer" }
+                    },
+                    "required": ["status", "code"]
+                  }
+                },
+                "required": [
+                  "number",
+                  "addr",
+                  "time",
+                  "processingStatus",
+                  "deliveryStatus"
+                ]
+              }
+            }
+          }
+        }
+      }
+\end{lstlisting}
+
+In the early stages of processing, information is aggregated in the run, and individual emails are not reported. 
+In later stages, each email is processed individually, and the run is not reported.
+By using this approach, Domail ensures that all relevant information about communication processing and delivery is accurately tracked and reported to the appropriate ActiveMQ queues, allowing for comprehensive monitoring and analysis.
+
+
+
+
+
+
+
+
+
+%- JSON schema - …\domail_srv\domail_common\src\main\resources\jsonSchema\domicNotif.json
+%-priklady na pouzitie a spracovanie
+
+
+%Priklady (Java,C#, Python):
+%	• Odoslanie emailu cez SMTP, nastavenie scenara a skriptu
+%	• Odoslanie emailu cez SOAP aj REST, nastavenie scenara a skriptu
+%	• Odoslanie emailu cez sablonu , nastavenie template, skriptu a scenara
+%	• Generovanie kampane cez sablonu , nastavenie template, skriptu a scenara
+%	• Nacitanie stavu komunikacie
+%	• Nacitanie detailov komunikacie,
+%	• Spracovanie notifikacii z MQ,
+
+
+
+
+
+
+\clearpage
+%----------------------------------------------------------------------------------------
+%-- Scripts
+%----------------------------------------------------------------------------------------
+\section{Scripts}
+
+
+In these examples we will show how different programming languages can be used to send an email (create a communication) or to get details about the requested communication.
+
+
+\subsection{Example 1 - Send email through REST API - EmailSend}
+\input{Example1_EmailSend1.tex}
+
+\subsection{Example 2 - Send email through REST API - EmailSend}
+\input{Example2_EmailSend2.tex}
+
+\subsection{Example 3 - Send email through REST API - EmailSendAdvanced}
+\input{Example3_EmailSendAdvanced1.tex}
+
+\subsection{Example 4 - Send email through REST API - EmailSendAdvanced}
+\input{Example4_EmailSendAdvanced2.tex}
+
+%----------------------------------------------------------------------------------------
+\subsection{Reference guide}
+\input{ReferenceGuideConditions.tex}
+
+
+
+%----------------------------------------------------------------------------------------
+\subsection{Scenarios selection scripts (conditions)}
+Scenario selection scripts enable dynamic decisions on which scenario to apply based on the content and parameters of an incoming SMTP message. These scripts leverage Spring Expression Language (SpEL), allowing flexibility in defining conditions in a Java-like scripting language. They act as filters that analyze email parameters, such as the number and size of attachments, to decide whether a scenario is applied. Scripts must return a \verb|true| or \verb|false| value to determine the selection outcome. Setting conditions is managed in the scenario details section of an SMTP-type scenario, under the "Use conditions" tab.
+
+\begin{itemize}
+    \item \textbf{Spring Expression Language (SpEL)} \\
+    SpEL provides a straightforward way to construct expressions to evaluate email parameters. It supports a wide range of comparison operations, access to object fields, string and logical operations, and mathematical expressions. You can refer to the SpEL documentation \href{https://docs.spring.io/spring-framework/docs/3.0.x/reference/expressions.html}{here}.
+\end{itemize}
+
+
+%----------------------------------------------------------------------------------------
+\subsubsection{Compose conditions for scenario selection}
+Conditions for scenario selection are divided into basic and advanced categories, each allowing different levels of filtering based on SMTP message parameters.
+
+%----------------------------------------------------------------------------------------
+\paragraph{Basic conditions}
+Basic conditions provide simple comparisons and checks of key message parameters, such as sender, recipient, subject, and message size. Common basic conditions include:
+
+\begin{itemize} 
+    \item \textbf{Comparison with specific values}
+    \begin{itemize}
+        \item For example, checking if the sender or recipient matches specific text: \color{red}{ from == "*@domail.io"}
+    \end{itemize}
+    \item \textbf{Count and size of attachments}
+    \begin{itemize}
+        \item Determining if a message has a required number of recipients or attachments: \\ \color{red}{to.count > 0}\\ \color{red}{attachment.count >= 1}
+    \end{itemize}
+    \item \textbf{Checking MIME type and attachment name}
+    \begin{itemize}
+        \item Simple check for the type or name of attachment files with \\ \color{red}{attachment.contentType == "image/*"}
+    \end{itemize}
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+\paragraph{Advanced conditions}
+Advanced conditions combine multiple basic conditions using logical operators such as \verb|and|, \verb|or|, and negation (\verb|!|). These conditions offer more sophisticated filtering based on multiple criteria simultaneously:
+
+\begin{itemize}
+    \item \textbf{Combined checks}
+    \begin{itemize}
+        \item Combining multiple conditions with and to ensure multiple criteria are met simultaneously: \\ \color{red}{from == "*@domail.io" and size >= 1MB}
+    \end{itemize}
+    \item \textbf{Negating conditions}
+    \begin{itemize}
+        \item Negating conditions to exclude certain messages, such as blocking processing for certain types of attachments or specific recipients: \\ \color{red}{!(subject == "test")}
+    \end{itemize}
+    \item \textbf{Filtering attachments with multiple criteria}
+    \begin{itemize}
+        \item Filtering attachments based on multiple properties, such as filename, type, and count, for example: \\ \color{red}{attachment.filename("*.png").contentType("image/*").count >= 1}
+    \end{itemize}
+\end{itemize}
+
+This flexibility enables developers to precisely define rules for scenario selection based on a variety of SMTP message parameters, allowing the application to meet specific email processing requirements.
+
+%----------------------------------------------------------------------------------------
+\paragraph{List of conditions}
+
+\begin{longtable}[c]{l|p{7.5cm}}
+    \toprule
+    \textbf{Name} & \textbf{Script} \\
+    \multicolumn{2}{p{12.5cm}}{\textbf{Description}}\\
+    \hline
+    \midrule
+    \endfirsthead % <-- This denotes the end of the header, which will be shown on the first page only
+    \toprule
+    \textbf{Name} & \textbf{Script} \\
+    \multicolumn{2}{p{12.5cm}}{\textbf{Description}}\\
+    \midrule
+    \warpprintonly{
+        \endhead % <-- Everything between \endfirsthead and \endhead will be shown as a header on every page
+        \endfoot
+        \endlastfoot
+    }
+
+    Sender is & \color{red}{from == "*@domail.eu"}\\
+    \multicolumn{2}{p{12.5cm}}{Compare whether sender is same or contains (using * and ? characters) specified text.}\\
+    \hline
+    Subject is & \color{red}{subject == "*@domail.eu"}\\
+    \multicolumn{2}{p{12.5cm}}{Compare whether subject is same or contains (using * and ? characters) specified text.}\\
+    \hline
+    Recipient "TO" is & \color{red}{to == "*@domail.eu"}\\
+    \multicolumn{2}{p{12.5cm}}{Compare whether recipient "TO" is same or contains (using * and ? characters) specified text.}\\
+    \hline
+    Domain "TO" is & \color{red}{to.domain == "domail.eu"}\\
+    \multicolumn{2}{p{12.5cm}}{Compare whether domain of recipient "TO" is same or contains (using * and ? characters) specified text.}\\
+    \hline
+    Count "TO" recipients & \color{red}{to.count > 0}\\
+    \multicolumn{2}{p{12.5cm}}{Compare count of recipients "TO".}\\
+    \hline
+    Recipient "CC" is & \color{red}{cc == "*@domail.eu"}\\
+    \multicolumn{2}{p{12.5cm}}{Compare whether recipient "CC" is same or contains (using * and ? characters) specified text.}\\
+    \hline
+    Count "CC" recipients & \color{red}{cc.count > 0}\\
+    \multicolumn{2}{p{12.5cm}}{Compare count of recipients "CC".}\\
+    \hline
+    Recipient "BCC" is & \color{red}{bcc == "*@domail.eu"}\\
+    \multicolumn{2}{p{12.5cm}}{Compare whether recipient "BCC" is same or contains (using * and ? characters) specified text.}\\
+    \hline
+    Count "BCC" recipients & \color{red}{bcc.count > 0}\\
+    \multicolumn{2}{p{12.5cm}}{Compare count of recipients "BCC".}\\
+    \hline
+    Content of email is & \color{red}{content == "*@domail.eu"}\\
+    \multicolumn{2}{p{12.5cm}}{Compare whether content of email is same or contains (using * and ? characters) specified text.}\\
+    \hline
+    Size of email is & \color{red}{size >= 1MB}\\
+    \multicolumn{2}{p{12.5cm}}{Compare total size of email.}\\
+    \hline
+    Attachment is & \color{red}{attachment == "*.png"}\\
+    \multicolumn{2}{p{12.5cm}}{Compare whether attachment (name, type) is same or contains (using * and ? characters) specified text.}\\
+    \hline
+    Type of attachments is & \color{red}{attachment.contentType == "image/*"}\\
+    \multicolumn{2}{p{12.5cm}}{Compare whether type of attachment (mime type) is same or contains (using * and ? characters) specified text.}\\
+    \hline
+    Count of attachments & \color{red}{attachment.count >= 0}\\
+    \multicolumn{2}{p{12.5cm}}{Compare count of attachments.}\\
+    \hline
+    Size of attachments & \color{red}{attachment.size >= 1MB}\\
+    \multicolumn{2}{p{12.5cm}}{Compare size of attachments.}\\
+    \hline
+    Filter attachments & \color{red}{attachment.filename("*.png").contentType ("image/*").count >= 1}\\
+    \multicolumn{2}{p{12.5cm}}{Filter attachments by requested attributes and evaluate condition.}\\
+    \hline
+    Logical operator "and" & \color{red}{and}\\
+    \multicolumn{2}{p{12.5cm}}{Condition is true only if left and right side of condition are true.}\\
+    \hline
+    Logical operator "or" & \color{red}{or}\\
+    \multicolumn{2}{p{12.5cm}}{Condition is true if left or right side of condition is true.}\\
+    \hline
+    Logical operator "negation" & \color{red}{!()}\\
+    \multicolumn{2}{p{12.5cm}}{Negate condition in braces - true <-> false.}\\
+    \hline
+    \bottomrule
+  \end{longtable}
+
+%----------------------------------------------------------------------------------------
+\subsection{Processing scripts}
+
+\subsubsection{ECMA/Javascript}
+
+ECMAScript \cite{ecmaScript} is a standard for scripting languages, including JavaScript, JScript, and ActionScript. It is also best known as a JavaScript standard intended to ensure the interoperability of web pages across different web browsers.It is standardized by Ecma International in the document ECMA-262.
+
+ECMAScript is commonly used for client-side scripting on the World Wide Web (WWW), and it is increasingly being used to write server-side applications and ser\-vices using Node.js and other runtime environments.
+\newline
+In the following ECMA/Javascript code block \ref{lst:ExampleEcmaDefaultScript}, there is an example of a default script, which you can of course set yourself according to your requirements.
+
+
+\begin{lstlisting}[language=JavaScript, caption={Example of default ECMA/Javascript for processing email},label=lst:ExampleEcmaDefaultScript]    
+to();           // set address "TO" from request
+text();         // set text email from request
+html();         // set html text emailu from request
+subject();      // set subject from request
+from();         // set address "FROM" from request
+returnPath();   // set returnPath from request
+replyTo();      // set replyTo from request
+
+smtpServer();   // set SMTP server
+attachment();   // set attachments from request
+trackPixel();   // set track pixel, if email is in HTML mode
+\end{lstlisting}
+    
+
+\subsubsection{Reference guide for processing scripts}
+\input{ReferenceGuideProcessingScripts.tex}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsubsection{To, CC, BCC, Subject}
+
+In the following ECMA/Javascript code block \ref{lst:ExampleEcmaScriptToCcBcc}, we can modify the script that can be used in some scenario. The goal of the script is to modify or add some addresses to the "TO", "CC" or "BCC" fields.
+
+\begin{lstlisting}[language=JavaScript, caption={ECMA/Javascript for changing fields TO, CC, BCC},label=lst:ExampleEcmaScriptToCcBcc]    
+to();           // set address "TO" from request
+text();         // set text email from request
+html();         // set html text emailu from request
+subject();      // set subject from request
+from();         // set address "FROM" from request
+returnPath();   // set returnPath from request
+replyTo();      // set replyTo from request
+
+smtpServer();   // set SMTP server
+attachment();   // set attachments from request
+trackPixel();   // set track pixel, if email is in HTML mode  
+
+to.add("example-to@dominanz.sk"); // add fixed address to "TO"
+
+cc();           // set address "CC" from request
+cc.add("example-cc@dominanz.sk", "example-cc2@dominanz.sk"); // add fixed addresses to "CC"
+
+bcc();          // set address "BCC" from request
+bcc.add("example-bcc@dominanz.sk");   // add fixed address to "BCC"
+\end{lstlisting}
+
+This example can be used if we want every communication that will be sent using this script to have a fixed address added, to which we also want to send an email.
+
+On the following figure \ref{fig:CommunicationDetail_ExampleEcmaScriptToCcBcc}, you can see after processing the email communication how the TO, CC, BCC defined in the script have been added to the EML source.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationDetail_ExampleEcmaScriptToCcBcc.png}
+  \caption{Communication detail - EML source - ExampleEcmaScriptToCcBcc}
+  \label{fig:CommunicationDetail_ExampleEcmaScriptToCcBcc}
+\end{figure}
+
+Another possible way (listing \ref{lst:ExampleEcmaScriptToTestMode}) of use can be , if we use the server for example in DEV or UAT mode, so we can overwrite all addresses and set our desired address.
+
+\begin{lstlisting}[language=JavaScript, caption={ECMA/Javascript for changing field TO in test mode},label=lst:ExampleEcmaScriptToTestMode]    
+...
+to.clear();     // clear address "TO" from request
+cc.clear();     // clear address "CC" from request
+bcc.clear();    // clear address "BCC" from request
+to.set("example-to-TEST@dominanz.sk");  // SET fixed address to "TO"
+...
+\end{lstlisting}
+
+\subsubsection{PlainTextBody, HtmlTextBody}
+
+In the following example (listing \ref{lst:ExampleEcmaScriptAddingTextBody}) we will show how we can add e.g. a signature to each sending communication in plaing text.
+
+\begin{lstlisting}[language=JavaScript, caption={ECMA/Javascript for adding text to body - PLAIN},label=lst:ExampleEcmaScriptAddingTextBody]    
+...  
+var plainText = ctx.req.getPlainText();
+if(plainText != null && plainText != ""){
+    plainText = plainText + '\n\r Pridany podpis na koniec';
+    text.set(plainText);
+}
+...
+\end{lstlisting}
+
+Result for this request JSON (listing \ref{lst:ExampleEcmaScriptAddingTextBodyJSON}):
+
+\begin{lstlisting}[caption={Example for POST request for sending email with adding plain text in script},label=lst:ExampleEcmaScriptAddingTextBodyJSON]
+{
+    "to": [
+        {
+            "addressName": "Lukas",
+            "emailAddress": "lukas@example.sk"
+        }
+    ],
+    "scenario": "ScenarioName",
+    "plainTextBody": "Povodny text emailu",
+    "testmode": false
+}
+\end{lstlisting}
+
+Result EML:
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationDetail_ExampleEcmaScriptAddingTextBodyEML.png}
+  \caption{Communication detail - EML source - Adding PlainText to Body}
+  \label{fig:CommunicationDetail_ExampleEcmaScriptAddingTextBodyEML}
+\end{figure}
+
+In the following example (listing \ref{lst:ExampleEcmaScriptAddingHtmlBody}) we will show how we can add e.g. a signature to each sending communication in HTML.
+
+\begin{lstlisting}[language=JavaScript, caption={ECMA/Javascript for adding text to body - HTML},label=lst:ExampleEcmaScriptAddingHtmlBody]    
+...  
+var htmlVal = ctx.req.getHtmlText();
+if(htmlVal != null && htmlVal != ""){
+  htmlVal = htmlVal + '<p>&nbsp;</p><p><strong>----------------------------------------</strong></p><p><strong>FirstName LastName, Company</strong></p>'
+  html.set(htmlVal);
+}
+...
+\end{lstlisting}
+
+Result for this request JSON (listing \ref{lst:ExampleEcmaScriptAddingHtmlTextBodyJSON}):
+
+\begin{lstlisting}[caption={Example for POST request for sending email with adding HTML text in script},label=lst:ExampleEcmaScriptAddingHtmlTextBodyJSON]
+{
+    "to": [
+        {
+            "addressName": "Lukas",
+            "emailAddress": "example+domail@dominanz.sk"
+        }
+    ],
+    "scenario": "ScenarioName",
+    "htmlBody": "<b>Text emailu</b>",
+    "testmode": false
+}
+\end{lstlisting}
+
+Result EML:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{CommunicationDetail_ExampleEcmaScriptAddingHtmlTextBodyEML.png}
+  \caption{Communication detail - EML source - Adding HtmlText to Body}
+  \label{fig:CommunicationDetail_ExampleEcmaScriptAddingHtmlTextBodyEML}
+\end{figure}
+
+
+
+
+
+
+
+
+\subsubsection{Track pixel}
+
+In the following example (listing \ref{lst:ExampleEcmaScriptAddingTrackPixel}) we will show how we can add track pixel to html body.
+
+\begin{lstlisting}[language=JavaScript, caption={ECMA/Javascript for adding track pixel},label=lst:ExampleEcmaScriptAddingTrackPixel]    
+...  
+html(); 
+trackPixel(); 
+trackPixel.add(); //add track prixel to HTML email
+...
+\end{lstlisting}
+
+
+
+Result for this request JSON (listing \ref{lst:ExampleEcmaScriptAddingTrackPixelJSON}):
+
+\begin{lstlisting}[caption={Example for POST request for sending email with template only with adding track pisel in script},label=lst:ExampleEcmaScriptAddingTrackPixelJSON]
+{
+    "to": [
+        {
+            "addressName": "Lukas",
+            "emailAddress": "lukas@example.sk"
+        }
+    ],
+    "scenario": "ScenarioName",
+    "htmlBody": "<b>Text emailu</b>",
+    "testmode": false
+}
+\end{lstlisting}
+
+Result EML:
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationDetail_ExampleEcmaScriptAddTrackPixelEML.png}
+  \caption{Communication detail - EML source - ExampleEcmaScriptAddingTrackPixel}
+  \label{fig:CommunicationDetail_ExampleEcmaScriptAddTrackPixelEML}
+\end{figure}
+
+
+In case the Track pixel server is running, when the user is reading the email, system doMail will consider the email as delivered and read.
+
+\subsubsection{QR codes}
+
+\paragraph{Add new QR code to end of email}
+
+
+In the following example (listing \ref{lst:ExampleEcmaScriptAddingNewGeneratedQrCodeToEndOfHtmlBody}) we will show how we can add generated new QR code to end of HTML email.
+
+\begin{lstlisting}[language=JavaScript, caption={ECMA/Javascript for adding new generated QR code},label=lst:ExampleEcmaScriptAddingNewGeneratedQrCodeToEndOfHtmlBody]    
+...  
+qr.addToEndHtmlPart("www.dominanz.sk");
+...
+\end{lstlisting}
+
+Result for this request JSON (listing \ref{lst:ExampleEcmaScriptAddingNewGeneratedQrCodeToEndOfHtmlBodyJSON}):
+
+\begin{lstlisting}[caption={Example for POST request for sending email with generated new QR code}, label=lst:ExampleEcmaScriptAddingNewGeneratedQrCodeToEndOfHtmlBodyJSON]
+{
+    "to": [
+        {
+            "addressName": "Lukas",
+            "emailAddress": "lukas@example.sk"
+        }
+    ],
+    "scenario": "ScenarioName",
+    "htmlBody": "<b>Text emailu</b>",
+    "testmode": false
+}
+\end{lstlisting}
+
+Result (\ref{fig:CommunicationDetail_ExampleEcmaScriptQrAddToEndHtmlPart}) EML source:
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationDetail_ExampleEcmaScriptQrAddToEndHtmlPart.png}
+  \caption{Communication detail - EML source - ExampleEcmaScript QR AddToEndHtmlPart}
+  \label{fig:CommunicationDetail_ExampleEcmaScriptQrAddToEndHtmlPart}
+\end{figure}
+
+Result (\ref{fig:CommunicationDetail_ExampleEcmaScriptQrAddToEndHtmlPart_Email}) in Email client Outlook:
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationDetail_ExampleEcmaScriptQrAddToEndHtmlPart_Email.png}
+  \caption{Outlook - ExampleEcmaScript QR AddToEndHtmlPart}
+  \label{fig:CommunicationDetail_ExampleEcmaScriptQrAddToEndHtmlPart_Email}
+\end{figure}
+
+
+\paragraph{Add QR code from iContent}
+You can add QR codes to the HTML part of an email by setting constants in the scenario to define the size and margin of the QR code. For instance, the size and margin can be configured as follows:
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ExampleScenarioConstantAddingAttachmentFromIContent.png}
+  \caption{Adding attachment from iContent}
+  \label{fig:ExampleScenarioConstantAddingAttachmentFromIContent}
+\end{figure}
+
+The QR code image is then added to the HTML part of the email. The QR code is read from the IContent part of the request. If the request does not contain HTML content, no action is taken. If the HTML does not contain a dedicated section for the QR code, it is automatically appended to the end of the HTML body using the function:
+
+\begin{lstlisting}[language=JavaScript, caption={ECMA/Javascript for adding attachments from the file system}, label=lst:ExampleEcmaScriptAddingAttachmentsFromFileSystem]
+    ...
+    qr.addToEndHtmlPart();
+    ...
+\end{lstlisting}
+
+This ensures that the QR code is always included in the email when needed.
+\subsubsection{Attachments}
+
+In doMail, it is possible to add attachments to emails directly from the system. To configure the system for attachments, set the constant in the scenario for the attachment directory using the following path:
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ExampleScenarioConstantAddingAttachmentFromSystem.png}
+  \caption{Adding attachment from system}
+  \label{fig:ExampleScenarioConstantAddingAttachmentFromSystem}
+\end{figure}
+
+After setting the directory path, use the \texttt{attachment()} function to add the desired attachment to the email. The filename should be replaced with the actual file you wish to attach. Below is an example \ref{lst:ExampleEcmaScriptAddingAttachmentsFromFileSystem} of how to add an attachment to the email script:
+
+\begin{lstlisting}[language=JavaScript, caption={ECMA/Javascript for adding attachments from the file system}, label=lst:ExampleEcmaScriptAddingAttachmentsFromFileSystem]
+    ...
+    attachment();
+    attachment.add("filename");
+    ...
+\end{lstlisting}
+
+
+\paragraph{Add attachments from the request}
+
+In the following example (listing \ref{lst:ExampleEcmaScriptAddingAttachmentsFromRequest}) we will show how we can add attachment from the request.
+
+\begin{lstlisting}[language=JavaScript, caption={ECMA/Javascript for adding attachments from the request},label=lst:ExampleEcmaScriptAddingAttachmentsFromRequest]    
+...  
+attachment();// attachments from request
+...
+\end{lstlisting}
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ExampleEcmaScriptAddingAttachment_Template.png}
+  \caption{Adding attachment from doMail template}
+  \label{fig:ExampleEcmaScriptAddingAttachment_Template}
+\end{figure}
+
+
+\paragraph{Add attachment from Gallery}
+
+In the following example (listing \ref{lst:ExampleEcmaScriptAddingAttachmentFromGalery}) we will show how we can add attachment from galery.
+
+\begin{lstlisting}[language=JavaScript, caption={ECMA/Javascript for adding attachment from galery},label=lst:ExampleEcmaScriptAddingAttachmentFromGalery]    
+...  
+attachment();// attachments from request
+attachment.addFromGallery("read.me","MyCustomReadMe");
+...
+\end{lstlisting}
+
+There is result in following figure \ref{fig:CommunicationDetail_ExampleEcmaScriptAddingAttachmentFromGaleryEML}:
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationDetail_ExampleEcmaScriptAddingAttachmentFromGaleryEML.png}
+  \caption{Adding attachment from doMail gallery}
+  \label{fig:CommunicationDetail_ExampleEcmaScriptAddingAttachmentFromGaleryEML}
+\end{figure}
+
+
+
+
+\subsubsection{Certificates, DKIM}
+
+\paragraph{Domail certificates}
+In 'Settings -> Certificates -> Domail certificates' you can manage the certificates that are used for signing attachments and emails.
+On the following figure \ref{fig:CommunicationDetail_ExampleEcmaScript_Certificate} contains example of our certificate.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationDetail_ExampleEcmaScript_Certificate.png}
+  \caption{Uploaded certificate for signing attachment}
+  \label{fig:CommunicationDetail_ExampleEcmaScript_Certificate}
+\end{figure}
+
+\paragraph{DKIM}
+
+\paragraph*{What DKIM is for?}
+It is a technology for increasing the trustworthiness of emails, which helps to detect spoofed messages. The sent message is signed by the SMTP server with the private key of the sender's domain. This signature is stored in the email header. The receiving server compares this signature with the public key stored in the domain's DNS records. By matching the signature, it is proven that the email actually originated from the sender's domain and was not modified during the transmission of the message.
+
+\paragraph*{What are DKIM Selectors?}
+The DKIM selector is specified in the DKIM\-Signature header and indicates where the public key portion of the DKIM keypair exists in DNS. The receiving server uses the DKIM selector to locate and retrieve the public key to verify that the email message is authentic and unaltered.
+
+\paragraph*{How can I find my DKIM Selector?}
+A DKIM selector is specified when the private/public key pair is created when DKIM is set up for the email domain (or email sender), and it can be any arbitrary string of text. 
+The DKIM selector is inserted into the DKIM-Signature email header as an s= tag when the email is sent. 
+The easiest way to discover the selector for your domain is to send an email to yourself. 
+Setting up DKIM (DomainKeys Identified Mail) in Domail involves several essential steps to ensure that your email communications are secure and authenticated. Follow this guide to properly configure DKIM for your domain.
+
+\paragraph*{Prerequisites}\mbox{} \\
+Before you begin, ensure you have the following:
+\begin{itemize}
+    \item Public and Private Key Pair: You need to generate a pair of cryptographic keys (public and private).
+    \item DNS TXT Record: Create a DNS TXT record that includes your public key.
+\end{itemize}
+
+\paragraph*{Step-by-Step Setup}\mbox{} \\
+
+\begin{itemize}
+    \item Generate your public and private DKIM keys using a suitable tool or service.
+    \item Add the public key to your DNS records as a TXT record. The DNS record should look something like this:
+    
+    \begin{tcolorbox}
+        selector.\_domainkey.example.com IN TXT "v=DKIM1; k=rsa; p=publickey"
+    \end{tcolorbox}
+
+    \item Log in to your Domail account.
+    \item Navigate to the Administration Menu.
+    \item Go to the Certificate Screen and select the DKIM Tab.
+    \item Import your PEM file containing both the public and private keys.
+    \item During the import process, you will be prompted to set the following:
+
+    \begin{itemize}
+        \item Alias: This is a freely chosen name to identify the key.
+        \item Domain: Your domain name (e.g., example.com).
+        \item Selector: The selector used in your DNS TXT record.
+    \end{itemize}
+
+    \begin{figure}[H]
+        \centering
+      \includegraphics[width=\linewidth]{dkim1.png}
+      \caption{Import DKIM certificate }
+      \label{fig:Certificates_DKIM_Import}
+    \end{figure}
+
+    \item After successfully uploading the PEM file, navigate to the Settings Screen.
+    \item Select the DKIM Tab.
+    \item Enable DKIM by configuring the app.dkim.use parameter or manage DKIM verification at the scenario level by setting DKIM constants.
+    
+    \begin{figure}[H]
+        \centering
+      \includegraphics[width=\linewidth]{dkim2.png}
+      \caption{Configuration DKIM Settings}
+      \label{fig:Certificates_DKIM_Settings}
+    \end{figure}
+
+    \item Modify the existing script to process emails and add the command below:
+
+    \begin{tcolorbox}
+        dkim.use("alias");
+    \end{tcolorbox}
+
+    \begin{figure}[H]
+        \centering
+      \includegraphics[width=\linewidth]{dkim3.png}
+      \caption{Adding DKIM command to script}
+      \label{fig:Certificates_DKIM_Script}
+    \end{figure}
+
+    \item Send a test email to a designated test address.
+    \begin{figure}[H]
+        \centering
+      \includegraphics[width=\linewidth]{dkim-example-email.png}
+      \caption{Example of email with DKIM signature}
+      \label{fig:Example_DKIM_Email}
+    \end{figure}
+    \item Check the email header to verify if it contains a valid DKIM signature.
+    \begin{figure}[H]
+        \centering
+      \includegraphics[width=\linewidth]{dkim-example-email-header.png}
+      \caption{Email header with DKIM signature}
+      \label{fig:Example_DKIM_Email-Header}
+    \end{figure}
+\end{itemize}
+
+
+
+
+
+
+
+
+
+\subsubsection{Attachments sign}
+
+In the following example (listing \ref{lst:ExampleEcmaScriptSignPdf}) we will show how we can sign attachments.
+\begin{lstlisting}[language=JavaScript, caption={ECMA/Javascript for signing attachments},label=lst:ExampleEcmaScriptSignPdf]    
+...  
+signPdf();//sign attachments from scenario parameters
+...
+\end{lstlisting}
+
+For signing emails it is necessary to upload the certificate and set the custom values constants in the email (\ref{fig:CommunicationDetail_ExampleEcmaScriptSignPdf_Constants}).
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationDetail_ExampleEcmaScriptSignPdf_Constants.png}
+  \caption{Scenario - set custom values constants for singing attachments}
+  \label{fig:CommunicationDetail_ExampleEcmaScriptSignPdf_Constants}
+\end{figure}
+
+The certificate used for signing was displayed in the picture \ref{fig:CommunicationDetail_ExampleEcmaScript_Certificate}.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{EML_ExamplePdfSign.png}
+  \caption{EML - email with signed attachment}
+  \label{fig:EML_ExamplePdfSign}
+\end{figure}
+
+There is a sample of the document \ref{fig:ExamplePdfSign_Certificate_view} signed via domail for your review.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{ExamplePdfSign_Certificate_view.png}
+  \caption{Viewing the signed attachment.}
+  \label{fig:ExamplePdfSign_Certificate_view}
+\end{figure}
+
+
+
+\subsubsection{Signing email}
+
+In the following example (listing \ref{lst:ExampleEcmaScriptSignEmail}) we will show how we can sign email.
+\begin{lstlisting}[language=JavaScript, caption={ECMA/Javascript for signing email},label=lst:ExampleEcmaScriptSignEmail]    
+...  
+signEmail();
+...
+\end{lstlisting}
+
+For signing emails it is necessary to upload the certificate and set the custom values constants in the email (\ref{fig:CommunicationDetail_ExampleEcmaScriptSignEmail_Constants}).
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationDetail_ExampleEcmaScriptSignEmail_Constants.png}
+  \caption{Scenario - set custom values constants for signing email}
+  \label{fig:CommunicationDetail_ExampleEcmaScriptSignEmail_Constants}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{EML_ExampleEmailSign.png}
+  \caption{EML - signed email with certificate}
+  \label{fig:EML_ExampleEmailSign}
+\end{figure}
+
+
+The certificate used for signing was displayed in the picture \ref{fig:CommunicationDetail_ExampleEcmaScript_Certificate}.
+
+
+
+\subsubsection{Context - ctx object}
+This class contains context objects that scroll between plugins.
+ 
+\begin{itemize}
+    \item ctx.attachments;
+    \item ctx.fail("Error message");
+    \item ctx.getAttachmentsByExtension(".pdf");
+    \item ctx.getDbEmail();
+    \item ctx.getDbReq();
+    \item ctx.getDbReqRun();
+    \item ctx.id;
+    \item ctx.isFailed();
+    \item ctx.message;
+    \item ctx.message.getMessage();
+    \item ctx.params;
+    \item ctx.req;
+    \item ctx.scenarioParams;
+    \item ctx.scriptConstants;
+    \item ctx.service;
+    \item ctx.service.db;
+    \item ctx.service.fs;
+\end{itemize}
+
+
+% \begin{itemize}
+%     \item attachments
+%     \item config
+%     \item id
+%     \item message
+%     \item params
+%     \item plugins
+%     \item req
+%     \item scenarioParams
+%     \item scriptConstants
+%     \item service
+% \end{itemize}
+
+
+% \begin{itemize} 
+%     \item addAttachment(Attachment<?> attachment)
+%     \item getAttachmentsByExtension(String extension)
+%     \item getBooleanScenarioParam(String paramName, boolean defaultValue)
+%     \item getDbAttachment(String filename)
+%     \item getDbEmail()
+%     \item getDbReq()
+%     \item getDbReqRun()
+%     \item getDbEmail()
+%     \item getIntScenarioParam(String paramName, int defaultValue)
+%     \item getPlugin(Class<T> class1)
+%     \item getPlugin(String name)
+%     \item getParam(String name)
+%     \item getParam(String name, T defaultValue)
+%     \item getPlugin(Class<T> class1)
+%     \item getPlugin(String name)
+%     \item getRequiredParam(String name)
+%     \item getScenarioParam(String name)
+%     \item getScenarioParam(String name, String defaultValue) 
+%     \item getTo()
+%     \item isDbReqCached()
+%     \item isParamStored(String name)
+%     \item replaceAttachment(Attachment<?> toReplace, Attachment<?> replacement)
+%     \item setFinalState(EmailRequestState state, String msg)
+%     \item setParam(String name, T value)
+%     \item setParam(String name, T value, boolean store)
+%     \item setTrackPixelGuardCalculator(IdNumRunidTransformation<String> trackPixelGuardCalculator)
+%     \item storeParam(String name, T value)
+%     \item storeTo(MailParamTo param)
+% \end{itemize}
+
+
+\paragraph{attachments}
+Get List<Attachment<?$>>$ object - list of attachments that will be added to email after processing ends.
+
+In the following example (listing \ref{lst:ExampleEcmaScriptContextAttachments}) we don't send any attachment via request and we want to set the text to PlainText  according to the number of attachments.
+
+
+\begin{lstlisting}[language=JavaScript, caption={ECMA/Javascript context - attachments},label=lst:ExampleEcmaScriptContextAttachments]    
+...  
+if(ctx.attachments.size() > 0){
+    text.set("Mam prilohy");
+}
+else {
+    text.set("NEMAM ziadnu prilohu");
+}
+...
+\end{lstlisting}
+
+
+There were 0 attachments in the request, result in EML:
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationDetail_ExampleEcmaScriptContextAttachmentsEML.png}
+  \caption{Context - attachments - result in EML}
+  \label{fig:CommunicationDetail_ExampleEcmaScriptContextAttachmentsEML}
+\end{figure}
+
+
+\paragraph{ctx.fail("Error message")}
+Mark processing as invalid with given description. 
+In the following example (listing \ref{lst:ExampleEcmaScriptCtxFailMessage}) we will show how we can failing communication.
+
+\begin{lstlisting}[language=JavaScript, caption={ECMA/Javascript for failing communication},label=lst:ExampleEcmaScriptCtxFailMessage]    
+...  
+ctx.fail("My custom error from script");
+...
+\end{lstlisting}
+
+In the following figure \ref{fig:CommunicationDetail_ExampleEcmaScriptContextFailMessage} we can see that communication is failing with our cusom error message.
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationDetail_ExampleEcmaScriptContextFailMessage.png}
+  \caption{Context - failing communication}
+  \label{fig:CommunicationDetail_ExampleEcmaScriptContextFailMessage}
+\end{figure}
+
+
+
+
+
+\paragraph{ctx.getAttachmentsByExtension(".pdf")}
+Get List<Attachment<?$>>$ object - list of attachments that will be added to email after processing ends that have specified extension in their name.
+
+
+
+\paragraph{ctx.getDbEmail()}
+Get srv\_emails object - database entry of single email
+
+
+\paragraph{ctx.getDbReq()}
+Get srv\_emlreq object - database entry of request
+
+
+\paragraph{ctx.getDbReqRun()}
+Get srv\_procrun object - database entry of run
+
+\paragraph{ctx.id}
+Get IdNumRunid object - id of actual processing composed of id of request, num - index of email and runid - id of run
+
+
+\paragraph{ctx.isFailed()}
+Returns true if error ocurred during processing, otherwise return false
+
+\paragraph{ctx.message}
+Get MailMessage object for work with generated message
+
+\paragraph{ctx.message.getMessage()}
+Get SMTPMessage object - generated email
+
+\paragraph{ctx.params}
+Get Map<String, Object> object - map of parameters set during processing
+
+
+\paragraph{ctx.req}
+Get CreateCommunicationRequestI object - request to send email.
+
+
+In the following example (listing \ref{lst:ExampleEcmaScriptCtxReqReplace}) we will show how we can replace a text in plain text body of email.
+Result for this request JSON (listing \ref{lst:ExampleEcmaScriptCtxReqReplaceJSON}):
+
+\begin{lstlisting}[caption={Example for POST request for replacing text in body - PLAIN}, label=lst:ExampleEcmaScriptCtxReqReplaceJSON]
+{
+    "to": [
+        {
+            "addressName": "Lukas",
+            "emailAddress": "lukas@example.sk"
+        }
+    ],
+    "plainTextBody": "Povodny text emailu v systeme $domail$",
+    "scenario": "Lukas-SOAP/REST",
+    "testmode": false
+}
+\end{lstlisting}
+
+In the following example (listing \ref{lst:ExampleEcmaScriptCtxReqReplace}) we will show how we can replace a text in plaing text.
+
+\begin{lstlisting}[language=JavaScript, caption={ECMA/Javascript for replacing text in body - PLAIN},label=lst:ExampleEcmaScriptCtxReqReplace]    
+...  
+var plainText = ctx.req.getPlainText();
+if(plainText != null && plainText != ""){
+    plainText = plainText.replace('$domail$','doMail');
+    text.set(plainText);
+}
+...
+\end{lstlisting}
+
+Result in EML:
+
+\begin{figure}[H]
+	\centering
+  \includegraphics[width=\linewidth]{CommunicationDetail_ExampleEcmaScriptContextReqReplaceEML.png}
+  \caption{Context - req - replace text in EML}
+  \label{fig:CommunicationDetail_ExampleEcmaScriptContextReqReplaceEML}
+\end{figure}
+
+
+
+
+
+
+
+\paragraph{ctx.scenarioParams}
+Get Map<String, String> object - map of parameters set for actual scenario
+
+
+\paragraph{ctx.scriptConstants}
+Get Map<String, String> object - map of set constants
+
+
+\paragraph{ctx.service}
+Get services to work with
+
+\paragraph{ctx.service.db}
+Get DbService object - service for work with database
+
+\paragraph{ctx.service.fs}
+Get FsService object - service for work with file system
+
+
+
+
+
+
+
+
+
+
+
+
+%TODO:
+%- vymenovat a popisat vsetky moznosti, ktore su implementovane...
+%- vid object:  CreateCommunicationRequest   a interface CreateCommunicationRequestUtilities
+%-vid object:  MimeScriptContext v sk.dominanz.domic.common.mimeProc;
+
+
+%address
+%attachments
+%bpId
+
+
+
+%getHeader
+%setHeader
+
+%getPriority
+%getSendTime
+%getReq
+%hasAttachments
+%getSubject
+%getHtmlText
+
+\paragraph{getPlainText}
+Retrieve the plain text content from the EContentItemTypePlainText type.
+
+\paragraph{getScenarioMappingKeyDumpMessage}
+The method returns a message for logging the scenario (sysId, scenario, ...).
+
+\paragraph{getScenarioMappingKeyDump}
+The method returns the scenario identifier (sysId, scenario, ...) separated by dashes.
+
+\paragraph{getEContentValue}
+Retrieves the value of an EContent item that matches the specified type from the request; returns \texttt{null} if no matching item or EContent structure is found.
+
+%isPriority    -   Vrati true ak {@link #getPriority()} != null a == true, inak false
+\paragraph{addEContentItem}
+Adds a new content item to the request, creating the EContent structure if it does not already exist, and sets the content item's type and value.
+
+\paragraph{addAttachment}
+This method enables files to be attached in a format compatible with WSDL standards, using Base64 encoding to ensure proper data transmission.
+
+\paragraph{getContentType}
+Determine the MIME content type of a given file based on its extension.
+
+\paragraph{setEContentValue}
+The method, `setEContentValue`, sets the value of a specific type in the `eContent` object. If the `eContent` object or the specified type does not exist, it creates them. The method takes two parameters: `type` (the type of content) and `value` (the value to be set).
+
+\paragraph{setProcessingCase}
+The method sets a `ProcessingCase` object into the header of a request. If the header doesn't exist, it creates one. It uses the `ProcessingCase` object's scenario, category, and operation to populate the header. 
+
+\paragraph{hasIContentItem}
+The method returns true if an iContent with the given name exists in the request and contains a value.
+
+
+
+
+%----------------------------------------------------------------------------------------
+%-- Bibliography
+%----------------------------------------------------------------------------------------
+\newpage
+
+\printbibliography[heading=bibintoc,title={Bibliography}]
+
+
+
+
+
+%----------------------------------------------------------------------------------------
+%-- Index
+%----------------------------------------------------------------------------------------
+%\section{Index}
+
+\printindex \newpage
+
+\end{document}
