@@ -1,0 +1,404 @@
+% !TEX root = ./DevelopersGuide.tex  
+
+
+%- prirucka k tym prikazom
+%- Vymenovat a popisat vsetky prikazy a context
+
+%\setlength{\extrarowheight}{1.5pt}
+
+\paragraph{Work with attachments}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\  \hline
+  \endfirsthead 
+
+  \color{red}{attachment.add("filename");}\\ Add attachment from file system. Directory with attachments is specified by parameter of scenario\\ \hline
+  \color{red}{attachment.add("filename","name");}\\ Add attachment from file system. Name of attachment in email may be different. Directory with attachments is specified by parameter of scenario.\\ \hline
+  \color{red}{attachment.addFromGallery("filename");}\\ Add attachment from gallery.\\ \hline
+  \color{red}{attachment.addFromGallery("filename","name");}\\ Add attachment from gallery. Name of attachment in email may be different.\\ \hline
+  \color{red}{attachment.add(index);}\\ Add attachment from request on specified index\\ \hline
+
+  \bottomrule
+\end{longtable}
+
+\paragraph{Work with 'Bcc' addresses}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\  \hline
+  \endfirsthead 
+
+  \color{red}{bcc();}\\ set 'bcc' adress(es) from settings of scenario\\ \hline
+  \color{red}{bcc.add("address");}\\ add single address of type Bcc\\ \hline
+  \color{red}{bcc.add("address1", "address2", ...);}\\ add multiple addresses of type Bcc\\ \hline
+  \color{red}{bcc.addEmailWithName( "email", "name");}\\ add single address with name of type Bcc\\ \hline
+  \color{red}{bcc.clear();}\\ remove all addresses of type Bcc\\ \hline
+  \color{red}{bcc.count();}\\ return count of addresses set of type Bcc\\ \hline
+  \color{red}{bcc.set("address");}\\ set single address of type Bcc\\ \hline
+  \color{red}{bcc.set("address1", "address2", ...);}\\ set multiple addresses of type Bcc\\ \hline
+  \color{red}{bcc.setEmailWithName( "email", "name");}\\ set single address with name of type Bcc\\ \hline
+
+  \bottomrule
+\end{longtable}
+
+
+
+\paragraph{Work with 'Cc' addresses}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+
+  \color{red}{cc();}\\ set 'cc' adress(es) from settings of scenario\\ \hline
+  \color{red}{cc.add("address");}\\ add single address of type Cc\\ \hline
+  \color{red}{cc.add("address1", "address2", ...);}\\ add multiple addresses of type Cc\\ \hline
+  \color{red}{cc.addEmailWithName( "email", "name");}\\ add single address with name of type Cc\\ \hline
+  \color{red}{cc.clear();}\\ remove all addresses of type Cc\\ \hline
+  \color{red}{cc.count();}\\ return count of addresses set of type Cc\\ \hline
+  \color{red}{cc.set("address");}\\ set single address of type Cc\\ \hline
+  \color{red}{cc.set("address1", "address2", ...);}\\ set multiple addresses of type Cc\\ \hline
+  \color{red}{cc.setEmailWithName( "email", "name");}\\ set single address with name of type Cc\\ \hline
+
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Context - variables for processing message}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+
+  \color{red}{ctx.attachments;}\\ get List<Attachment<?>> object - list of attachments that will be added to email after processing ends\\ \hline
+  \color{red}{ctx.fail("Error message");}\\ Mark processing as invalid with given description\\ \hline
+  \color{red}{ctx.getAttachmentsByExtension(".pdf");}\\ get List<Attachment<?>> object - list of attachments that will be added to email after processing ends that have specified extension in their name\\ \hline
+  \color{red}{ctx.getDbEmail();}\\ get\ srv\_emails object - database entry of single email\\ \hline
+  \color{red}{ctx.getDbReq();}\\ get\ srv\_emlreq object - database entry of request\\ \hline
+  \color{red}{ctx.getDbReqRun();}\\ get\ srv\_procrun object - database entry of run\\ \hline
+  \color{red}{ctx.id;}\\ get IdNumRunid object - id of actual processing composed of id of request, num - index of email and runid - id of run\\ \hline
+  \color{red}{ctx.isFailed();}\\ returns true if error ocurred during processing, otherwise return false\\ \hline
+  \color{red}{ctx.message;}\\ get MailMessage object for work with generated message\\ \hline
+  \color{red}{ctx.message.getMessage();}\\ get SMTPMessage object - generated email\\ \hline
+  \color{red}{ctx.params;}\\ get Map<String, Object> object - map of parameters set during processing\\ \hline
+  \color{red}{ctx.req;}\\ get CreateCommunicationRequestI object - request to send email\\ \hline
+  \color{red}{ctx.scenarioParams;}\\ get Map<String, String> object - map of parameters set for actual scenario\\ \hline
+  \color{red}{ctx.scriptConstants;}\\ get Map<String, String> object - map of set constants\\ \hline
+  \color{red}{ctx.service;}\\ get services to work with\\ \hline
+  \color{red}{ctx.service.db;}\\ get DbService object - service for work with database\\ \hline
+  \color{red}{ctx.service.fs;}\\ get FsService object - service for work with file system\\ \hline
+
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Sign email with DKIM}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+
+  \color{red}{dkim();}\\ if parameter of scenario is set, sign  email with DKIM (while sending)\\ \hline
+  \color{red}{dkim.use();}\\ Sign email with DKIM. Parameter of scenario specifies alias of certificate\\ \hline
+
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Work with 'From' addresses}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+
+  \color{red}{from();}\\ set 'from' address from settings of scenario\\ \hline
+\color{red}{from.clear();}\\ remove all addresses of type From\\ \hline
+\color{red}{from.count();}\\ return count of addresses set of type From\\ \hline
+\color{red}{from.set("address");}\\ set single address of type From\\ \hline
+\color{red}{from.setEmailWithName( "email", "name");}\\ set single address with name of type From\\ \hline
+
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Work with text/html content of message}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+
+  \color{red}{html();}\\ use HTML content from request\\ \hline
+  \color{red}{html.set("html");}\\ set specified HTML content of email\\ \hline
+
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Logging to database and similar}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+
+  \color{red}{log.logError("message");}\\ log ERROR message\\ \hline
+  \color{red}{log.logInfo("message");}\\ log INFO message\\ \hline
+  \color{red}{log.log("level","message");}\\ log message with given level\\ \hline
+
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Set priority}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+
+  \color{red}{priority();}\\ Set message as priority/nonpriority, based on settings of scenario. If scenario does not have settings keep original value\\ \hline
+  \color{red}{priority.set();}\\ Set message as priority - send it to priority queue\\ \hline
+  \color{red}{priority.set(true/false);}\\ Set message as priority/nonpriority\\ \hline
+
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Work with 'qr' code}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+  
+  \color{red}{qr();}\\ Set qr code - image in html part of email. QR code is read from iContent part of request. If does not contain html or html does not contain qr section then do nothing\\ \hline
+  \color{red}{qr.addToEndHtmlPart();}\\ Set qr code - image in html part of email. QR code is read from iContent part of request. If does not contain html then do nothing. If html does not contain qr section then it is added at the end\\ \hline
+  \color{red}{qr.addToEndHtmlPart("QR code value");}\\ Set given qr code - image in html part of email. If does not contain html then do nothing. If html does not contain qr section then it is added at the end\\ \hline
+  \color{red}{qr.generate();}\\ Set qr code - image in html part of email. QR code is read from iContent part of request. Email must contain html and html must contain qr section, otherwise it is error\\ \hline
+  \color{red}{qr.generate("QR code value");}\\ Set given qr code - image in html part of email. Email must contain html and html must contain qr section, otherwise it is error\\ \hline
+  \color{red}{qr.update("QR code value");}\\ Set given qr code - image in html part of email. If does not contain html or html does not contain qr section then do nothing\\ \hline
+  
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Work with 'Reply to' addresses}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+
+  \color{red}{replyTo.add("address");}\\ add single address of type ReplyTo\\ \hline
+  \color{red}{replyTo.add("address1", "address2", ...);}\\ add multiple addresses of type ReplyTo\\ \hline
+  \color{red}{replyTo.addEmailWithName( "email", "name");}\\ add single address with name of type ReplyTo\\ \hline
+  \color{red}{replyTo.clear();}\\ remove all addresses of type ReplyTo\\ \hline
+  \color{red}{replyTo.count();}\\ return count of addresses set of type ReplyTo\\ \hline
+  \color{red}{replyTo.set("address");}\\ set single address of type ReplyTo\\ \hline
+  \color{red}{replyTo.set("address1", "address2", ...);}\\ set multiple addresses of type ReplyTo\\ \hline
+  \color{red}{replyTo.setEmailWithName( "email", "name");}\\ set single address with name of type ReplyTo\\ \hline
+
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Monitor undelivered message}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+
+  \color{red}{reportUndelivered.sendEmail();}\\ Prepare email with report of undelivered emails to sending.\\ \hline
+
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Work with 'returnPath'}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+  \color{red}{returnPath();}\\ set 'return-path' address from settings of scenario\\ \hline
+  \color{red}{returnPath.set("address");}\\ set given 'return-path' address\\ \hline
+  
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Sign email by certificate}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+
+  \color{red}{signEmail();}\\ Sign email. Sign by parameters of scenario. Attachments must already be added by attachment( Work with attachments) plugin!\\ \hline
+
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Sign PDF attachments}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+  
+  \color{red}{signPdf();}\\ Sign all PDF attachments. Sign by parameters of scenario. Attachments must be already added by attachments plugin!\\ \hline
+  
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Set SMTP server for sending email}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+  \color{red}{smtpServer();}\\ use SMTP server from settings of scenario\\ \hline
+  \color{red}{smtpServer.use("smtpServerId");}\\ set id of SMTP server for sending email\\ \hline
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Perform standard processing based on request and scenario settings}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+
+  \color{red}{standard();}\\ perform standard processing on plugins, f.e. to(); subject();\\ \hline
+  \color{red}{standard.except(module1, module2...);}\\ perform standard processing on all plugins except named plugins\\ \hline
+  \color{red}{standard.standard(module1, module2...);}\\ perform standard processing on named plugins\\ \hline
+
+
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Set subject}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+  \color{red}{subject();}\\ Set subject of email from request\\ \hline
+  \color{red}{subject.set("Subject of email");}\\ Set subject email\\ \hline
+  
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Work with text/plain content of message}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+  \color{red}{text();}\\ set text content of email from request\\ \hline
+  \color{red}{text.set("Text of email");}\\ set text content of email\\ \hline
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Work with 'To' addresses}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+  \color{red}{to();}\\ set 'to' adress(es) from request and from settings of scenario or from request\\ \hline
+  \color{red}{to.add("address");}\\ add single address of type To\\ \hline
+  \color{red}{to.add("address1", "address2", ...);}\\ add multiple addresses of type To\\ \hline
+  \color{red}{to.addEmailWithName( "email", "name");}\\ add single address with name of type To\\ \hline
+  \color{red}{to.clear();}\\ remove all addresses of type To\\ \hline
+  \color{red}{to.count();}\\ return count of addresses set of type To\\ \hline
+  \color{red}{to.set("address");}\\ set single address of type To\\ \hline
+  \color{red}{to.set("address1", "address2", ...);}\\ set multiple addresses of type To\\ \hline
+  \color{red}{to.setEmailWithName( "email", "name");}\\ set single address with name of type To\\ \hline
+  
+  \bottomrule
+\end{longtable}
+
+
+\paragraph{Work with 'track pixel'}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+  \color{red}{trackPixel.add();}\\ Set track-pixel image in html part of email. If does not contain html then do nothing. If html does not contain track pixel section then it is added at the end\\ \hline
+  \color{red}{trackPixel.update();}\\ Set track-pixel image in html part of email. If does not contain html or html does not contain track pixel section then do nothing\\ \hline
+  
+  \bottomrule
+\end{longtable}
+
+\paragraph{Validation of message (inputs, outputs)}
+
+\begin{longtable}[c]{p{13cm}}
+  \toprule
+  \textbf{Script} / \textbf{Description}\\
+  \hline
+  \midrule
+  \endfirsthead 
+  \color{red}{validate.message();}\\ Validate content of email\\ \hline
+  \bottomrule
+\end{longtable}
+
+
+
+
+
+
+%END
+\endinput
+

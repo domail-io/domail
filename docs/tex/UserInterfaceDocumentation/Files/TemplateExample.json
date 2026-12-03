@@ -1,0 +1,14 @@
+[
+	{
+		"FirstName": "Value11",
+		"LastName": "Value12",
+		"Company": "Value13",
+		"Email" : "email@email.com"
+	},
+	{
+		"FirstName": "Value21",
+		"LastName": "Value22",
+		"Company": "Company2",
+		"Email" : "emailko@email.sk"
+	}
+]

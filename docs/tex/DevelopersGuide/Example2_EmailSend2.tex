@@ -1,0 +1,297 @@
+% !TEX root = ./DevelopersGuide.tex  
+
+\lstset{
+  breaklines=true,                % sets automatic line breaking
+}
+\makeatletter
+\def\lst@lettertrue{\let\lst@ifletter\iffalse}
+The next example is an extension of the previous Example 1 , now we want to send an email with all fields
+
+\subsubsection{JSON}
+In the next example \ref{lst:ScriptExample2_EmailSendSimpleAllFields_JSON}, there is POST request with all fields:
+
+
+\begin{lstlisting}[caption={Example for POST request for sending email (simple) with all fields},label=lst:ScriptExample2_EmailSendSimpleAllFields_JSON]
+  {
+    "to": [
+     {
+          "addressName": "NameOfEmail1",
+          "emailAddress": "email1@email.com"
+        },
+     {
+          "addressName": "NameOfEmail2",
+          "emailAddress": "email2@email.com"
+        }
+  ],
+  "attachments": [
+    {
+      "filename": "testFile1",
+      "dataHandler": "VG90byBqZSB0ZXN0b3ZhY2lhIHByaWxvaGE=",
+      "contentID": "54321",
+      "mimeType": "application/text",
+      "encoding": "utf-8"
+    }
+  ],
+  "statistics": {
+    "group": "testGroupName",
+    "operation": "TI212",
+    "category": "categoryName",
+    "tags": [
+      "tag1",
+      "TEST"
+    ]
+  },
+  "subject": "Subject of email",
+  "htmlBody": "<b>Html body</b>",
+  "scenario": "ScenarioName",
+  "testmode": false
+}
+\end{lstlisting}
+  
+
+
+
+\subsubsection{C\#}
+
+Unlike example 1, 2 recipients are set here and all parameters of the request are set on the pointer.
+
+\begin{lstlisting}[language={[Sharp]C}]
+  //Create EmailSendRequest
+  EmailSendRequest emailRequest = new EmailSendRequest();
+  
+  //set 2 recipients
+  emailRequest.To = new List<EmailAddressType>() {
+          new EmailAddressType() { AddressName = "NameOfEmail", EmailAddress = "email@email.com"},
+          new EmailAddressType() { AddressName = "NameOfEmail2", EmailAddress = "email2@email.com"},
+  
+  };
+  
+  var utf8 = new UTF8Encoding();
+  
+  emailRequest.Attachments = new List<FileHandlerType>(){
+      new FileHandlerType()
+      {
+          Filename = "testFile1",
+          DataHandler = utf8.GetBytes("VG90byBqZSB0ZXN0b3ZhY2lhIHByaWxvaGE"),
+          ContentID = "54321",
+          MimeType = "application/text",
+          Encoding = "UTF-8"
+      }
+  };
+  
+  emailRequest.Statistics = new StatisticsType()
+  {
+      Group = "testGroupName",
+      Operation = "TI212",
+      Category = "categoryName",
+      Tags = new List<string>() { "tag1", "TEST" }
+  };
+  emailRequest.Subject = "Subject of email";
+  emailRequest.HtmlBody = "<b>Html body</b>";
+  emailRequest.Scenario = "ScenarioName";
+  emailRequest.Testmode = false;
+\end{lstlisting}
+  
+
+Complete source file is on the next listing \ref{lst:ScriptExample2_EmailSendSimple_Csharp} %or the whole solution with examples can be downloaded from: \color{red}TODO: WWW\color{black}
+
+
+\begin{lstlisting}[language={[Sharp]C},caption={Example for POST request for sending email (simple) only with required fields in C\#},label=lst:ScriptExample2_EmailSendSimple_Csharp]
+try
+{
+    //Create CustomOpenApiClient
+    string url = $"{Configuration.DOMAIL_URL}/ws/domail-input-rest/";
+    var client = new CustomOpenApiClient(url);
+
+    //Create EmailSendRequest
+    EmailSendRequest emailRequest = new EmailSendRequest();
+
+    //set 2 recipients
+    emailRequest.To = new List<EmailAddressType>() {
+            new EmailAddressType() { AddressName = "NameOfEmail", EmailAddress = "email@email.com"},
+            new EmailAddressType() { AddressName = "NameOfEmail2", EmailAddress = "email2@email.com"},
+
+    };
+
+    var utf8 = new UTF8Encoding();
+
+    emailRequest.Attachments = new List<FileHandlerType>(){
+        new FileHandlerType()
+        {
+            Filename = "testFile1",
+            DataHandler = utf8.GetBytes("VG90byBqZSB0ZXN0b3ZhY2lhIHByaWxvaGE"),
+            ContentID = "54321",
+            MimeType = "application/text",
+            Encoding = "UTF-8"
+        }
+    };
+
+    emailRequest.Statistics = new StatisticsType()
+    {
+        Group = "testGroupName",
+        Operation = "TI212",
+        Category = "categoryName",
+        Tags = new List<string>() { "tag1", "TEST" }
+    };
+    emailRequest.Subject = "Subject of email";
+    emailRequest.HtmlBody = "<b>Html body</b>";
+    emailRequest.Scenario = "ScenarioName";
+    emailRequest.Testmode = false;
+
+    //send reqest throug REST API EmailSendSimpleAsync
+    Task<CommunicationId> taskEmailSendSimpleAsync = client.EmailSendSimpleAsync(emailRequest);
+
+    //wait for resposne
+    var result = taskEmailSendSimpleAsync.GetAwaiter().GetResult();
+
+    if (result.Id > 0)
+        Console.WriteLine($"call POST OK - result.Id={result.Id}");
+
+}
+catch (ApiException<RestErrorResponse> e1)
+{
+    Console.WriteLine($"ApiException: {e1}\nStatusCode: {e1.StatusCode}\nResult.ResponseCode: {e1.Result?.ResponseCode}\nResult.Message: {e1.Result?.Message}");
+}
+catch (ApiException e2)
+{
+    Console.WriteLine($"ApiException: {e2}, StatusCode: {e2.StatusCode}");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"Exception: {ex}");
+}
+\end{lstlisting}
+
+
+\subsubsection{Java}
+In the following code, Java code introduces parameters that enhance the functionality of the email sending service by including statistical categorization, email attachments, and HTML body content. These parameters provide better tracking, organization, and presentation of emails, ensuring a more robust and flexible email communication system. Below is a detailed explanation of the added parameters:
+\\
+Data Payload
+\begin{itemize}
+  \item Statistics
+    \begin{itemize}
+      \item group: Indicates the group to which the email belongs.
+      \item operation: Specifies the type of operation.
+      \item category: Categorizes the email based on its nature or source.
+      \item tags: An array of tags for tracking and categorizing the email.
+    \end{itemize}
+
+  \item Attachments
+  \begin{itemize}
+    \item filename: The name of the attachment file.
+    \item dataHandler: The base64 encoded content of the attachment.
+    \item contentID: A unique identifier for the attachment.
+    \item mimeType: The MIME type of the attachment.
+    \item encoding: The encoding used for the attachment content.
+  \end{itemize}
+
+  \item HTML Body
+  \begin{itemize}
+    \item htmlBody: Contains the HTML formatted body of the email, which can include rich text formatting such as bold text, images, links, etc.
+    \item This parameter replaces the plainTextBody parameter, allowing for more visually appealing and formatted email content.
+  \end{itemize}
+\end{itemize}
+
+\begin{lstlisting}[language=java,caption={Data Payload},label={lst:EmailSend2_Java_REST_1}]
+  // Define new variables
+  private static final String GROUP = "your_group";
+  private static final String OPERATION = "your_operation";
+  private static final String CATEGORY = "your_category";
+  private static final String TAG1 = "your_tag1";
+
+  private static final String FILENAME = "testFile.txt";
+  private static final String DATA_HANDLER = "SGVsbG8gY3VzdG9tZXIuDQoNClRoYW5rIHlvdSBmb3IgZG93bmxvYWRpbmcgZG9tYWlsLg0KDQpCZXN0IHJlZ2FyZHMNCmRvbWFpbCB0ZWFt";
+  private static final String CONTENT_ID = "123";
+  private static final String MIME_TYPE = "application/text";
+  private static final String ENCODING = "utf-8";
+
+  private static final String HTML_BODY = "<b>Html body</b>";
+
+  JSONObject statistics = new JSONObject()
+    .put("group", GROUP)
+    .put("operation", OPERATION)
+    .put("category", CATEGORY)
+    .put("tags", new JSONArray().put(TAG1)
+  );
+
+  JSONArray arrAttachments = new JSONArray();
+  arrAttachments.put(new JSONObject()
+    .put("filename", FILENAME)
+    .put("dataHandler", DATA_HANDLER)
+    .put("contentID", CONTENT_ID)
+    .put("mimeType", MIME_TYPE)
+    .put("encoding", ENCODING)
+  );
+
+  // Create a JSON object with new email details
+  json.put("htmlBody", HTML_BODY);
+  json.put("attachments", arrAttachments);
+  json.put("statistics", statistics);
+\end{lstlisting}
+
+
+
+
+
+
+\subsubsection{Python}
+In this section, we demonstrate calling the email sending service with all parameters filled, except for plainTextBody, which is replaced by htmlBody. The code example also includes sending an email attachment and specifying statistics. The statistics field contains four parameters, which are used solely for statistical purposes and categorization of specific emails. These fields help organize and track emails based on internal classifications, aiding in better analysis and management of email operations.
+\\
+Data Payload
+\begin{itemize}
+  \item htmlBody: The HTML content of the email is specified using the htmlBody field.
+  \item scenario: Indicates the scenario to be used.
+  \item subject: The subject of the email.
+  \item testmode: A boolean indicating whether to use test mode.
+  \item to: A list of recipient details, each containing addressName and emailAddress.
+  \item attachments: A list of attachments to be included in the email. Each attachment contains:
+  \begin{itemize}
+    \item contentID: A unique identifier for the attachment.
+    \item dataHandler: The base64 encoded content of the attachment.
+    \item encoding: The encoding used for the attachment content.
+    \item filename: The name of the attachment file.
+    \item mimeType: The MIME type of the attachment.
+  \end{itemize}
+  \item statistics: An object specifying statistics for the email, including:
+  \begin{itemize}
+    \item group: The group to which the email belongs.
+    \item operation: The operation type.
+    \item category: The category of the email.
+    \item tags: Tags associated with the email for tracking purposes.
+  \end{itemize}
+\end{itemize}
+
+\begin{lstlisting}[language=python,caption={Data Payload},label={lst:EmailSend2_Python_REST_1},breaklines=true]
+  data = {
+    "scenario": "Default_REST",
+    "subject": "Test sending email via Python REST.",
+    "testmode": False,
+    "htmlBody": "<b>Html example body</b>",
+    "to": [
+      {
+        "addressName": "Recipient",
+        "emailAddress": "recipient@example.com"
+      }
+    ],
+    "attachments": [
+    {
+      "contentID": "123",
+      "dataHandler": "SGVsbG8gY3VzdG9tZXIuDQoNClRoYW5rIHlvdSBmb3IgZG93bmxvYWRpbmcgZG9tYWlsLg0KDQpCZXN0IHJlZ2FyZHMNCmRvbWFpbCB0ZWFt",
+      "encoding": "utf-8",
+      "filename": "testFile.txt",
+      "mimeType": "application/text"
+    }
+  ],
+  "statistics": {
+    "group": "your_group",
+    "operation": "your_operation",
+    "category": "your_category",
+    "tags": [
+        "your_tag1",
+        "your_tag2"
+    ]
+  }
+  }
+\end{lstlisting}
+
+\endinput
