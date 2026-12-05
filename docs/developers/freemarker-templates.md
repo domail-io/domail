@@ -9,7 +9,9 @@ Domail uses **Apache FreeMarker** to render dynamic, responsive HTML and plainte
 Templates are stored in the Domail database and managed via:
 - **Management REST API**: Programmatic upload and versioning.
 - **`domail-cli`**: Command-line template synchronization (`domail template create`, `domail template update`).
-- **Web UI**: Rich visual editor with syntax highlighting and live preview.
+- **Web UI**: Rich visual editor with syntax highlighting, parameter insertion, TrackLinks, and live preview.
+
+![Domail Template Design Editor](../manuals/UserInterfaceDocumentation/Pictures/TrackLinkTemplate.png)
 
 ---
 

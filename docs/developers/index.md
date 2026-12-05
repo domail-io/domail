@@ -2,6 +2,9 @@
 
 Domail provides flexible integration APIs designed to accommodate modern web applications, enterprise backends, and automated pipeline scripts.
 
+!!! info "Complete Single-Page Developer's Guide"
+    Looking for the exhaustive field-by-field reference manual (SOAP/REST schemas, signing certificates, QR code scripting, and ActiveMQ queues)? Open the **[Developer's Guide (Single-Page HTML)](../manuals/DevelopersGuide/DevelopersGuide.html){ target="_blank" }** or visit **[Manuals & Downloads](../manuals/index.md)**.
+
 ---
 
 ## Integration Channels

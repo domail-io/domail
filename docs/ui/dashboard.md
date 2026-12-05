@@ -2,6 +2,8 @@
 
 The Dashboard view provides an operational overview of platform health, volume metrics, and recipient engagement.
 
+![Domail Dashboard Overview](../manuals/UserInterfaceDocumentation/Pictures/DashboardScreen.png)
+
 ---
 
 ## Key Metrics Cards
@@ -18,6 +20,8 @@ The Dashboard view provides an operational overview of platform health, volume m
 The dashboard renders hourly and daily time-series charts visualizing:
 - **Dispatched vs. Delivered**: Identifies transient delivery delays or remote greylisting spikes.
 - **Engagement Timeline**: Tracks open and click latency relative to delivery time.
+
+![Track-Link Confirmed User Opens Chart](../manuals/UserInterfaceDocumentation/Pictures/DashboardTrackLinksDays.png)
 
 ---
 

@@ -18,7 +18,9 @@ Each scenario includes the following core attributes:
 
 ## Sender Constants
 
-Scenarios support key-value **Sender Constants** that define default identity parameters:
+Scenarios support key-value **Sender Constants** and processing toggles (including DKIM signing, PDF/email signing, TrackPixel defaults, and archive retention) directly in the Scenario detail screen:
+
+![Domail Scenario Constants Configuration](../manuals/UserInterfaceDocumentation/Pictures/ScenarioConstants.png)
 
 | Constant Key | Description | Example |
 |--------------|-------------|---------|

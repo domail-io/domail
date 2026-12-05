@@ -6,7 +6,9 @@ Processing scripts are sandboxed JavaScript plugins that execute during message 
 
 ## Script Execution Lifecycle
 
-When a communication matches a scenario that has a processing script configured, the script runs in an isolated Nashorn execution context before template compilation and MIME assembly:
+When a communication matches a scenario that has a processing script configured, the script runs in an isolated Nashorn execution context before template compilation and MIME assembly. Scripts can be authored using the interactive **Script Builder** in the Web UI or synchronized via `domail-cli`:
+
+![Domail Script Builder and Editor](../manuals/UserInterfaceDocumentation/Pictures/ConfigurationScriptsAddNew2Script.png)
 
 ```mermaid
 flowchart TD

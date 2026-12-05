@@ -6,6 +6,8 @@ The Communications interface is the primary operational tool for troubleshooting
 
 ## Searching Communications
 
+![Domail Communications Filter Panel](../manuals/UserInterfaceDocumentation/Pictures/CommunicationsFilterHeader.png)
+
 Communications can be filtered by:
 - **Date Range**: Precise timestamps down to the second.
 - **Recipient Email**: Exact match or domain wildcard (`*@example.com`).

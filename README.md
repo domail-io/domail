@@ -38,6 +38,7 @@ flowchart LR
 | Component | Description | Links |
 |-----------|-------------|-------|
 | **Documentation** | Technical guides, API references, on-premise admin manual, and Web UI guide | [Online Docs](https://domail-io.github.io/domail/) • [`docs/`](docs/) |
+| **Single-Page Manuals** | Exhaustive Developer's Guide and User Interface Manual (HTML / printable) | [Manuals Hub](https://domail-io.github.io/domail/manuals/) • [Dev Guide](https://domail-io.github.io/domail/manuals/DevelopersGuide/DevelopersGuide.html) • [UI Manual](https://domail-io.github.io/domail/manuals/UserInterfaceDocumentation/UserInterfaceDocumentation.html) |
 | **CLI & MCP Server** | Cross-platform Go CLI with stdio Model Context Protocol support | [domail-cli Repo](https://github.com/domail-io/domail-cli) |
 | **API Specifications** | Self-contained OpenAPI 3.0 definitions for Ingestion and Management APIs | [`spec/`](spec/) |
 | **Code Examples** | Multi-channel runnable snippets (CLI, cURL, Node.js, Python, Java, .NET) | [`examples/`](examples/) |

@@ -61,3 +61,14 @@ Manage daily operations through the web interface:
 ### 5. [CLI & MCP Tooling](cli/index.md)
 Automate workflows and integrate AI assistants:
 - **[`domail-cli`](cli/index.md)**: Cross-platform command-line tool with built-in Model Context Protocol (MCP) server for developer automation and AI coding agents.
+
+### 6. [Complete Reference Manuals](manuals/index.md)
+Prefer an exhaustive single-page manual for deep dives or printing to PDF?
+- **[Developer's Guide (Single-Page HTML)](manuals/DevelopersGuide/DevelopersGuide.html){ target="_blank" }**
+- **[User Interface Manual (Single-Page HTML)](manuals/UserInterfaceDocumentation/UserInterfaceDocumentation.html){ target="_blank" }**
+
+---
+
+## Platform Preview
+
+![Domail Dashboard Overview](manuals/UserInterfaceDocumentation/Pictures/DashboardScreen.png)

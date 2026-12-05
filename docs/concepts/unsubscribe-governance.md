@@ -45,7 +45,9 @@ var unsubUrl = getUnsubscribeUrl();
 
 ## Suppressions Management API & CLI
 
-Suppressions can be queried and synchronized programmatically.
+Suppressions can be inspected visually in the **Administration → Blacklist** console or queried programmatically via API and CLI.
+
+![Domail Blacklist Console](../manuals/UserInterfaceDocumentation/Pictures/AdministrationBlacklist.png)
 
 ### Querying Suppressions with `domail-cli`
 ```bash

@@ -13,6 +13,12 @@ When tracking is enabled for a scenario or communication:
 
 When a recipient loads images or clicks a link, the request hits the tracking endpoint, which records the interaction and (for links) issues an immediate HTTP `302 Found` redirect to the destination URL.
 
+![Domail TrackLinks Management](../manuals/UserInterfaceDocumentation/Pictures/TrackLinks.png)
+
+In the visual template designer, TrackLinks and One-Click Unsubscribe actions can be inserted directly onto selected text:
+
+![Inserting TrackLinks and Unsubscribe in Template Editor](../manuals/UserInterfaceDocumentation/Pictures/TrackLinkTemplate.png)
+
 ---
 
 ## The Bot Detection Challenge

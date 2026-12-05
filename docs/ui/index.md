@@ -2,6 +2,9 @@
 
 The Domail Web Interface provides administrators, developers, and support teams with an intuitive management console to monitor traffic, inspect messages, manage scenarios, and configure suppressions.
 
+!!! info "Complete Single-Page User Interface Manual"
+    Looking for an exhaustive screen-by-screen walkthrough covering campaigns, role permissions, statistics, signing wizards, and TrackLinks? Open the **[User Interface Manual (Single-Page HTML)](../manuals/UserInterfaceDocumentation/UserInterfaceDocumentation.html){ target="_blank" }** or visit **[Manuals & Downloads](../manuals/index.md)**.
+
 ---
 
 ## Accessing the Interface

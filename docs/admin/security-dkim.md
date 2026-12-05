@@ -24,6 +24,11 @@ Publish the public key in your sending domain's DNS:
 default._domainkey.example.com. IN TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA..."
 ```
 
+### Enabling DKIM in the Web UI
+Administrators can enable global DKIM signing and immediate validation under **Administration → Settings → DKIM**:
+
+![Domail DKIM Settings](../manuals/UserInterfaceDocumentation/Pictures/AdministrationSettingsDKIM.png)
+
 ---
 
 ## 2. Sender Policy Framework (SPF)
