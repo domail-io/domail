@@ -75,3 +75,5 @@ nav:
       - Overview: cli/index.md
   - Examples:
       - Multi-Channel Overview: examples/index.md
+  - Manuals:
+      - Single-Page & Downloads: manuals/index.md

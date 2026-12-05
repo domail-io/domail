@@ -1,0 +1,5 @@
+Email, Mesiac, Suma, Datum splatnosti, Status
+alice.smith@example.com, Januar, 120.50, 15.01.2023, Zaplatene
+alice.smith@example.com, Februar, 115.00, 15.02.2023, Zaplatene
+bob.jones@example.com, Januar, 120.50, 15.01.2023, Zaplatene
+bob.jones@example.com, Februar, 115.00, 15.02.2023, Zaplatene

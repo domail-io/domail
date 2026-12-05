@@ -39,13 +39,7 @@
     class="lateximagesource"
 ><!--
 }
---><img
-   src="DevelopersGuide-images\C5BE9FD4E56C65E0841C87E58DDB433F.svg"
-   alt="\( \} \)"
-   role="math"
-   style="height:1.3889em ; vertical-align:-0.34723em "
-   class="lateximage"
-></span></span><br />
+-->}</span></span><br />
 <br />
 
 </p>
@@ -77,13 +71,7 @@ doMail server<br />
     class="lateximagesource"
 ><!--
 }
---><img
-   src="DevelopersGuide-images\C5BE9FD4E56C65E0841C87E58DDB433F.svg"
-   alt="\( \} \)"
-   role="math"
-   style="height:1.3889em ; vertical-align:-0.34723em "
-   class="lateximage"
-></span></span>
+-->}</span></span>
 </p>
 
 
@@ -8189,7 +8177,7 @@ Listing&nbsp;20:         Object type of ’CustomOpenApiClient’ inherited from
 Domail supports notifications via Apache ActiveMQ, which allows for efficient and reliable message queuing. The web interface for Apache ActiveMQ can be accessed at DOMAIL_URL:8162. This interface provides comprehensive monitoring and management capabilities for
 all message queues used within the Domail system.<br />
 The access credentials for Apache ActiveMQ are configured in the<br />
-/opt/nuncio/domail/domail_amq/conf/jetty-realm.properties file. By default, the login credentials are:
+/opt/domail/domail_amq/conf/jetty-realm.properties file. By default, the login credentials are:
 </p>
 
 
@@ -14824,13 +14812,13 @@ fields.
 10 attachment();     // set attachments from request
 11 trackPixel() ;    // set track pixe l, i f email is in HTML mode
 12
-13 t o.add("example−to@dominanz.sk"); // add fixed address to "TO"
+13 t o.add("example−to@example.com"); // add fixed address to "TO"
 14
 15 cc() ;            // set address "CC" from request
-16 cc.add("example−cc@dominanz.sk", "example−cc2@dominanz.sk"); // add fixed addresses to "CC"
+16 cc.add("example−cc@example.com", "example−cc2@example.com"); // add fixed addresses to "CC"
 17
 18 bcc() ;           // set address "BCC" from request
-19 bcc.add("example−bcc@dominanz.sk"); // add fixed address to "BCC"
+19 bcc.add("example−bcc@example.com"); // add fixed address to "BCC"
 </pre>
 
 
@@ -14890,7 +14878,7 @@ Another possible way (listing <a href="DevelopersGuide.html#lst:ExampleEcmaScrip
 2 t o.clear() ;    // clear address "TO" from request
 3 cc.clear() ;     // clear address "CC" from request
 4 bcc.clear() ;    // clear address "BCC" from request
-5 t o.set( "example−to−TEST@dominanz.sk"); // SET fixed address to "TO"
+5 t o.set( "example−to−TEST@example.com"); // SET fixed address to "TO"
 6   ...
 </pre>
 
@@ -15035,7 +15023,7 @@ Result for this request JSON (listing <a href="DevelopersGuide.html#lst:ExampleE
 2      "to": [
 3           {
 4                "addressName": "Lukas",
-5                "emailAddress": "example+domail@dominanz.sk"
+5                "emailAddress": "example+domail@example.com"
 6           }
 7      ],
 8      "scenario": "ScenarioName",
@@ -16232,13 +16220,7 @@ attachments Get List<Attachment<?<span
     class="lateximagesource"
 ><!--
 >>
---><img
-   src="DevelopersGuide-images\07D35BD056077E98D2BB153343395077.svg"
-   alt="\( &gt;&gt; \)"
-   role="math"
-   style="width:2.19397em ; vertical-align:-0.0543em "
-   class="lateximage"
-></span> object - list of attachments that will be added to email after processing ends.
+-->&gt;&gt;</span> object - list of attachments that will be added to email after processing ends.
 </p>
 
 <p>
@@ -16364,13 +16346,7 @@ ctx.getAttachmentsByExtension(".pdf")     Get List<Attachment<?<span
     class="lateximagesource"
 ><!--
 >>
---><img
-   src="DevelopersGuide-images\07D35BD056077E98D2BB153343395077.svg"
-   alt="\( &gt;&gt; \)"
-   role="math"
-   style="width:2.19397em ; vertical-align:-0.0543em "
-   class="lateximage"
-></span> object - list of attachments that will be added to email after processing ends that have specified extension in their name.
+-->&gt;&gt;</span> object - list of attachments that will be added to email after processing ends that have specified extension in their name.
 </p>
 
 
