@@ -9,4 +9,5 @@ jobs:
         with:
           packages: latex latex-bin lwarp
       - name: Use TeX Live
-        run: pdflatex tex/UserInterfaceDocumentation/UserInterfaceDocumentation.tex
+        working-directory: tex/UserInterfaceDocumentation
+        run: pdflatex UserInterfaceDocumentation.tex
