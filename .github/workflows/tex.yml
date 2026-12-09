@@ -4,15 +4,20 @@ jobs:
   main:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        
       - name: Install TeX Live
         uses: zauguin/install-texlive@v4
         with:
-          packages: latex latex-bin lwarp
-      - name: Inspect repository
-        run: |
-          pwd
-          ls -la
-          find . -iname '*.tex'
+          packages: |
+            scheme-basic
+            latex-bin
+            collection-latexrecommended
+            iftex
+            lwarplatex
+            lwarp
+            
       - name: Use TeX Live
-        working-directory: ./tex/UserInterfaceDocumentation
+        working-directory: tex/UserInterfaceDocumentation
         run: pdflatex UserInterfaceDocumentation.tex
