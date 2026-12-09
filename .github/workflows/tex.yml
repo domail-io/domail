@@ -10,6 +10,7 @@ jobs:
       - name: Install TeX Live
         uses: zauguin/install-texlive@v4
         with:
+          cache: false
           packages: |
             scheme-basic
             latex-bin
@@ -21,3 +22,10 @@ jobs:
       - name: Use TeX Live
         working-directory: tex/UserInterfaceDocumentation
         run: pdflatex UserInterfaceDocumentation.tex
+        
+      - name: Inspect TeX Live format generation
+        if: always()
+        run: |
+          echo "=== Format generation log ==="
+          find ~/texlive/texmf-var/web2c -name '*.log' -type f \
+            -exec sh -c 'echo "=== $1 ==="; tail -100 "$1"' _ {} \;
