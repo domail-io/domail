@@ -13,10 +13,7 @@ jobs:
           cache: false
           packages: |
             scheme-basic
-            latex-bin
-            collection-latexrecommended
             iftex
-            lwarplatex
             lwarp
             
       - name: Use TeX Live
