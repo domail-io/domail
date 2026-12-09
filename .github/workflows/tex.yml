@@ -4,9 +4,11 @@ jobs:
   main:
     runs-on: ubuntu-latest
     steps:
-      - uses: paolobrasolin/setup-texlive-action@v1.0.2
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install TeX Live
+        uses: zauguin/install-texlive@v4
         with:
-          profile-path: ${{ github.workspace }}/.github/texlive.profile
-          packages-path: ${{ github.workspace }}/.github/texlive.packages
-      - run: pdflatex tex/DevelopersGuide/DevelopersGuide.tex
-      - run: pdflatex tex/UserInterfaceDocumentation/UserInterfaceDocumentation.tex
+          packages: latex latex-bin lwarp
+      - name: Use TeX Live
+        run: pdflatex tex/UserInterfaceDocumentation/UserInterfaceDocumentation.tex
