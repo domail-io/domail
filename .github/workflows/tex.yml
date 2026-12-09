@@ -8,6 +8,11 @@ jobs:
         uses: zauguin/install-texlive@v4
         with:
           packages: latex latex-bin lwarp
+      - name: Inspect repository
+        run: |
+          pwd
+          ls -la
+          find . -iname '*.tex'
       - name: Use TeX Live
-        working-directory: tex/UserInterfaceDocumentation
+        working-directory: ./tex/UserInterfaceDocumentation
         run: pdflatex UserInterfaceDocumentation.tex
