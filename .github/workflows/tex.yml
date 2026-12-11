@@ -7,23 +7,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         
-      - name: Install TeX Live
-        uses: zauguin/install-texlive@v4
+      - name: Compile LaTeX
+        uses: xu-cheng/latex-action@v4
         with:
-          cache: false
-          packages: |
-            scheme-basic
-            iftex
-            ifpdf
-            lwarp
-            
-      - name: Use TeX Live
-        working-directory: tex/UserInterfaceDocumentation
-        run: pdflatex UserInterfaceDocumentation.tex
-        
-      - name: Inspect TeX Live format generation
-        if: always()
-        run: |
-          echo "=== Format generation log ==="
-          find ~/texlive/texmf-var/web2c -name '*.log' -type f \
-            -exec sh -c 'echo "=== $1 ==="; tail -100 "$1"' _ {} \;
+          working_directory: tex/UserInterfaceDocumentation
+          root_file: UserInterfaceDocumentation.tex
+                
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-pdf
+          path: UserInterfaceDocumentation.pdf
