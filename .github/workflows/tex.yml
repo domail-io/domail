@@ -18,6 +18,7 @@ jobs:
         with:
           name: UserInterfaceDocumentation
           path: tex/UserInterfaceDocumentation/UserInterfaceDocumentation.pdf
+          archive: false
           
       - name: Install Pandoc
         run: |
@@ -26,11 +27,12 @@ jobs:
 
       - name: Convert LaTeX to HTML
         run: |
-          mkdir -p dist
+          cd tex/UserInterfaceDocumentation
+          mkdir -p html
           pandoc tex/UserInterfaceDocumentation/UserInterfaceDocumentation.tex \
             --standalone \
             --mathml \
-            --output=tex/UserInterfaceDocumentation/html/UserInterfaceDocumentation.html
+            --output=html/UserInterfaceDocumentation.html
 
       - name: Upload HTML
         uses: actions/upload-artifact@v4
