@@ -32,6 +32,7 @@ jobs:
           pandoc UserInterfaceDocumentation.tex \
             --standalone \
             --mathml \
+            --resource-path:.:Files \
             --output=html/UserInterfaceDocumentation.html
 
       - name: Upload HTML
